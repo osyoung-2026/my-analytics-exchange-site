@@ -1,0 +1,81 @@
+/* =====================================================================
+   인쇄 · PDF 보고서 레이아웃 (A4 세로)
+   대시보드 페이지는 media="print"로, report.html은 항상 불러온다.
+   ===================================================================== */
+@page { size: A4 portrait; margin: 14mm 14mm 18mm; }
+
+@media print {
+  :root, :root[data-theme="dark"] { color-scheme: light; }
+  html, body { background: #ffffff !important; }
+  .nav, .topbar__controls, .chips, .sort__icon { display: none !important; }
+  .app { display: block; background: none; }
+  .topbar { position: static; backdrop-filter: none; background: none; padding: 0 0 8px; }
+  .page { padding: 12px 0 0; max-width: none; }
+  .card { box-shadow: none; break-inside: avoid; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .span-8, .span-7, .span-6, .span-5, .span-4, .span-3 { grid-column: span 12; }
+  .dtable thead th { position: static; }
+  .dtable tbody tr { break-inside: avoid; }
+  .alert, .defcard__rejected, .evidence__item { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- 보고서 전용(report.html) — 화면에서도 A4 폭으로 보인다 ---------- */
+.report-body { background: var(--bg); }
+.report { width: 182mm; margin: 0 auto; padding: 24px 0 48px; display: flex; flex-direction: column; gap: 14px; }
+.report .card__head { padding: 12px 14px 0; }
+.report .card__body { padding: 10px 14px; }
+.report .card__foot { padding: 6px 14px 8px; }
+.report .chart { height: 230px; }
+.report .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.report .kpi__value { font-size: 26px; }
+.report .dtable { font-size: 12px; }
+.report .dtable th, .report .dtable td { padding: 7px 9px; }
+.report .ci { min-width: 120px; }
+.report .summary li { font-size: 13.5px; }
+
+/* 표지 */
+.cover { min-height: 255mm; display: flex; flex-direction: column; gap: 28px; padding-top: 30mm; }
+.cover__mark { width: 44px; height: 44px; border-radius: 11px; background: var(--nav-bg); color: #ffffff; display: grid; place-items: center; }
+.cover__mark svg { width: 24px; height: 24px; }
+.cover__kind { font-size: 14px; color: var(--ink-2); font-weight: 600; }
+.cover__title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.cover__period { font-size: 18px; color: var(--ink-2); font-variant-numeric: tabular-nums; margin-top: 6px; }
+.cover__meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 2px solid var(--ink); padding-top: 14px; }
+.cover__meta dt { font-size: 11.5px; color: var(--ink-3); }
+.cover__meta dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.toc li::before { content: counter(toc); color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 600; }
+.toc small { color: var(--ink-3); margin-left: 8px; }
+.cover__foot { margin-top: auto; font-size: 11.5px; color: var(--ink-3); }
+
+/* 절 머리(번호는 보고서 목차 순서라 실제 순서다) */
+.rsec { display: flex; flex-direction: column; gap: 10px; }
+.rsec__head { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: baseline; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-top: 6px; }
+.rsec__no { font-size: 15px; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.rsec__title { font-size: 17px; font-weight: 700; }
+.rsec__desc { grid-column: 2; font-size: 12px; color: var(--ink-2); }
+.page-break { break-before: page; height: 0; }
+.limits { margin: 0; padding-left: 18px; font-size: 13px; display: grid; gap: 4px; }
+.human-note { border-left: 3px solid var(--ink); padding: 10px 14px; background: var(--surface); font-size: 14px; line-height: 1.6; }
+.human-note--empty { border-left-color: var(--line-strong); color: var(--ink-3); border: 1px dashed var(--line-strong); border-left: 3px solid var(--line-strong); }
+
+/* 쪽마다 반복되는 출처 꼬리말 — @page 여백 상자. 글자는 report.html이 스냅샷에서 채운다(#ea-page-foot) */
+@page { @bottom-right { content: counter(page) " / " counter(pages); font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 8.5pt; color: #8b919d; } }
+@page :first { @bottom-left { content: none; } @bottom-right { content: none; } }
+@media print {
+  .report-body { background: #ffffff; }
+  .report { width: 182mm; padding: 0; margin: 0; }   /* 화면과 같은 폭 — 차트가 같은 크기로 그려진다 */
+  .cover { min-height: 245mm; padding-top: 22mm; }
+}
+.rcard { break-inside: avoid; }
+.rsec__head { break-after: avoid; } .rsec > .card:first-of-type, .rsec > .alert:first-of-type { break-before: avoid; }
+/* 보고서 표: A4 폭 안에 들어오게 */
+.report .table-wrap { overflow: visible; }
+.report .dtable, .report .dtable--dense th, .report .dtable--dense td { font-size: 10.5px; }
+.report .dtable th, .report .dtable td, .report .dtable--dense th, .report .dtable--dense td { padding: 5px 6px; }
+.report .dtable code { word-break: break-all; white-space: normal; font-size: 10px; }
+.report .dtable td.is-strong:first-child { min-width: 0; }
+.report .dtable .verdict { font-size: 10px; padding: 3px 6px 3px 5px; }
+.report .evidence-dots span { width: 18px; height: 18px; }

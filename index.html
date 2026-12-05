@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개요</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+<style>/* 값을 숨긴 카드는 «이번 주 해당 업무 없음» 글자가 길어, 작은 차트를 아랫줄로 넘긴다 */
+.kpi--hidden .kpi__mid { flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+EA.boot({ id: "index", title: "개요", group: "보기" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, S = v.summary, esc = EA.esc;
+  // 해당 업무 없음 — 분모에 들 건이 아예 없는 주기. 스냅샷 verdict.checks.sample.no_activity · activity_label 을 그대로 쓰고, 화면 글자만 바꾼다
+  const NONE = "해당 업무 없음";
+  const act = (m) => (m.checks && m.checks.sample) || {};
+  const noNow = (m) => act(m).no_activity === "current";
+  const prevEmpty = (m) => !!act(m).no_activity && !(m.prev && m.prev.denominator);   // 지난 주기에 건이 있었으면 그 값을 그대로 보여 준다
+  const ms = v.metrics.map((m) => {
+    if (!act(m).no_activity) return m;
+    const x = Object.assign({}, m, { checkList: (m.checkList || []).map((c) => (c.id === "sample" ? Object.assign({}, c, { state: NONE }) : c)) });
+    if (noNow(m) && !m.gray) Object.assign(x, { hiddenText: act(m).activity_label, status: NONE, display: Object.assign({}, m.display, { reason: act(m).why }) });
+    return x;
+  });
+  // 카드의 «지난 값»과 작은 차트 빈자리 글자는 공용 부품(common.js)이 «값 없음» · «표본 부족»으로 적어, 만들어진 카드에서 바꾼다
+  const card = (m) => {
+    let h = U.kpiCard(m, M);
+    if (prevEmpty(m)) h = h.replace(/(data-f="previous" data-hidden="1">(?:<svg[\s\S]*?<\/svg>)?)값 없음</, `$1${NONE}<`);
+    if (noNow(m)) h = h.replace(/(kpi__spark--none">)표본 부족</, `$1${NONE}<`);
+    return h;
+  };
+  // 요약 문장(summary.facts)은 파이프라인이 «값 없음»으로 적는다 — 건이 없는 주기의 그 글자만 바꾼다. 숫자는 건드리지 않는다
+  const facts = (S.facts || []).map((t) => {
+    const m = ms.find((x) => t.startsWith(x.name + " "));
+    if (!m || !act(m).no_activity) return t;
+    if (noNow(m)) t = t.replace(`${m.name} 값 없음`, `${m.name} ${act(m).activity_label}`);
+    return prevEmpty(m) ? t.replace("(지난 주기 값 없음)", `(지난 주기 ${NONE})`) : t;
+  });
+  const lead = ms.find((m) => m.verdict === "real" && m.show && !m.gray) || ms.find((m) => m.show) || ms[0];
+  const gray = ms.filter((m) => m.gray), hidden = ms.filter((m) => !m.show && !m.gray);
+  const Q = v.quality, nonPass = (Q.findings || []).filter((f) => f.level !== "pass");
+  const X = v.experiments.items || [], changed = X.filter((e) => e.verdict_changed);
+  const running = X.filter((e) => e.status === "진행 중");
+  const marks = EA.annotationMarks(v, lead.series);
+  const vr = v.verify, MOD = v.modules;
+
+  EA.html("#ea-page", `
+    <section class="grid">
+      <div class="card span-8">
+        <div class="card__head"><div><h2 class="card__title">${esc(M.period_short)} 요약</h2><p class="card__sub">스냅샷 <code>summary.facts</code> — 지표마다 이번 값 · ${esc(M.compare_label)} 값 · 판정을 숫자만으로 적은 문장입니다. 분모에 들 건이 없는 주기는 «해당 업무 없음»으로 보여 줍니다</p></div></div>
+        <div class="card__body">${U.summary(facts)}</div>
+        ${U.sourceFooter({ rule: "rules/report.yaml", snapshot_at: M.snapshot_at, note: M.period_label })}
+      </div>
+      <div class="card span-4">
+        <div class="card__head"><div><h2 class="card__title">판정</h2><p class="card__sub">지표 ${ms.length}개 · 판정 절차 데이터 성숙도 → 표본 → 통계적 유의성</p></div></div>
+        <div class="card__body" style="display:grid;gap:var(--s4)">
+          ${MOD.change ? U.verdictTally(S.verdict_counts) : U.notBuilt("change")}
+          ${U.kv([
+            ["비교 기준", F.num(M.window), `${M.unit_word} 이력`],
+            ["유의수준", F.num(v.rules.change && v.rules.change.chance ? v.rules.change.chance.alpha : null, 2), ""],
+            ["검증", vr ? F.num(vr.checked) : "—", vr ? `건 · 어긋남 ${F.num(vr.mismatches)}` : "결과 없음"],
+            ["계산 시간", F.num(M.run_seconds, 1), "초"],
+          ])}
+        </div>
+        ${U.sourceFooter({ rule: M.judge_rule, note: vr ? `검증 ${vr.ok ? "통과" : "어긋남 있음"} — tools/verify_exchange.py` : "검증 결과가 site/data에 없습니다" })}
+      </div>
+    </section>
+    ${gray.map((m) => U.alertBand("gate", { title: `${m.name}: 원천 품질 검사 차단`, body: `${esc((m.display.blocked_tables || []).join(", "))} — ${esc(m.display.gray_text || "")}. 카드는 회색으로 둡니다.`,
+      aside: `<a href="${EA.link("quality.html")}">데이터 품질</a>` })).join("")}
+    ${hidden.map((m) => U.alertBand(noNow(m) ? "info" : "sample", { title: `${m.name}: ${m.hiddenText || "표본 부족"}`, body: esc(m.display.reason || m.reason || ""),
+      aside: `<a href="${EA.link("change.html")}#m-${esc(m.id)}">판정 근거</a>` })).join("")}
+    ${nonPass.map((f) => U.alertBand(f.level === "block" ? "gate" : "sample", { title: `${f.table} — ${f.level === "block" ? "차단" : "경고"} (${f.rule === "after_cutoff" ? "지연 도착" : f.rule})`, body: esc(f.message),
+      aside: `<a href="${EA.link("quality.html")}">데이터 품질</a>` })).join("")}
+    ${changed.map((e) => U.alertBand("info", { title: `${e.id} ${e.name}: 판정이 바뀌었습니다`, body: `${esc(F.dateFull(e.previous.as_of))} «${esc(e.previous.verdict_label)}» → ${esc(F.dateFull(v.experiments.as_of))} «${esc(e.verdict_label)}»`,
+      aside: `<a href="${EA.link("experiments.html")}#x-${esc(e.id)}">실험 현황</a>` })).join("")}
+
+    <section class="section">
+      ${U.sectionHead("핵심 지표", `${M.this_label} 값 · ${M.compare_label} 대비 변화 · ${M.baseline_label} · 표시 상태(rules/display.yaml)`)}
+      <div class="kpi-grid">${ms.map(card).join("")}</div>
+    </section>
+
+    <section class="grid">
+      <div class="span-8">${U.chartCard({ id: "c-lead", title: `${lead.name} 추이`, subtitle: `단위 ${lead.unit} · ${lead.series.length}${M.unit_word === "주" ? "주" : "개월"} · 점선은 ${M.baseline_label} · 번호는 실험 시작 · 종료`,
+        after: v.annotations.length ? U.annotationList(v.annotations) : "", source: lead.source })}</div>
+      <section class="card span-4">
+        <div class="card__head"><div><h3 class="card__title">${esc(lead.name)} 판정 근거</h3><p class="card__sub">${esc(lead.reason || "")}</p></div>${U.verdictBadge(lead.verdict)}</div>
+        <div class="card__body" style="display:grid;gap:var(--s4)">${MOD.change ? U.evidenceList(lead.checkList) + U.sentences(lead.evidence) : U.notBuilt("change")}</div>
+        ${U.sourceFooter({ rule: M.judge_rule, html: `<a href="${EA.link("change.html")}#m-${esc(lead.id)}">변화 판정에서 보기</a>` })}
+      </section>
+    </section>
+
+    <section class="grid">
+      <section class="card span-6">
+        <div class="card__head"><div><h3 class="card__title">실험 ${X.length}건</h3><p class="card__sub">판정 기준일 ${esc(F.dateFull(v.experiments.as_of))} · 지난 시점 ${esc(F.dateFull(v.experiments.previous_as_of))}${running.length ? ` · 진행 중 ${running.length}건` : " · 진행 중 없음"}</p></div><a class="card__link" href="${EA.link("experiments.html")}">실험 현황</a></div>
+        <div class="card__body">${MOD.experiments ? `<div id="t-exp"></div>` : U.notBuilt("experiments")}</div>
+      </section>
+      <section class="card span-6">
+        <div class="card__head"><div><h3 class="card__title">데이터 품질</h3><p class="card__sub">원천 테이블 ${(Q.tables || []).length}개 · 검사 ${F.num((Q.findings || []).length)}건</p></div><a class="card__link" href="${EA.link("quality.html")}">데이터 품질</a></div>
+        <div class="card__body" style="display:grid;gap:var(--s4)">
+          ${U.kv([
+            ["통과", F.num((Q.tables || []).filter((t) => t.status === "pass").length), "개"],
+            ["경고", F.num((Q.warned_tables || []).length), "개"],
+            ["차단", F.num((Q.blocked_tables || []).length), "개"],
+            ["회색 지표", F.num((S.gray_kpis || []).length), "개"],
+          ])}
+          ${nonPass.length ? U.sentences(nonPass.map((f) => f.message)) : `<p class="muted">경고 · 차단이 없습니다.</p>`}
+        </div>
+      </section>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><div><h3 class="card__title">담당자 코멘트</h3><p class="card__sub">담당자가 쓴 문장을 고치지 않고 싣습니다 (notes.md · rules/report.yaml)</p></div></div>
+      <div class="card__body">${v.human_note ? `<p class="human-line">${esc(v.human_note.text)}</p>` : `<p class="human-line human-line--empty">이번 주기에 담당자가 쓴 한 줄이 없습니다.</p>`}</div>
+    </section>
+
+    <footer class="page__foot"><span>스냅샷 <code>${esc(v.file)}</code></span><span>DB <code>${esc(M.source.database || "")}</code></span><span>정의서 <code>${esc(M.source.definitions || "")}</code></span><span>스냅샷 시각 ${esc(F.datetime(M.snapshot_at))}</span></footer>
+  `);
+
+  if (MOD.experiments) U.dataTable("#t-exp", { caption: "실험 요약", rows: X, sortable: false, dense: true, columns: [
+    { key: "id", label: "실험", strong: true, format: (x, r) => `${esc(x)}<span class="cell-sub">${esc(r.name)}</span>` },
+    { key: "measure", label: "단계", format: (x) => esc(x.metric) },
+    { key: "test", label: "상대 효과", type: "num", format: (x, r) => (r.status !== "완료" ? "—" : r.verdict === "무효" ? `<span class="faint">읽지 않음</span>` : F.pct(x && x.lift_pct, 1)) },
+    { key: "verdict", label: "판정", format: (x, r) => U.expBadge(x, r.verdict_label) + (r.verdict_changed ? `<span class="cell-sub">바뀜 · 전: ${esc(r.previous.verdict_label)}</span>` : "") },
+  ] });
+  EA.charts.trend("#c-lead", lead, { cycle: v.cycle, marks, baselineLabel: M.baseline_label, unconfirmed: !lead.matured });
+});
+</script>
+</body>
+</html>

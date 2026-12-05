@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>데이터 품질</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+EA.boot({ id: "quality", title: "데이터 품질", group: "점검" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, Q = v.quality, S = v.summary;
+  const T = Q.tables || [], FD = Q.findings || [], nonPass = FD.filter((f) => f.level !== "pass");
+  const late = FD.filter((f) => f.rule === "after_cutoff" && f.level !== "pass");
+  const RULE = { min_rows: "최소 행 수", required: "필수 컬럼", types: "타입", key: "키 중복", nulls: "결측값", latest: "최신 날짜", after_cutoff: "마감일 뒤 행" };
+  // 이 테이블을 읽는 지표(kpis[].lineage.tables) — 품질 검사가 막으면 회색이 되는 카드
+  const readers = (t) => v.metrics.filter((m) => (m.source.tables || []).includes(t)).map((m) => m.name);
+  const ING = Q.ingest || [];
+  const vr = v.verify;
+  let rule = EA.param("rule") || "nonpass";
+
+  EA.html("#ea-page", `
+    <section class="grid">
+      <div class="card span-8"><div class="card__body">${U.kv([
+        ["원천 테이블", F.num(T.length), "개"], ["통과", F.num(T.filter((t) => t.status === "pass").length), "개"],
+        ["경고", F.num((Q.warned_tables || []).length), "개"], ["차단", F.num((Q.blocked_tables || []).length), "개"],
+        ["검사", F.num(FD.length), "건"], ["받은 행 합계", F.compact(T.reduce((a, t) => a + (t.rows || 0), 0)), "행"],
+      ])}</div>${U.sourceFooter({ rule: "rules/gates.yaml", note: `데이터 마감 ${F.dateFull(M.data_cutoff)} — gates.yaml cutoff_from 컬럼들의 최신 날짜 가운데 가장 이른 날`, snapshot_at: M.snapshot_at })}</div>
+      <div class="card span-4"><div class="card__head"><div><h3 class="card__title">보여 주지 않는 지표</h3><p class="card__sub">rules/display.yaml — 차단 원천 → 회색, 최소 표본 미달 → «${esc((v.rules.display || {}).small_sample_text || "표본 부족")}»</p></div></div>
+        <div class="card__body">${U.kv([["회색", F.num((S.gray_kpis || []).length), "개"], ["값 숨김", F.num((S.hidden_kpis || []).length), "개"]])}
+        ${U.sentences([...(S.gray_kpis || []).map((id) => `${(v.metricById[id] || {}).name || id}: 회색 — ${(v.metricById[id] || { display: {} }).display.gray_text || ""}`),
+          ...(S.hidden_kpis || []).map((id) => { const m = v.metricById[id] || { display: {} }; return `${m.name || id}: ${m.display.reason || m.hiddenText || ""}`; })])}</div></div>
+    </section>
+    ${(Q.blocked_tables || []).map((t) => U.alertBand("gate", { title: `${t}: 품질 검사 차단`, body: `이 테이블을 읽는 지표(${esc(readers(t).join(", ") || "없음")})는 회색으로 둡니다.` })).join("")}
+    ${late.map((f) => U.alertBand("sample", { title: `지연 도착 경고 — ${f.table}`, body: `${esc(f.message)}. 이 행들은 데이터 마감일 뒤라 이번 스냅샷의 기간 계산에 들어가지 않습니다.`, aside: `${F.num(f.value)}행` })).join("")}
+
+    ${vr ? `<section class="card"><div class="card__head"><div><h3 class="card__title">검증 — 스냅샷 숫자를 독립 SQL로 다시 셈</h3><p class="card__sub">tools/verify_exchange.py · ${esc(F.datetime(vr.snapshot_generated_at))} 스냅샷 대상 · 건너뜀 ${F.num((vr.skipped || []).length || vr.skipped || 0)}</p></div>${U.statusPill(vr.ok ? "pass" : "fail", vr.ok ? "통과" : "어긋남 있음")}</div>
+      <div class="card__body"><div id="t-verify"></div></div></section>` : U.alertBand("info", { title: "검증 결과가 화면 폴더에 없습니다", body: "python tools/verify_exchange.py (월간은 --cycle monthly) → python tools/publish_site.py 를 돌리면 여기에 대조 건수가 나옵니다." })}
+
+    <section class="section">
+      ${U.sectionHead("테이블 품질 검사", "테이블마다 계약 검사 결과 · 받은 행 · 날짜 범위 · 계약 이유 · 이 테이블을 읽는 지표")}
+      <div class="card"><div id="t-tables"></div>${U.sourceFooter({ rule: "rules/gates.yaml", note: "quality.tables" })}</div>
+    </section>
+
+    <section class="section">
+      ${U.sectionHead("검사 결과", "규칙 하나의 결과(quality.findings)", U.chips([{ id: "nonpass", label: `경고 · 차단 ${nonPass.length}` }, { id: "all", label: `전체 ${FD.length}` },
+        ...Object.keys(RULE).filter((r) => FD.some((f) => f.rule === r)).map((r) => ({ id: r, label: `${RULE[r]} ${FD.filter((f) => f.rule === r).length}` }))], rule, "rule"))}
+      <div class="card"><div id="t-find"></div></div>
+    </section>
+
+    ${ING.length ? `<section class="section">${U.sectionHead("적재한 배치", "pipeline/ingest.py — 새 배치를 계약 검사 뒤 clean.duckdb에 이어 붙인 기록(quality.ingest)")}
+      <div class="card"><div id="t-ingest"></div></div></section>` : ""}
+
+    <section class="section">
+      ${U.sectionHead("정리 규칙", "구축 단계에 승인한 정리 단계(quality.cleaning) — 변환에 실패해 비운 행 수")}
+      <div class="card"><div id="t-clean"></div>${U.sourceFooter({ definition: (Q.cleaning || {}).file })}</div>
+    </section>
+  `);
+
+  U.dataTable("#t-tables", { caption: "테이블 품질 검사", rows: T, sortKey: null, columns: [
+    { key: "table", label: "테이블", strong: true, format: (x) => `<code>${esc(x)}</code>` },
+    { key: "status", label: "품질 검사", sortValue: (r) => ({ block: 0, warn: 1, pass: 2 }[r.status]), format: (x) => U.gatePill(x) },
+    { key: "rows", label: "받은 행", type: "num", format: (x) => F.num(x) },
+    { key: "earliest", label: "날짜 범위", type: "num", format: (x, r) => (r.latest ? `${F.dateFull(x)} ~ ${F.dateFull(r.latest)}` : `<span class="faint">날짜 컬럼 없음</span>`) },
+    { key: "checks", label: "검사 · 실패", type: "num", format: (x, r) => `${F.num(x)} · <b>${F.num(r.failed)}</b>` },
+    { key: "readers", label: "읽는 지표", sortValue: (r) => readers(r.table).length, format: (x, r) => esc(readers(r.table).join(", ")) || `<span class="faint">이 주기 지표 없음</span>` },
+    { key: "why", label: "계약 이유", wrap: true, sortable: false, format: (x) => `<span class="muted">${esc(x)}</span>` },
+  ] });
+  const drawFind = () => U.dataTable("#t-find", { caption: "검사 결과", dense: true, sortKey: null,
+    rows: FD.filter((f) => rule === "all" ? true : rule === "nonpass" ? f.level !== "pass" : f.rule === rule),
+    columns: [
+      { key: "level", label: "결과", sortValue: (r) => ({ block: 0, warn: 1, pass: 2 }[r.level]), format: (x) => U.gatePill(x) },
+      { key: "table", label: "테이블", format: (x) => `<code>${esc(x)}</code>` },
+      { key: "rule", label: "규칙", format: (x) => `${esc(RULE[x] || x)}<span class="cell-sub">${esc(x)}</span>` },
+      { key: "message", label: "내용", wrap: true },
+    ] });
+  drawFind();
+  document.querySelectorAll("[data-rule]").forEach((b) => b.addEventListener("click", () => { rule = b.dataset.rule; document.querySelectorAll("[data-rule]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawFind(); }));
+
+  if (vr) U.dataTable("#t-verify", { caption: "검증", sortable: false, dense: true, rows: Object.entries(vr.by_area || {}).map(([k, x]) => ({ area: k, ...x })).concat([{ area: "합계", checked: vr.checked, mismatches: vr.mismatches }]),
+    columns: [
+      { key: "area", label: "대조 영역", strong: true, format: (x) => esc({ kpi: "KPI 값 · 분자 · 분모 (손 SQL)", segment: "세그먼트 기여 합 = 전체 차이", experiment: "실험 판정 · 레지스트리 (손 SQL)", sample_size: "필요 표본 크기 공식" }[x] || x) },
+      { key: "checked", label: "대조", type: "num", format: (x) => F.num(x) },
+      { key: "mismatches", label: "어긋남", type: "num", format: (x) => `<b>${F.num(x)}</b>` },
+    ] });
+  if (ING.length) U.dataTable("#t-ingest", { caption: "적재한 배치", sortable: false, dense: true, rows: ING.flatMap((b) => (b.files || []).map((f) => Object.assign({ batch: b }, f))), columns: [
+    { key: "batch", label: "배치", strong: true, format: (x) => `${esc(x.batch_id)}<span class="cell-sub">${esc(x.period ? x.period.start + " ~ " + x.period.end : "")} · ${esc(F.datetime(x.ingested_at))}</span>` },
+    { key: "file", label: "파일", format: (x, r) => `<code>${esc(x)}</code><span class="cell-sub">→ ${esc(r.table)} · ${esc(r.mode)}</span>` },
+    { key: "rows", label: "행", type: "num", format: (x) => F.num(x) },
+    { key: "status", label: "결과", format: (x) => U.statusPill(x === "accepted" ? "pass" : "fail", x === "accepted" ? "받음" : x === "rejected" ? "거부" : x) },
+    { key: "reasons", label: "이유", wrap: true, format: (x) => esc((x || []).map((r) => (typeof r === "string" ? r : r.message || JSON.stringify(r))).join(" · ")) || `<span class="faint">—</span>` },
+  ] });
+  U.dataTable("#t-clean", { caption: "정리 규칙", sortable: false, dense: true, rows: (Q.cleaning || {}).steps || [], columns: [
+    { key: "id", label: "단계", strong: true },
+    { key: "kind", label: "종류", format: (x) => `<code>${esc(x)}</code>` },
+    { key: "table", label: "테이블", format: (x) => `<code>${esc(x)}</code>` },
+    { key: "decision", label: "결정", format: (x) => U.statusPill(x === "approve" ? "pass" : "hold", x === "approve" ? "승인" : x === "review" ? "검토 중" : x) },
+    { key: "fail_rows", label: "실패 행", type: "num", format: (x) => (x == null ? "—" : F.num(x)) },
+    { key: "why", label: "이유", wrap: true, format: (x) => `<span class="muted">${esc(x)}</span>` },
+  ] });
+});
+</script>
+</body>
+</html>

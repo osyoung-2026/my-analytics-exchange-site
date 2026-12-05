@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>변화 판정</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+// 변화 판정 — 지난 주기 대비 변화를 회의에서 말해도 되는가. 숫자 · 문장은 스냅샷(kpis[].verdict)에서만 옵니다. 다시 세지 않습니다.
+EA.boot({ id: "change", title: "변화 판정", group: "보기" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, C = EA.charts;
+  if (!v.modules.change) { EA.html("#ea-page", `<section class="card">${U.notBuilt("change")}</section>`); return; }
+
+  const RC = v.rules.change || {}, CH = RC.chance || {}, XM = CH.xmr || {}, SM = RC.sample || {};
+  const ms = v.metrics, S = v.summary;
+  const ORDER = { real: 0, hold: 1, noise: 2 };
+  const count = (k) => ms.filter((m) => m.verdict === k).length;
+  const props = ms.filter((m) => m.kind === "proportion");
+  let only = EA.param("verdict") || "all";
+  const shown = (m) => only === "all" || m.verdict === only;
+  // 해당 업무 없음 — 분모에 들 건이 아예 없는 주기. 스냅샷 checks.sample.no_activity · activity_label 그대로 쓴다
+  const act = (m) => (m.checks && m.checks.sample) || {};
+  const noNow = (m) => act(m).no_activity === "current";
+  const noPrev = (m) => act(m).no_activity === "previous";
+  ms.forEach((m) => { if (act(m).no_activity) (m.checkList || []).forEach((c) => { if (c.id === "sample") c.state = "해당 업무 없음"; }); });
+  const tag = (t) => `<span class="tag-insufficient">${esc(t)}</span>`;
+  const valueOf = (m, f) => (m.gray ? tag(m.hiddenText || "")
+    : f === "current" && noNow(m) ? tag(act(m).activity_label)
+    : f === "previous" && (noPrev(m) || (noNow(m) && !(m.prev && m.prev.denominator))) ? tag("해당 업무 없음")
+    : U.metricValue(m, f));
+  const usesXmr = ms.some((m) => m.kind !== "proportion");   // 관리도는 개수 · 값 지표가 있을 때만 설명한다
+
+  // 판정 한 줄 요약에 쓰는 «말해도 되는가»
+  const SAY = { real: "회의에서 «변했다»고 말할 수 있습니다", noise: "변동 범위 안 — «변했다»고 말하지 않습니다", hold: "판정하지 않습니다 — 숫자는 참고로만 봅니다" };
+
+  const detail = (m) => {
+    const ch = m.checks.chance || {}, hidden = !m.show || m.gray;
+    const flags = (m.flags || []).map((f) => `<span class="verdict verdict--flag">${EA.icon("flag")}${esc(f)}</span>`).join(" ");
+    let viz = "";
+    if (hidden) viz = U.emptyState({ icon: "empty", title: m.gray ? "원천 데이터 확인 필요" : noNow(m) ? act(m).activity_label : (m.hiddenText || "값 없음"), body: esc(noNow(m) ? act(m).why : (m.display.reason || "")) });
+    else if (ch.method === "xmr" && !ch.skipped && ch.lower != null) viz = `<div class="chart-label muted">관리도 — ${ch.on === "change" ? "주기 사이 증감" : "값"}과 관리 한계</div><div id="c-ctl-${esc(m.id)}" class="chart chart--sm" role="img" aria-label="${esc(m.name)} 관리도"></div>`;
+    else if (ch.method === "two_proportion_z" && !ch.skipped) {
+      const span = Math.max(Math.abs(ch.ci_pp[0]), Math.abs(ch.ci_pp[1]), Math.abs(ch.diff_pp)) * 1.15 || 1;
+      viz = `<div class="chart-label muted">차이 ${esc(F.pp(ch.diff_pp))} · ${F.num(ch.ci_level * 100, 0)}% 구간 ${esc(F.ci(ch.ci_pp, "%"))} (점선 = 차이 없음)</div>
+        ${U.ciBar(ch.diff_pp, ch.ci_pp, [-span, span], m.verdict)}
+        <div id="c-tr-${esc(m.id)}" class="chart chart--sm" role="img" aria-label="${esc(m.name)} 추이"></div>`;
+    } else viz = U.emptyState({ icon: "empty", title: "그릴 점검 값이 없습니다", body: esc(m.reason || "") });
+    return `<section class="card" id="m-${esc(m.id)}" data-verdict-card="${esc(m.verdict)}">
+      <div class="card__head"><div><h3 class="card__title">${esc(m.name)}</h3><p class="card__sub">${esc(m.reason || "")}</p></div>${flags}${U.verdictBadge(m.verdict, { size: "lg" })}</div>
+      <div class="card__body"><div class="grid">
+        <div class="span-5" style="display:grid;gap:var(--s4);align-content:start">
+          <div>${U.kv([["이번", valueOf(m, "current")], [M.compare_label, valueOf(m, "previous")], ["변화", m.show && !m.gray ? U.delta(U.changeText(m), m.change.abs) : "—"]])}</div>
+          ${U.evidenceList(m.checkList)}
+          <div><div class="muted" style="font-size:12px;margin-bottom:var(--s2)">근거 문장 — 보고서 2절에 그대로 실립니다 (숫자만)</div>${U.sentences(m.evidence)}</div>
+        </div>
+        <div class="span-7" style="display:grid;gap:var(--s2);align-content:start">${viz}</div>
+      </div></div>
+      ${U.sourceFooter({ definition: m.source.definition, tables: m.source.tables, rule: M.judge_rule, snapshot_at: m.source.snapshot_at, note: SAY[m.verdict] })}
+    </section>`;
+  };
+
+  const steps = [
+    ["na", "1 데이터 성숙도", "원천 테이블이 주기 끝까지 들어왔고, 정의서의 성숙 기간(지표마다 다름)이 지났는가"],
+    ["na", "2 표본", `비율: 분모가 정의서 최소 표본 이상, 분자와 나머지가 각각 ${F.num(SM.min_events)} 이상. 분모에 들 건이 아예 없으면 «표본 부족»이 아니라 «해당 업무 없음»`],
+    ["na", "3 통계적 유의성", `비율: 두 비율 검정(유의수준 ${F.num(CH.alpha, 2)})${usesXmr ? ` · 개수 · 값: 관리도(XmR, k = ${F.num(XM.k, 2)}, 이력 ${F.num(XM.min_history)}개 이상)` : ""}`],
+    ["flag", "믹스 효과 꼬리표", `비율 변화의 ${F.share(RC.confounding && RC.confounding.mix_share_flag)} 이상이 구성비 이동이면 표시 — 판정은 바꾸지 않음`],
+  ];
+  const multi = `지표마다 따로 검정했고 다중 비교 보정은 하지 않았습니다. 비율 지표는 아무 변화가 없어도 지표마다 약 ${F.num((CH.alpha || 0) * 100, 0)}% 확률로 «${esc(RC.labels.real)}»이 나올 수 있습니다.${usesXmr ? ` 관리도 지표는 이력의 변동 폭(k = ${F.num(XM.k, 2)})으로 한계를 그어 이 확률이 더 낮습니다.` : ""}`;
+  const alarm = [CH.false_alarm_note, CH.noise_note].filter(Boolean);   // 문장과 그 안의 숫자는 rules/judge.yaml 에 있다
+  const size = `«${esc(RC.labels.real)}»은 지난 주기와 다르다는 뜻이고 말할 만한 크기인지는 따로 정하지 않았습니다. 증감폭과 구간을 보고 판단합니다.`;
+  const lim = (v.limits || []).filter((l) => l.metric === null || ms.some((m) => m.id === l.metric && m.verdict !== "none"));
+
+  const drawTable = () => U.dataTable("#t-verdicts", { caption: "지표별 변화 판정", sortKey: "verdict", sortDir: "asc", dense: true,
+    rows: ms.filter(shown), columns: [
+      { key: "name", label: "지표", strong: true, format: (x, r) => `<a href="#m-${esc(r.id)}">${esc(x)}</a>` },
+      { key: "current", label: M.this_label, type: "num", sortValue: (r) => (r.current == null ? -Infinity : r.current), format: (x, r) => valueOf(r, "current") },
+      { key: "previous", label: M.compare_label, type: "num", sortValue: (r) => (r.previous == null ? -Infinity : r.previous), format: (x, r) => valueOf(r, "previous") },
+      { key: "change", label: "변화", type: "num", sortValue: (r) => (r.change && r.change.abs != null ? r.change.abs : -Infinity), format: (x, r) => (r.show && !r.gray ? U.delta(U.changeText(r), r.change.abs) : "—") },
+      { key: "verdict", label: "판정", sortValue: (r) => ORDER[r.verdict] ?? 3, format: (x) => U.verdictBadge(x) },
+      { key: "checkList", label: "점검", sortable: false, format: (x) => U.evidenceDots(x) },
+      { key: "reason", label: "이유", wrap: true, sortable: false, format: (x) => `<span class="muted">${esc(x || "")}</span>` },
+    ] });
+
+  EA.html("#ea-page", `
+    <section class="grid">
+      <div class="card span-8">
+        <div class="card__head"><div><h2 class="card__title">판정 절차</h2><p class="card__sub">앞 점검에서 걸리면 «${esc(RC.labels.hold)}»이고, 뒤의 숫자는 계산해서 참고로만 싣습니다 — 기준값은 <code>rules/judge.yaml</code>의 change</p></div></div>
+        <div class="card__body" style="display:grid;gap:var(--s2)">${steps.map(([s, l, n]) => U.gateCell(s, l, n)).join("")}</div>
+        ${U.sourceFooter({ rule: M.judge_rule, snapshot_at: M.snapshot_at, note: `${M.period_label} 대 ${M.prev_label} · 이력 ${F.num(M.window)}${M.unit_word}` })}
+      </div>
+      <div class="card span-4">
+        <div class="card__head"><div><h2 class="card__title">판정</h2><p class="card__sub">지표 ${F.num(ms.length)}개</p></div></div>
+        <div class="card__body" style="display:grid;gap:var(--s4)">
+          ${U.verdictTally(S.verdict_counts)}
+          ${U.kv([["유의수준", F.num(CH.alpha, 2)], ...(usesXmr ? [["관리도 k", F.num(XM.k, 2)], ["최소 이력", F.num(XM.min_history), `${M.unit_word}`]] : [["사건 수 하한", F.num(SM.min_events)]])])}
+          ${alarm.length ? `<div class="muted" style="font-size:12.5px">${U.sentences(alarm)}</div>` : ""}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      ${U.sectionHead("지표별 판정", `${M.this_label} 값을 ${M.compare_label} 값과 비교했습니다. 점검 점은 왼쪽부터 데이터 성숙도 · 표본 · 통계적 유의성 · 믹스 효과입니다.`,
+        U.chips([{ id: "all", label: `전체 ${F.num(ms.length)}` }, { id: "real", label: `${RC.labels.real} ${F.num(count("real"))}` },
+          { id: "noise", label: `${RC.labels.noise} ${F.num(count("noise"))}` }, { id: "hold", label: `${RC.labels.hold} ${F.num(count("hold"))}` }], only, "verdict"))}
+      <div class="card"><div id="t-verdicts"></div>${U.sourceFooter({ rule: M.judge_rule, note: "kpis[].verdict · SCHEMA.md 3.1" })}</div>
+    </section>
+
+    <section class="section" id="details">
+      ${U.sectionHead("판정 근거", "지표마다 점검 결과 · 근거 문장 · 차트. 판정 이름을 눌러도 같은 근거가 나옵니다.")}
+      <div style="display:grid;gap:var(--s4)">${ms.slice().sort((a, b) => (ORDER[a.verdict] ?? 3) - (ORDER[b.verdict] ?? 3)).map(detail).join("")}</div>
+    </section>
+
+    <section class="card">
+      <div class="card__head"><div><h3 class="card__title">한계</h3><p class="card__sub">이 판정이 말하지 못하는 것</p></div></div>
+      <div class="card__body">${U.sentences([multi, ...alarm, size, ...lim.map((l) => (l.metric ? `${(v.metricById[l.metric] || {}).name || l.metric}: ${l.text}` : l.text))])}</div>
+    </section>
+
+    <footer class="page__foot"><span>스냅샷 <code>${esc(v.file)}</code></span><span>판정 규칙 <code>${esc(M.judge_rule)}</code></span><span>스냅샷 시각 ${esc(F.datetime(M.snapshot_at))}</span></footer>
+  `);
+
+  drawTable();
+  // 차트 — 점검 값이 있는 지표만. 숨긴 값(표본 부족 · 회색)은 그리지 않는다
+  ms.forEach((m) => {
+    const ch = m.checks.chance || {}, hidden = !m.show || m.gray;
+    if (hidden || ch.skipped) return;
+    if (ch.method === "xmr" && ch.lower != null) C.control(`#c-ctl-${m.id}`, m, { cycle: v.cycle, currentPeriod: M.period_start });
+    else if (ch.method === "two_proportion_z") C.trend(`#c-tr-${m.id}`, m, { cycle: v.cycle, marks: EA.annotationMarks(v, m.series), baselineLabel: M.baseline_label, unconfirmed: !m.matured });
+  });
+  document.querySelectorAll("[data-verdict]").forEach((b) => b.addEventListener("click", () => {
+    only = b.dataset.verdict;
+    document.querySelectorAll("[data-verdict]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    drawTable();
+    document.querySelectorAll("[data-verdict-card]").forEach((c) => { c.style.display = only === "all" || c.dataset.verdictCard === only ? "" : "none"; });
+    C.resizeAll();
+  }));
+  if (only !== "all") document.querySelectorAll("[data-verdict-card]").forEach((c) => { c.style.display = c.dataset.verdictCard === only ? "" : "none"; });
+  if (location.hash) { const t = document.querySelector(CSS.escape ? "#" + CSS.escape(location.hash.slice(1)) : location.hash); if (t) t.scrollIntoView(); }
+});
+</script>
+</body>
+</html>

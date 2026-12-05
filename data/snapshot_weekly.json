@@ -1,0 +1,6464 @@
+{
+ "schema_version": "1.0",
+ "cycle": "weekly",
+ "title": "국제교류 총 현황",
+ "generated_at": "2026-12-05T16:46:36+09:00",
+ "data_cutoff": "2026-11-29",
+ "modules": {
+  "change": true,
+  "segments": true,
+  "experiments": true,
+  "sample_size": true
+ },
+ "period": {
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "label": "2026-W48 (2026-11-23 ~ 2026-11-29)"
+ },
+ "previous_period": {
+  "start": "2026-11-16",
+  "end": "2026-11-22",
+  "label": "2026-W47 (2026-11-16 ~ 2026-11-22)"
+ },
+ "history_periods": [
+  "2025-11-24",
+  "2025-12-01",
+  "2025-12-08",
+  "2025-12-15",
+  "2025-12-22",
+  "2025-12-29",
+  "2026-01-05",
+  "2026-01-12",
+  "2026-01-19",
+  "2026-01-26",
+  "2026-02-02",
+  "2026-02-09",
+  "2026-02-16",
+  "2026-02-23",
+  "2026-03-02",
+  "2026-03-09",
+  "2026-03-16",
+  "2026-03-23",
+  "2026-03-30",
+  "2026-04-06",
+  "2026-04-13",
+  "2026-04-20",
+  "2026-04-27",
+  "2026-05-04",
+  "2026-05-11",
+  "2026-05-18",
+  "2026-05-25",
+  "2026-06-01",
+  "2026-06-08",
+  "2026-06-15",
+  "2026-06-22",
+  "2026-06-29",
+  "2026-07-06",
+  "2026-07-13",
+  "2026-07-20",
+  "2026-07-27",
+  "2026-08-03",
+  "2026-08-10",
+  "2026-08-17",
+  "2026-08-24",
+  "2026-08-31",
+  "2026-09-07",
+  "2026-09-14",
+  "2026-09-21",
+  "2026-09-28",
+  "2026-10-05",
+  "2026-10-12",
+  "2026-10-19",
+  "2026-10-26",
+  "2026-11-02",
+  "2026-11-09",
+  "2026-11-16"
+ ],
+ "source": {
+  "workspace": "workspace/",
+  "database": "workspace/clean.duckdb",
+  "definitions": "workspace/semantic/metrics/",
+  "rules": [
+   "rules/judge.yaml",
+   "rules/gates.yaml",
+   "rules/display.yaml",
+   "rules/report.yaml",
+   "rules/experiments.yaml"
+  ]
+ },
+ "summary": {
+  "verdict_counts": {
+   "판단 보류": 4,
+   "노이즈": 1,
+   "유의한 변화": 1
+  },
+  "facts": [
+   "[아웃바운드] 지원 완료율 값 없음 (지난 주기 값 없음) — 판단 보류",
+   "[아웃바운드] 내부 선발 합격률 값 없음 (지난 주기 값 없음) — 판단 보류",
+   "[아웃바운드] 협정교 수락률 76.19% (지난 주기 72.73%) — 노이즈",
+   "[인바운드] 서류 보완 요청률 55.00% (지난 주기 34.34%) — 유의한 변화",
+   "[인바운드] 입학허가서 기한 내 발급률 값 없음 (지난 주기 값 없음) — 판단 보류",
+   "[인바운드] 비자 서류 기한 내 제출률 값 없음 (지난 주기 값 없음) — 판단 보류"
+  ],
+  "gray_kpis": [],
+  "hidden_kpis": [
+   "out_application_completion_rate",
+   "out_selection_rate",
+   "in_coe_timely_rate",
+   "in_visa_docs_on_time_rate"
+  ],
+  "experiments_changed": []
+ },
+ "kpis": [
+  {
+   "id": "out_application_completion_rate",
+   "name": "[아웃바운드] 지원 완료율",
+   "unit": "%",
+   "purpose": "그 기간에 지원을 시작한 건 가운데, 시작 당일이나 다음 날 지원서를 제출한 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {},
+   "previous": {},
+   "coverage_start": null,
+   "change": {
+    "abs": null,
+    "rel_pct": null
+   },
+   "history": [
+    {
+     "period": "2025-11-24"
+    },
+    {
+     "period": "2025-12-01"
+    },
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23",
+     "value": 71.95121951219512,
+     "numerator": 59,
+     "denominator": 82
+    },
+    {
+     "period": "2026-03-30",
+     "value": 64.70588235294117,
+     "numerator": 66,
+     "denominator": 102
+    },
+    {
+     "period": "2026-04-06",
+     "value": 69.16666666666667,
+     "numerator": 83,
+     "denominator": 120
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21",
+     "value": 70.45454545454545,
+     "numerator": 62,
+     "denominator": 88
+    },
+    {
+     "period": "2026-09-28",
+     "value": 58.095238095238095,
+     "numerator": 61,
+     "denominator": 105
+    },
+    {
+     "period": "2026-10-05",
+     "value": 69.6,
+     "numerator": 87,
+     "denominator": 125
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    }
+   ],
+   "history_mean": 67.32892534693109,
+   "history_n": 6,
+   "trend": [
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23",
+     "value": 71.95121951219512,
+     "numerator": 59,
+     "denominator": 82
+    },
+    {
+     "period": "2026-03-30",
+     "value": 64.70588235294117,
+     "numerator": 66,
+     "denominator": 102
+    },
+    {
+     "period": "2026-04-06",
+     "value": 69.16666666666667,
+     "numerator": 83,
+     "denominator": 120
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21",
+     "value": 70.45454545454545,
+     "numerator": 62,
+     "denominator": 88
+    },
+    {
+     "period": "2026-09-28",
+     "value": 58.095238095238095,
+     "numerator": 61,
+     "denominator": 105
+    },
+    {
+     "period": "2026-10-05",
+     "value": 69.6,
+     "numerator": 87,
+     "denominator": 125
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    },
+    {
+     "period": "2026-11-23"
+    }
+   ],
+   "verdict": {
+    "code": "hold",
+    "label": "판단 보류",
+    "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": false,
+      "complete": true,
+      "matured": false,
+      "maturity_days": 1,
+      "ready_date": "2026-11-30",
+      "table": "out_applications",
+      "latest": "2026-11-29",
+      "why": "주기 끝 2026-11-29 + 성숙 기간 1일 = 2026-11-30 전입니다(최신 2026-11-29) — 지표가 확정되기 전입니다"
+     },
+     "sample": {
+      "ok": false,
+      "min_sample": 50,
+      "denominator": null,
+      "previous_denominator": null,
+      "min_events": 10,
+      "no_activity": "current",
+      "activity_label": "이번 주 해당 업무 없음",
+      "why": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "skipped": true
+     }
+    },
+    "evidence": [
+     "데이터 성숙도: 주기 끝 2026-11-29 + 성숙 기간 1일 = 2026-11-30 전입니다(최신 2026-11-29) — 지표가 확정되기 전입니다",
+     "해당 업무: 이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+    ]
+   },
+   "display": {
+    "show": false,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/out_application_completion_rate.yaml",
+    "tables": [
+     "out_applications"
+    ],
+    "columns": [
+     {
+      "column": "out_applications.started_date",
+      "raw": [
+       "out_applications.started_date"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [
+     {
+      "name": "out_applications.제출_1일안",
+      "sql": "{.submitted_date} IS NOT NULL AND {.submitted_date} <= {.started_date} + INTERVAL 1 DAY",
+      "why": "시작 당일이나 다음 날 제출한 지원서면 참"
+     }
+    ],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  },
+  {
+   "id": "out_selection_rate",
+   "name": "[아웃바운드] 내부 선발 합격률",
+   "unit": "%",
+   "purpose": "그 기간에 심사 결과를 통보한 건 가운데 선발된 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {},
+   "previous": {},
+   "coverage_start": null,
+   "change": {
+    "abs": null,
+    "rel_pct": null
+   },
+   "history": [
+    {
+     "period": "2025-11-24"
+    },
+    {
+     "period": "2025-12-01"
+    },
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20",
+     "value": 64.08450704225352,
+     "numerator": 91,
+     "denominator": 142
+    },
+    {
+     "period": "2026-04-27",
+     "value": 68.85245901639344,
+     "numerator": 84,
+     "denominator": 122
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19",
+     "value": 68.1159420289855,
+     "numerator": 94,
+     "denominator": 138
+    },
+    {
+     "period": "2026-10-26",
+     "value": 66.19718309859155,
+     "numerator": 94,
+     "denominator": 142
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    }
+   ],
+   "history_mean": 66.81252279655601,
+   "history_n": 4,
+   "trend": [
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20",
+     "value": 64.08450704225352,
+     "numerator": 91,
+     "denominator": 142
+    },
+    {
+     "period": "2026-04-27",
+     "value": 68.85245901639344,
+     "numerator": 84,
+     "denominator": 122
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19",
+     "value": 68.1159420289855,
+     "numerator": 94,
+     "denominator": 138
+    },
+    {
+     "period": "2026-10-26",
+     "value": 66.19718309859155,
+     "numerator": 94,
+     "denominator": 142
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    },
+    {
+     "period": "2026-11-23"
+    }
+   ],
+   "verdict": {
+    "code": "hold",
+    "label": "판단 보류",
+    "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": true,
+      "complete": true,
+      "matured": true,
+      "maturity_days": 0,
+      "ready_date": "2026-11-29",
+      "table": "out_applications",
+      "latest": "2026-11-29",
+      "why": "out_applications 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+     },
+     "sample": {
+      "ok": false,
+      "min_sample": 50,
+      "denominator": null,
+      "previous_denominator": null,
+      "min_events": 10,
+      "no_activity": "current",
+      "activity_label": "이번 주 해당 업무 없음",
+      "why": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "skipped": true
+     }
+    },
+    "evidence": [
+     "데이터 성숙도: out_applications 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음",
+     "해당 업무: 이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+    ]
+   },
+   "display": {
+    "show": false,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/out_selection_rate.yaml",
+    "tables": [
+     "out_applications"
+    ],
+    "columns": [
+     {
+      "column": "out_applications.is_selected",
+      "raw": [
+       "out_applications.is_selected"
+      ],
+      "cleaning_steps": []
+     },
+     {
+      "column": "out_applications.notified_date",
+      "raw": [
+       "out_applications.notified_date"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  },
+  {
+   "id": "out_partner_accept_rate",
+   "name": "[아웃바운드] 협정교 수락률",
+   "unit": "%",
+   "purpose": "그 기간에 협정교가 회신한 추천 건 가운데 수락한 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {
+    "value": 76.19047619047619,
+    "numerator": 32,
+    "denominator": 42
+   },
+   "previous": {
+    "value": 72.72727272727273,
+    "numerator": 32,
+    "denominator": 44
+   },
+   "coverage_start": null,
+   "change": {
+    "abs": 3.463203463203456,
+    "rel_pct": 4.761904761904745
+   },
+   "history": [
+    {
+     "period": "2025-11-24",
+     "value": 73.46938775510205,
+     "numerator": 36,
+     "denominator": 49
+    },
+    {
+     "period": "2025-12-01"
+    },
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04",
+     "value": 83.01886792452831,
+     "numerator": 44,
+     "denominator": 53
+    },
+    {
+     "period": "2026-05-11",
+     "value": 75.67567567567568,
+     "numerator": 28,
+     "denominator": 37
+    },
+    {
+     "period": "2026-05-18",
+     "value": 85.41666666666667,
+     "numerator": 41,
+     "denominator": 48
+    },
+    {
+     "period": "2026-05-25",
+     "value": 75.67567567567568,
+     "numerator": 28,
+     "denominator": 37
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02",
+     "value": 78.26086956521739,
+     "numerator": 36,
+     "denominator": 46
+    },
+    {
+     "period": "2026-11-09",
+     "value": 87.5,
+     "numerator": 49,
+     "denominator": 56
+    },
+    {
+     "period": "2026-11-16",
+     "value": 72.72727272727273,
+     "numerator": 32,
+     "denominator": 44
+    }
+   ],
+   "history_mean": 78.96805199876731,
+   "history_n": 8,
+   "trend": [
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04",
+     "value": 83.01886792452831,
+     "numerator": 44,
+     "denominator": 53
+    },
+    {
+     "period": "2026-05-11",
+     "value": 75.67567567567568,
+     "numerator": 28,
+     "denominator": 37
+    },
+    {
+     "period": "2026-05-18",
+     "value": 85.41666666666667,
+     "numerator": 41,
+     "denominator": 48
+    },
+    {
+     "period": "2026-05-25",
+     "value": 75.67567567567568,
+     "numerator": 28,
+     "denominator": 37
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02",
+     "value": 78.26086956521739,
+     "numerator": 36,
+     "denominator": 46
+    },
+    {
+     "period": "2026-11-09",
+     "value": 87.5,
+     "numerator": 49,
+     "denominator": 56
+    },
+    {
+     "period": "2026-11-16",
+     "value": 72.72727272727273,
+     "numerator": 32,
+     "denominator": 44
+    },
+    {
+     "period": "2026-11-23",
+     "value": 76.19047619047619,
+     "numerator": 32,
+     "denominator": 42
+    }
+   ],
+   "verdict": {
+    "code": "noise",
+    "label": "노이즈",
+    "reason": "두 비율 검정 p = 0.713 ≥ 유의수준 0.05",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": true,
+      "complete": true,
+      "matured": true,
+      "maturity_days": 0,
+      "ready_date": "2026-11-29",
+      "table": "out_applications",
+      "latest": "2026-11-29",
+      "why": "out_applications 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+     },
+     "sample": {
+      "ok": true,
+      "min_sample": 30,
+      "denominator": 42,
+      "previous_denominator": 44,
+      "min_events": 10,
+      "why": "분모 이번 42 · 지난 44 (최소 표본 30), 분자와 나머지 모두 10 이상"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "diff_pp": 3.463203463203457,
+      "ci_pp": [
+       -14.951152914784235,
+       21.877559841191147
+      ],
+      "z": 0.3679399023528267,
+      "p": 0.712918167687087,
+      "significant": false
+     },
+     "confounding": {
+      "method": "mix_rate_decomposition",
+      "threshold": 0.7,
+      "flag": false,
+      "top": {
+       "dim": "program_type",
+       "mix_pp": -1.4574314574314577,
+       "rate_pp": 4.92063492063492,
+       "total_pp": 3.463203463203456,
+       "mix_share": 0.2285067873303168
+      },
+      "by_dim": [
+       {
+        "dim": "partners.region",
+        "mix_pp": 0.2489177489177494,
+        "rate_pp": 3.2142857142857153,
+        "total_pp": 3.463203463203456,
+        "mix_share": 0.0718750000000001,
+        "n_rated": 0,
+        "n_opposite": 0,
+        "reversal": false
+       },
+       {
+        "dim": "program_type",
+        "mix_pp": -1.4574314574314577,
+        "rate_pp": 4.92063492063492,
+        "total_pp": 3.463203463203456,
+        "mix_share": 0.2285067873303168,
+        "n_rated": 0,
+        "n_opposite": 0,
+        "reversal": false
+       }
+      ]
+     }
+    },
+    "evidence": [
+     "이번 주기 76.19% · 지난 주기 72.73% — 차이 +3.46%p",
+     "데이터 성숙도: out_applications 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음",
+     "표본: 분모 이번 42 · 지난 44 (최소 표본 30), 분자와 나머지 모두 10 이상",
+     "두 비율 검정: 차이 +3.46%p, 95% 구간 [−14.95, +21.88]%p, z = 0.37, p = 0.713 (유의수준 0.05)"
+    ]
+   },
+   "display": {
+    "show": true,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "미확인",
+    "reason": "임계값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [
+    {
+     "dim": "partners.region",
+     "n_segments": 6,
+     "delta": 3.463203463203456,
+     "sum_of_contributions": 3.46320346320346,
+     "top": [
+      {
+       "segment": "북미",
+       "value": null,
+       "previous": null,
+       "contribution": -8.549783549783552,
+       "share_of_change": -2.4687500000000058,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 5,
+       "denominator": 7,
+       "previous_numerator": 9,
+       "previous_denominator": 12,
+       "weight": 0.16666666666666666,
+       "previous_weight": 0.2727272727272727,
+       "sample_ok": false
+      },
+      {
+       "segment": "중국",
+       "value": null,
+       "previous": null,
+       "contribution": 7.575757575757574,
+       "share_of_change": 2.187500000000004,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 7,
+       "denominator": 8,
+       "previous_numerator": 4,
+       "previous_denominator": 5,
+       "weight": 0.19047619047619047,
+       "previous_weight": 0.11363636363636363,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": null,
+       "contribution": 5.844155844155844,
+       "share_of_change": 1.6875000000000033,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 12,
+       "denominator": 16,
+       "previous_numerator": 10,
+       "previous_denominator": 15,
+       "weight": 0.38095238095238093,
+       "previous_weight": 0.3409090909090909,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "북미",
+       "value": null,
+       "previous": null,
+       "contribution": -8.549783549783552,
+       "share_of_change": -2.4687500000000058,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 5,
+       "denominator": 7,
+       "previous_numerator": 9,
+       "previous_denominator": 12,
+       "weight": 0.16666666666666666,
+       "previous_weight": 0.2727272727272727,
+       "sample_ok": false
+      },
+      {
+       "segment": "중국",
+       "value": null,
+       "previous": null,
+       "contribution": 7.575757575757574,
+       "share_of_change": 2.187500000000004,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 7,
+       "denominator": 8,
+       "previous_numerator": 4,
+       "previous_denominator": 5,
+       "weight": 0.19047619047619047,
+       "previous_weight": 0.11363636363636363,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": null,
+       "contribution": 5.844155844155844,
+       "share_of_change": 1.6875000000000033,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 12,
+       "denominator": 16,
+       "previous_numerator": 10,
+       "previous_denominator": 15,
+       "weight": 0.38095238095238093,
+       "previous_weight": 0.3409090909090909,
+       "sample_ok": false
+      },
+      {
+       "segment": "오세아니아",
+       "value": null,
+       "previous": null,
+       "contribution": 2.380952380952381,
+       "share_of_change": 0.6875000000000014,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 1,
+       "denominator": 1,
+       "previous_numerator": 0,
+       "previous_denominator": 0,
+       "weight": 0.023809523809523808,
+       "previous_weight": 0.0,
+       "sample_ok": false
+      },
+      {
+       "segment": "동남아",
+       "value": null,
+       "previous": null,
+       "contribution": -2.056277056277056,
+       "share_of_change": -0.5937500000000011,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 2,
+       "denominator": 2,
+       "previous_numerator": 3,
+       "previous_denominator": 3,
+       "weight": 0.047619047619047616,
+       "previous_weight": 0.06818181818181818,
+       "sample_ok": false
+      },
+      {
+       "segment": "일본",
+       "value": null,
+       "previous": null,
+       "contribution": -1.7316017316017311,
+       "share_of_change": -0.5000000000000009,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 5,
+       "denominator": 8,
+       "previous_numerator": 6,
+       "previous_denominator": 9,
+       "weight": 0.19047619047619047,
+       "previous_weight": 0.20454545454545456,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": 0.2489177489177494,
+      "rate_pp": 3.2142857142857153,
+      "total_pp": 3.463203463203456,
+      "mix_share": 0.0718750000000001
+     },
+     "refs": [
+      "out_applications.partner_accepted",
+      "out_applications.replied_date",
+      "partners.region"
+     ],
+     "followups": []
+    },
+    {
+     "dim": "program_type",
+     "n_segments": 3,
+     "delta": 3.463203463203456,
+     "sum_of_contributions": 3.4632034632034605,
+     "top": [
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": null,
+       "contribution": -13.311688311688313,
+       "share_of_change": -3.843750000000008,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 5,
+       "previous_numerator": 9,
+       "previous_denominator": 9,
+       "weight": 0.11904761904761904,
+       "previous_weight": 0.20454545454545456,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": 9.956709956709956,
+       "share_of_change": 2.8750000000000058,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 8,
+       "denominator": 9,
+       "previous_numerator": 4,
+       "previous_denominator": 5,
+       "weight": 0.21428571428571427,
+       "previous_weight": 0.11363636363636363,
+       "sample_ok": false
+      },
+      {
+       "segment": "교환",
+       "value": null,
+       "previous": 63.33333333333333,
+       "contribution": 6.8181818181818175,
+       "share_of_change": 1.9687500000000038,
+       "rate": null,
+       "previous_rate": 63.33333333333333,
+       "numerator": 21,
+       "denominator": 28,
+       "previous_numerator": 19,
+       "previous_denominator": 30,
+       "weight": 0.6666666666666666,
+       "previous_weight": 0.6818181818181818,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": null,
+       "contribution": -13.311688311688313,
+       "share_of_change": -3.843750000000008,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 5,
+       "previous_numerator": 9,
+       "previous_denominator": 9,
+       "weight": 0.11904761904761904,
+       "previous_weight": 0.20454545454545456,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": 9.956709956709956,
+       "share_of_change": 2.8750000000000058,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 8,
+       "denominator": 9,
+       "previous_numerator": 4,
+       "previous_denominator": 5,
+       "weight": 0.21428571428571427,
+       "previous_weight": 0.11363636363636363,
+       "sample_ok": false
+      },
+      {
+       "segment": "교환",
+       "value": null,
+       "previous": 63.33333333333333,
+       "contribution": 6.8181818181818175,
+       "share_of_change": 1.9687500000000038,
+       "rate": null,
+       "previous_rate": 63.33333333333333,
+       "numerator": 21,
+       "denominator": 28,
+       "previous_numerator": 19,
+       "previous_denominator": 30,
+       "weight": 0.6666666666666666,
+       "previous_weight": 0.6818181818181818,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": -1.4574314574314577,
+      "rate_pp": 4.92063492063492,
+      "total_pp": 3.463203463203456,
+      "mix_share": 0.2285067873303168
+     },
+     "refs": [
+      "out_applications.partner_accepted",
+      "out_applications.program_type",
+      "out_applications.replied_date"
+     ],
+     "followups": []
+    }
+   ],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/out_partner_accept_rate.yaml",
+    "tables": [
+     "out_applications"
+    ],
+    "columns": [
+     {
+      "column": "out_applications.partner_accepted",
+      "raw": [
+       "out_applications.partner_accepted"
+      ],
+      "cleaning_steps": []
+     },
+     {
+      "column": "out_applications.replied_date",
+      "raw": [
+       "out_applications.replied_date"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  },
+  {
+   "id": "in_doc_supplement_rate",
+   "name": "[인바운드] 서류 보완 요청률",
+   "unit": "%",
+   "purpose": "그 기간에 서류 검토를 마친 건 가운데 보완을 요청한 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {
+    "value": 55,
+    "numerator": 44,
+    "denominator": 80
+   },
+   "previous": {
+    "value": 34.343434343434346,
+    "numerator": 34,
+    "denominator": 99
+   },
+   "coverage_start": null,
+   "change": {
+    "abs": 20.656565656565654,
+    "rel_pct": 60.1470588235294
+   },
+   "history": [
+    {
+     "period": "2025-11-24",
+     "value": 41.77215189873418,
+     "numerator": 33,
+     "denominator": 79
+    },
+    {
+     "period": "2025-12-01",
+     "value": 34.375,
+     "numerator": 11,
+     "denominator": 32
+    },
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18",
+     "value": 36.8421052631579,
+     "numerator": 28,
+     "denominator": 76
+    },
+    {
+     "period": "2026-05-25",
+     "value": 27.5,
+     "numerator": 22,
+     "denominator": 80
+    },
+    {
+     "period": "2026-06-01",
+     "value": 30.952380952380953,
+     "numerator": 13,
+     "denominator": 42
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16",
+     "value": 34.343434343434346,
+     "numerator": 34,
+     "denominator": 99
+    }
+   ],
+   "history_mean": 34.29751207628456,
+   "history_n": 6,
+   "trend": [
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18",
+     "value": 36.8421052631579,
+     "numerator": 28,
+     "denominator": 76
+    },
+    {
+     "period": "2026-05-25",
+     "value": 27.5,
+     "numerator": 22,
+     "denominator": 80
+    },
+    {
+     "period": "2026-06-01",
+     "value": 30.952380952380953,
+     "numerator": 13,
+     "denominator": 42
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16",
+     "value": 34.343434343434346,
+     "numerator": 34,
+     "denominator": 99
+    },
+    {
+     "period": "2026-11-23",
+     "value": 55,
+     "numerator": 44,
+     "denominator": 80
+    }
+   ],
+   "verdict": {
+    "code": "real",
+    "label": "유의한 변화",
+    "reason": "두 비율 검정 p = 0.006 < 유의수준 0.05",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": true,
+      "complete": true,
+      "matured": true,
+      "maturity_days": 0,
+      "ready_date": "2026-11-29",
+      "table": "in_nominations",
+      "latest": "2026-11-29",
+      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+     },
+     "sample": {
+      "ok": true,
+      "min_sample": 30,
+      "denominator": 80,
+      "previous_denominator": 99,
+      "min_events": 10,
+      "why": "분모 이번 80 · 지난 99 (최소 표본 30), 분자와 나머지 모두 10 이상"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "diff_pp": 20.65656565656566,
+      "ci_pp": [
+       6.29202391814326,
+       35.021107394988064
+      ],
+      "z": 2.771017291184193,
+      "p": 0.005588261313081322,
+      "significant": true
+     },
+     "confounding": {
+      "method": "mix_rate_decomposition",
+      "threshold": 0.7,
+      "flag": false,
+      "top": {
+       "dim": "partners.region",
+       "mix_pp": -1.6463474539132428,
+       "rate_pp": 22.302913110478904,
+       "total_pp": 20.656565656565654,
+       "mix_share": 0.06874314342552348
+      },
+      "by_dim": [
+       {
+        "dim": "partners.region",
+        "mix_pp": -1.6463474539132428,
+        "rate_pp": 22.302913110478904,
+        "total_pp": 20.656565656565654,
+        "mix_share": 0.06874314342552348,
+        "n_rated": 1,
+        "n_opposite": 0,
+        "reversal": false
+       },
+       {
+        "dim": "program_type",
+        "mix_pp": 1.18177574059927,
+        "rate_pp": 19.474789915966383,
+        "total_pp": 20.656565656565654,
+        "mix_share": 0.05721065932485464,
+        "n_rated": 1,
+        "n_opposite": 0,
+        "reversal": false
+       }
+      ]
+     }
+    },
+    "evidence": [
+     "이번 주기 55.00% · 지난 주기 34.34% — 차이 +20.66%p",
+     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음",
+     "표본: 분모 이번 80 · 지난 99 (최소 표본 30), 분자와 나머지 모두 10 이상",
+     "두 비율 검정: 차이 +20.66%p, 95% 구간 [+6.29, +35.02]%p, z = 2.77, p = 0.006 (유의수준 0.05)"
+    ]
+   },
+   "display": {
+    "show": true,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "미확인",
+    "reason": "임계값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [
+    {
+     "dim": "partners.region",
+     "n_segments": 6,
+     "delta": 20.656565656565654,
+     "sum_of_contributions": 20.656565656565654,
+     "top": [
+      {
+       "segment": "중국",
+       "value": 80.0,
+       "previous": 27.027027027027028,
+       "contribution": 19.8989898989899,
+       "share_of_change": 0.9633251833740832,
+       "rate": 80.0,
+       "previous_rate": 27.027027027027028,
+       "numerator": 24,
+       "denominator": 30,
+       "previous_numerator": 10,
+       "previous_denominator": 37,
+       "weight": 0.375,
+       "previous_weight": 0.37373737373737376,
+       "sample_ok": true
+      },
+      {
+       "segment": "동남아",
+       "value": null,
+       "previous": null,
+       "contribution": -6.351010101010102,
+       "share_of_change": -0.3074572127139365,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 8,
+       "previous_numerator": 10,
+       "previous_denominator": 15,
+       "weight": 0.1,
+       "previous_weight": 0.15151515151515152,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": null,
+       "contribution": 3.1691919191919187,
+       "share_of_change": 0.15342298288508557,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 9,
+       "denominator": 17,
+       "previous_numerator": 8,
+       "previous_denominator": 19,
+       "weight": 0.2125,
+       "previous_weight": 0.1919191919191919,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "중국",
+       "value": 80.0,
+       "previous": 27.027027027027028,
+       "contribution": 19.8989898989899,
+       "share_of_change": 0.9633251833740832,
+       "rate": 80.0,
+       "previous_rate": 27.027027027027028,
+       "numerator": 24,
+       "denominator": 30,
+       "previous_numerator": 10,
+       "previous_denominator": 37,
+       "weight": 0.375,
+       "previous_weight": 0.37373737373737376,
+       "sample_ok": true
+      },
+      {
+       "segment": "동남아",
+       "value": null,
+       "previous": null,
+       "contribution": -6.351010101010102,
+       "share_of_change": -0.3074572127139365,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 8,
+       "previous_numerator": 10,
+       "previous_denominator": 15,
+       "weight": 0.1,
+       "previous_weight": 0.15151515151515152,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": null,
+       "contribution": 3.1691919191919187,
+       "share_of_change": 0.15342298288508557,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 9,
+       "denominator": 17,
+       "previous_numerator": 8,
+       "previous_denominator": 19,
+       "weight": 0.2125,
+       "previous_weight": 0.1919191919191919,
+       "sample_ok": false
+      },
+      {
+       "segment": "북미",
+       "value": null,
+       "previous": null,
+       "contribution": 2.7398989898989896,
+       "share_of_change": 0.13264058679706603,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 6,
+       "previous_numerator": 1,
+       "previous_denominator": 5,
+       "weight": 0.075,
+       "previous_weight": 0.050505050505050504,
+       "sample_ok": false
+      },
+      {
+       "segment": "일본",
+       "value": null,
+       "previous": null,
+       "contribution": 0.9595959595959596,
+       "share_of_change": 0.046454767726161375,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 4,
+       "denominator": 14,
+       "previous_numerator": 4,
+       "previous_denominator": 15,
+       "weight": 0.175,
+       "previous_weight": 0.15151515151515152,
+       "sample_ok": false
+      },
+      {
+       "segment": "오세아니아",
+       "value": null,
+       "previous": null,
+       "contribution": 0.2398989898989899,
+       "share_of_change": 0.011613691931540344,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 1,
+       "denominator": 5,
+       "previous_numerator": 1,
+       "previous_denominator": 8,
+       "weight": 0.0625,
+       "previous_weight": 0.08080808080808081,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": -1.6463474539132428,
+      "rate_pp": 22.302913110478904,
+      "total_pp": 20.656565656565654,
+      "mix_share": 0.06874314342552348
+     },
+     "refs": [
+      "in_nominations.review_completed_date",
+      "in_nominations.supplement_requested",
+      "partners.region"
+     ],
+     "followups": [
+      {
+       "id": "2026-W48-in_doc_supplement_rate-region-중국",
+       "segment": "중국",
+       "opened_period": "2026-W48",
+       "opened_period_start": "2026-11-23",
+       "value_at_open": 80.0,
+       "previous_at_open": 27.027027027027028,
+       "contribution_at_open": 19.8989898989899,
+       "close_when": {
+        "le": 36.1
+       },
+       "owner": null,
+       "latest": {
+        "period_start": "2026-11-23",
+        "value": 80.0,
+        "previous": 27.027027027027028,
+        "denominator": 30,
+        "sample_ok": true
+       },
+       "observation": {
+        "ok": true,
+        "complete": true,
+        "matured": true,
+        "maturity_days": 0,
+        "ready_date": "2026-11-29",
+        "table": "in_nominations",
+        "latest": "2026-11-29",
+        "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+       },
+       "status_code": "wait",
+       "status": "다음 주 값 대기"
+      }
+     ]
+    },
+    {
+     "dim": "program_type",
+     "n_segments": 3,
+     "delta": 20.656565656565654,
+     "sum_of_contributions": 20.656565656565657,
+     "top": [
+      {
+       "segment": "교환",
+       "value": 52.0,
+       "previous": 29.411764705882355,
+       "contribution": 12.2979797979798,
+       "share_of_change": 0.595354523227384,
+       "rate": 52.0,
+       "previous_rate": 29.411764705882355,
+       "numerator": 26,
+       "denominator": 50,
+       "previous_numerator": 20,
+       "previous_denominator": 68,
+       "weight": 0.625,
+       "previous_weight": 0.6868686868686869,
+       "sample_ok": true
+      },
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": null,
+       "contribution": 8.93939393939394,
+       "share_of_change": 0.4327628361858191,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 12,
+       "denominator": 20,
+       "previous_numerator": 6,
+       "previous_denominator": 21,
+       "weight": 0.25,
+       "previous_weight": 0.21212121212121213,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": -0.5808080808080818,
+       "share_of_change": -0.028117359413202984,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 6,
+       "denominator": 10,
+       "previous_numerator": 8,
+       "previous_denominator": 10,
+       "weight": 0.125,
+       "previous_weight": 0.10101010101010101,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "교환",
+       "value": 52.0,
+       "previous": 29.411764705882355,
+       "contribution": 12.2979797979798,
+       "share_of_change": 0.595354523227384,
+       "rate": 52.0,
+       "previous_rate": 29.411764705882355,
+       "numerator": 26,
+       "denominator": 50,
+       "previous_numerator": 20,
+       "previous_denominator": 68,
+       "weight": 0.625,
+       "previous_weight": 0.6868686868686869,
+       "sample_ok": true
+      },
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": null,
+       "contribution": 8.93939393939394,
+       "share_of_change": 0.4327628361858191,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 12,
+       "denominator": 20,
+       "previous_numerator": 6,
+       "previous_denominator": 21,
+       "weight": 0.25,
+       "previous_weight": 0.21212121212121213,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": -0.5808080808080818,
+       "share_of_change": -0.028117359413202984,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 6,
+       "denominator": 10,
+       "previous_numerator": 8,
+       "previous_denominator": 10,
+       "weight": 0.125,
+       "previous_weight": 0.10101010101010101,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": 1.18177574059927,
+      "rate_pp": 19.474789915966383,
+      "total_pp": 20.656565656565654,
+      "mix_share": 0.05721065932485464
+     },
+     "refs": [
+      "in_nominations.program_type",
+      "in_nominations.review_completed_date",
+      "in_nominations.supplement_requested"
+     ],
+     "followups": [
+      {
+       "id": "2026-W48-in_doc_supplement_rate-program_type-교환",
+       "segment": "교환",
+       "opened_period": "2026-W48",
+       "opened_period_start": "2026-11-23",
+       "value_at_open": 52.0,
+       "previous_at_open": 29.41176470588235,
+       "contribution_at_open": 12.2979797979798,
+       "close_when": {
+        "le": 36.8
+       },
+       "owner": null,
+       "latest": {
+        "period_start": "2026-11-23",
+        "value": 52.0,
+        "previous": 29.411764705882355,
+        "denominator": 50,
+        "sample_ok": true
+       },
+       "observation": {
+        "ok": true,
+        "complete": true,
+        "matured": true,
+        "maturity_days": 0,
+        "ready_date": "2026-11-29",
+        "table": "in_nominations",
+        "latest": "2026-11-29",
+        "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+       },
+       "status_code": "wait",
+       "status": "다음 주 값 대기"
+      }
+     ]
+    }
+   ],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/in_doc_supplement_rate.yaml",
+    "tables": [
+     "in_nominations"
+    ],
+    "columns": [
+     {
+      "column": "in_nominations.review_completed_date",
+      "raw": [
+       "in_nominations.review_completed_date"
+      ],
+      "cleaning_steps": []
+     },
+     {
+      "column": "in_nominations.supplement_requested",
+      "raw": [
+       "in_nominations.supplement_requested"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  },
+  {
+   "id": "in_coe_timely_rate",
+   "name": "[인바운드] 입학허가서 기한 내 발급률",
+   "unit": "%",
+   "purpose": "그 기간에 입학허가서를 발급한 건 가운데 그 건의 발급 기한 안에 발급한 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {},
+   "previous": {},
+   "coverage_start": null,
+   "change": {
+    "abs": null,
+    "rel_pct": null
+   },
+   "history": [
+    {
+     "period": "2025-11-24"
+    },
+    {
+     "period": "2025-12-01"
+    },
+    {
+     "period": "2025-12-08",
+     "value": 82.95454545454545,
+     "numerator": 73,
+     "denominator": 88
+    },
+    {
+     "period": "2025-12-15",
+     "value": 77.88461538461539,
+     "numerator": 81,
+     "denominator": 104
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08",
+     "value": 81.52173913043478,
+     "numerator": 75,
+     "denominator": 92
+    },
+    {
+     "period": "2026-06-15",
+     "value": 88,
+     "numerator": 88,
+     "denominator": 100
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    }
+   ],
+   "history_mean": 82.5902249923989,
+   "history_n": 4,
+   "trend": [
+    {
+     "period": "2025-12-08",
+     "value": 82.95454545454545,
+     "numerator": 73,
+     "denominator": 88
+    },
+    {
+     "period": "2025-12-15",
+     "value": 77.88461538461539,
+     "numerator": 81,
+     "denominator": 104
+    },
+    {
+     "period": "2025-12-22"
+    },
+    {
+     "period": "2025-12-29"
+    },
+    {
+     "period": "2026-01-05"
+    },
+    {
+     "period": "2026-01-12"
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08",
+     "value": 81.52173913043478,
+     "numerator": 75,
+     "denominator": 92
+    },
+    {
+     "period": "2026-06-15",
+     "value": 88,
+     "numerator": 88,
+     "denominator": 100
+    },
+    {
+     "period": "2026-06-22"
+    },
+    {
+     "period": "2026-06-29"
+    },
+    {
+     "period": "2026-07-06"
+    },
+    {
+     "period": "2026-07-13"
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    },
+    {
+     "period": "2026-11-23"
+    }
+   ],
+   "verdict": {
+    "code": "hold",
+    "label": "판단 보류",
+    "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": true,
+      "complete": true,
+      "matured": true,
+      "maturity_days": 0,
+      "ready_date": "2026-11-29",
+      "table": "in_nominations",
+      "latest": "2026-11-29",
+      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+     },
+     "sample": {
+      "ok": false,
+      "min_sample": 30,
+      "denominator": null,
+      "previous_denominator": null,
+      "min_events": 10,
+      "no_activity": "current",
+      "activity_label": "이번 주 해당 업무 없음",
+      "why": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "skipped": true
+     }
+    },
+    "evidence": [
+     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음",
+     "해당 업무: 이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+    ]
+   },
+   "display": {
+    "show": false,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/in_coe_timely_rate.yaml",
+    "tables": [
+     "in_nominations"
+    ],
+    "columns": [
+     {
+      "column": "in_nominations.coe_issued_date",
+      "raw": [
+       "in_nominations.coe_issued_date"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [
+     {
+      "name": "in_nominations.발급_기한안",
+      "sql": "{.coe_issued_date} IS NOT NULL AND {.coe_issued_date} <= {.coe_due_date}",
+      "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
+     }
+    ],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  },
+  {
+   "id": "in_visa_docs_on_time_rate",
+   "name": "[인바운드] 비자 서류 기한 내 제출률",
+   "unit": "%",
+   "purpose": "그 기간에 비자 서류 제출 기한이 돌아온 건 가운데 기한 안에 제출한 건의 비율",
+   "type": "ratio",
+   "kind": "proportion",
+   "current": {},
+   "previous": {},
+   "coverage_start": null,
+   "change": {
+    "abs": null,
+    "rel_pct": null
+   },
+   "history": [
+    {
+     "period": "2025-11-24"
+    },
+    {
+     "period": "2025-12-01"
+    },
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22",
+     "value": 86.44067796610169,
+     "numerator": 51,
+     "denominator": 59
+    },
+    {
+     "period": "2025-12-29",
+     "value": 78.26086956521739,
+     "numerator": 36,
+     "denominator": 46
+    },
+    {
+     "period": "2026-01-05",
+     "value": 91.66666666666667,
+     "numerator": 44,
+     "denominator": 48
+    },
+    {
+     "period": "2026-01-12",
+     "value": 82.05128205128206,
+     "numerator": 32,
+     "denominator": 39
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22",
+     "value": 83.6734693877551,
+     "numerator": 41,
+     "denominator": 49
+    },
+    {
+     "period": "2026-06-29",
+     "value": 72.34042553191489,
+     "numerator": 34,
+     "denominator": 47
+    },
+    {
+     "period": "2026-07-06",
+     "value": 88,
+     "numerator": 44,
+     "denominator": 50
+    },
+    {
+     "period": "2026-07-13",
+     "value": 86.95652173913044,
+     "numerator": 40,
+     "denominator": 46
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    }
+   ],
+   "history_mean": 83.67373911350852,
+   "history_n": 8,
+   "trend": [
+    {
+     "period": "2025-12-08"
+    },
+    {
+     "period": "2025-12-15"
+    },
+    {
+     "period": "2025-12-22",
+     "value": 86.44067796610169,
+     "numerator": 51,
+     "denominator": 59
+    },
+    {
+     "period": "2025-12-29",
+     "value": 78.26086956521739,
+     "numerator": 36,
+     "denominator": 46
+    },
+    {
+     "period": "2026-01-05",
+     "value": 91.66666666666667,
+     "numerator": 44,
+     "denominator": 48
+    },
+    {
+     "period": "2026-01-12",
+     "value": 82.05128205128206,
+     "numerator": 32,
+     "denominator": 39
+    },
+    {
+     "period": "2026-01-19"
+    },
+    {
+     "period": "2026-01-26"
+    },
+    {
+     "period": "2026-02-02"
+    },
+    {
+     "period": "2026-02-09"
+    },
+    {
+     "period": "2026-02-16"
+    },
+    {
+     "period": "2026-02-23"
+    },
+    {
+     "period": "2026-03-02"
+    },
+    {
+     "period": "2026-03-09"
+    },
+    {
+     "period": "2026-03-16"
+    },
+    {
+     "period": "2026-03-23"
+    },
+    {
+     "period": "2026-03-30"
+    },
+    {
+     "period": "2026-04-06"
+    },
+    {
+     "period": "2026-04-13"
+    },
+    {
+     "period": "2026-04-20"
+    },
+    {
+     "period": "2026-04-27"
+    },
+    {
+     "period": "2026-05-04"
+    },
+    {
+     "period": "2026-05-11"
+    },
+    {
+     "period": "2026-05-18"
+    },
+    {
+     "period": "2026-05-25"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-06-08"
+    },
+    {
+     "period": "2026-06-15"
+    },
+    {
+     "period": "2026-06-22",
+     "value": 83.6734693877551,
+     "numerator": 41,
+     "denominator": 49
+    },
+    {
+     "period": "2026-06-29",
+     "value": 72.34042553191489,
+     "numerator": 34,
+     "denominator": 47
+    },
+    {
+     "period": "2026-07-06",
+     "value": 88,
+     "numerator": 44,
+     "denominator": 50
+    },
+    {
+     "period": "2026-07-13",
+     "value": 86.95652173913044,
+     "numerator": 40,
+     "denominator": 46
+    },
+    {
+     "period": "2026-07-20"
+    },
+    {
+     "period": "2026-07-27"
+    },
+    {
+     "period": "2026-08-03"
+    },
+    {
+     "period": "2026-08-10"
+    },
+    {
+     "period": "2026-08-17"
+    },
+    {
+     "period": "2026-08-24"
+    },
+    {
+     "period": "2026-08-31"
+    },
+    {
+     "period": "2026-09-07"
+    },
+    {
+     "period": "2026-09-14"
+    },
+    {
+     "period": "2026-09-21"
+    },
+    {
+     "period": "2026-09-28"
+    },
+    {
+     "period": "2026-10-05"
+    },
+    {
+     "period": "2026-10-12"
+    },
+    {
+     "period": "2026-10-19"
+    },
+    {
+     "period": "2026-10-26"
+    },
+    {
+     "period": "2026-11-02"
+    },
+    {
+     "period": "2026-11-09"
+    },
+    {
+     "period": "2026-11-16"
+    },
+    {
+     "period": "2026-11-23"
+    }
+   ],
+   "verdict": {
+    "code": "hold",
+    "label": "판단 보류",
+    "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "flags": [],
+    "checks": {
+     "observation": {
+      "ok": true,
+      "complete": true,
+      "matured": true,
+      "maturity_days": 0,
+      "ready_date": "2026-11-29",
+      "table": "in_nominations",
+      "latest": "2026-11-29",
+      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음"
+     },
+     "sample": {
+      "ok": false,
+      "min_sample": 30,
+      "denominator": null,
+      "previous_denominator": null,
+      "min_events": 10,
+      "no_activity": "current",
+      "activity_label": "이번 주 해당 업무 없음",
+      "why": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     },
+     "chance": {
+      "method": "two_proportion_z",
+      "ci_level": 0.95,
+      "alpha": 0.05,
+      "skipped": true
+     }
+    },
+    "evidence": [
+     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-11-29 까지 들어왔고 성숙 기간 없음",
+     "해당 업무: 이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+    ]
+   },
+   "display": {
+    "show": false,
+    "gray": false,
+    "blocked_tables": [],
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
+    "color": "#757575"
+   },
+   "segments": [],
+   "lineage": {
+    "definition_file": "workspace/semantic/metrics/in_visa_docs_on_time_rate.yaml",
+    "tables": [
+     "in_nominations"
+    ],
+    "columns": [
+     {
+      "column": "in_nominations.visa_due_date",
+      "raw": [
+       "in_nominations.visa_due_date"
+      ],
+      "cleaning_steps": []
+     }
+    ],
+    "computed": [
+     {
+      "name": "in_nominations.비자서류_기한안",
+      "sql": "{.visa_submitted_date} IS NOT NULL AND {.visa_submitted_date} <= {.visa_due_date}",
+      "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
+     }
+    ],
+    "snapshot_at": "2026-12-05T16:46:36+09:00",
+    "engine": "vendor/studio_engine/semantic.py"
+   }
+  }
+ ],
+ "funnel": {
+  "metric": "out_funnel_step_students",
+  "note": "단계마다 그 기간에 그 단계 기록이 있는 학생 수를 센 값이라, 앞 단계 대비 비율은 같은 학생을 따라간 전환율이 아닙니다. 단계마다 일정이 달라 한 기간에 일부 단계에만 기록이 있을 수 있고, 기록이 없는 단계는 «—»로 둡니다.",
+  "steps": [
+   {
+    "step": "지원시작",
+    "order": 1,
+    "visitors": null,
+    "previous_visitors": null,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
+   },
+   {
+    "step": "지원제출",
+    "order": 2,
+    "visitors": null,
+    "previous_visitors": null,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
+   },
+   {
+    "step": "서류검토완료",
+    "order": 3,
+    "visitors": null,
+    "previous_visitors": null,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
+   },
+   {
+    "step": "선발",
+    "order": 4,
+    "visitors": null,
+    "previous_visitors": null,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
+   },
+   {
+    "step": "협정교추천",
+    "order": 5,
+    "visitors": 42,
+    "previous_visitors": 44,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
+   },
+   {
+    "step": "협정교수락",
+    "order": 6,
+    "visitors": 32,
+    "previous_visitors": 32,
+    "from_previous_step": 76.19047619047619,
+    "previous_from_previous_step": 72.72727272727273
+   }
+  ],
+  "refs": [
+   "out_funnel_events.event_date",
+   "out_funnel_events.funnel_step",
+   "out_funnel_events.student_id"
+  ]
+ },
+ "experiments": {
+  "rules": {
+   "labels": {
+    "차이있음": "차이 있음",
+    "차이없음": "차이 없음",
+    "보류": "판단 보류",
+    "가드레일": "가드레일",
+    "신규성": "노벨티 효과",
+    "무효": "무효",
+    "running": "진행 중",
+    "not_started": "시작 전"
+   },
+   "alpha": 0.05,
+   "power": 0.8,
+   "mde_relative": 10,
+   "share": 0.5,
+   "srm_p": 0.001,
+   "min_events": 10,
+   "window_days": 7,
+   "novelty_ratio": 0.5,
+   "novelty": {
+    "bucket_days": 7,
+    "edge_divisor": 3,
+    "min_buckets": 3,
+    "alpha": 0.05
+   },
+   "max_days": 84,
+   "semester": {
+    "population": 18000,
+    "terms": [
+     {
+      "name": "1학기",
+      "from_month": 3,
+      "to_month": 8
+     },
+     {
+      "name": "2학기",
+      "from_month": 9,
+      "to_month": 2
+     }
+    ]
+   },
+   "design": {
+    "EXP-006": {
+     "rerun_of": "EXP-004",
+     "written": "2026-12-05",
+     "mde_relative": 30
+    }
+   },
+   "no_early_stop": true,
+   "catalog": "experiments",
+   "measure": {
+    "mode": "assigned",
+    "from": "메일발송",
+    "variants": {
+     "A": "control",
+     "B": "treatment"
+    },
+    "primary": {
+     "메일 열람률": "메일열람",
+     "안내 페이지 방문률": "안내페이지방문",
+     "설명회 신청률": "설명회신청",
+     "지원 시작률": "지원시작"
+    },
+    "guardrail": {
+     "수신거부율": {
+      "step": "수신거부",
+      "better": "lower"
+     }
+    }
+   }
+  },
+  "order": [
+   {
+    "id": "srm",
+    "text": "SRM — 배정이 정한 비율에서 벗어났는가. 벗어났으면 결과를 읽지 않는다",
+    "why": "배정이 틀어지면 두 그룹의 구성이 처음부터 다를 수 있어, 차이가 실험에서 나왔는지 알 수 없다"
+   },
+   {
+    "id": "sig",
+    "text": "유의성 — 사건 수 하한을 넘고 주지표 차이의 p값이 유의수준보다 작은가",
+    "why": "이만큼의 차이가 우연히 나올 확률이 유의수준 이상이면 차이가 있다고 말하지 않는다"
+   },
+   {
+    "id": "guard",
+    "text": "가드레일 지표 — 주지표에 차이가 있을 때, 가드레일이 나쁜 방향으로 유의한가",
+    "why": "주지표가 늘어도 수신거부가 함께 늘면 적용 여부를 주지표만으로 정할 수 없다"
+   },
+   {
+    "id": "novelty",
+    "text": "노벨티 효과 — 뒤 구간의 상대 효과가 앞 구간의 정한 비율 아래이고 앞뒤 차이도 유의한가",
+    "why": "새것이라 생긴 반응은 시간이 지나면 줄 수 있어, 전체 평균만으로는 보이지 않는다"
+   },
+   {
+    "id": "power",
+    "text": "검정력 — 차이가 유의하지 않다면, 이 표본으로 최소 검출 효과를 볼 수 있었는가",
+    "why": "볼 수 없는 표본이었으면 «차이 없음»이 아니라 «판단 보류»다"
+   }
+  ],
+  "as_of": "2026-11-29",
+  "previous_as_of": "2026-11-22",
+  "items": [
+   {
+    "id": "EXP-001",
+    "name": "모집 안내 메일 발송 시각 변경",
+    "hypothesis": "저녁에 보내면 메일 열람이 늘어난다",
+    "target_funnel_step": "메일열람",
+    "primary_metric": "메일 열람률",
+    "guardrail_metric": "수신거부율",
+    "start_date": "2025-02-10",
+    "end_date": "2025-03-23",
+    "planned_days": 42,
+    "status": "완료",
+    "decision_date": "2025-03-24",
+    "window_days": 7,
+    "mde_relative": 10,
+    "observed_until": "2025-03-30",
+    "measure": {
+     "metric": "메일발송 → 메일열람",
+     "unit": "재학생",
+     "A": {
+      "n": 3180,
+      "x": 1386
+     },
+     "B": {
+      "n": 2764,
+      "x": 1338
+     },
+     "assign": {
+      "A": 3180,
+      "B": 2764
+     },
+     "observed_days": 42
+    },
+    "test": {
+     "rate_A": 0.4358490566037736,
+     "rate_B": 0.4840810419681621,
+     "diff_pp": 4.823198536438849,
+     "lift_pct": 11.0662130922623,
+     "ci95_pp": [
+      2.2852217991735566,
+      7.361175273704143
+     ],
+     "p": 0.00019557679561965635,
+     "z": 3.7247368309269224
+    },
+    "srm": {
+     "p": 6.838234467565485e-08,
+     "chi2": 29.114401076716018,
+     "share_A": 0.5349932705248991
+    },
+    "guardrail": {
+     "name": "수신거부율",
+     "better": "lower",
+     "A": {
+      "n": 3180,
+      "x": 67
+     },
+     "B": {
+      "n": 2764,
+      "x": 50
+     },
+     "rate_A": 0.021069182389937106,
+     "rate_B": 0.01808972503617945,
+     "diff_pp": -0.29794573537576563,
+     "ci95_pp": [
+      -1.0022332239968672,
+      0.4063417532453359
+     ],
+     "p": 0.407017066531115,
+     "detectable_pp": 1.2430817610062892,
+     "evaluated": true
+    },
+    "novelty": {
+     "buckets": [
+      {
+       "label": "1~7일",
+       "lift": 11.410755733899848,
+       "A": {
+        "n": 542,
+        "x": 229
+       },
+       "B": {
+        "n": 444,
+        "x": 209
+       }
+      },
+      {
+       "label": "8~14일",
+       "lift": 12.326211522231588,
+       "A": {
+        "n": 545,
+        "x": 235
+       },
+       "B": {
+        "n": 479,
+        "x": 232
+       }
+      },
+      {
+       "label": "15~21일",
+       "lift": 23.654345479476024,
+       "A": {
+        "n": 519,
+        "x": 227
+       },
+       "B": {
+        "n": 453,
+        "x": 245
+       }
+      },
+      {
+       "label": "22~28일",
+       "lift": 7.043675839434482,
+       "A": {
+        "n": 530,
+        "x": 233
+       },
+       "B": {
+        "n": 459,
+        "x": 216
+       }
+      },
+      {
+       "label": "29~35일",
+       "lift": 5.03782186791637,
+       "A": {
+        "n": 531,
+        "x": 237
+       },
+       "B": {
+        "n": 497,
+        "x": 233
+       }
+      },
+      {
+       "label": "36~42일",
+       "lift": 7.138888888888895,
+       "A": {
+        "n": 513,
+        "x": 225
+       },
+       "B": {
+        "n": 432,
+        "x": 203
+       }
+      }
+     ],
+     "k": 2,
+     "first": 11.868483628065718,
+     "last": 6.088355378402632,
+     "diff_first_pp": 5.092689033500419,
+     "diff_last_pp": 2.679311582099153,
+     "z": 0.7632591303991875,
+     "p": 0.4453087378776104,
+     "halved": false,
+     "differs": false,
+     "flag": false
+    },
+    "timeline": [
+     {
+      "day": 7,
+      "A": {
+       "n": 542,
+       "x": 229
+      },
+      "B": {
+       "n": 444,
+       "x": 209
+      },
+      "rate_A": 0.4225092250922509,
+      "rate_B": 0.47072072072072074
+     },
+     {
+      "day": 14,
+      "A": {
+       "n": 1087,
+       "x": 464
+      },
+      "B": {
+       "n": 923,
+       "x": 441
+      },
+      "rate_A": 0.42686292548298066,
+      "rate_B": 0.47778981581798485
+     },
+     {
+      "day": 21,
+      "A": {
+       "n": 1606,
+       "x": 691
+      },
+      "B": {
+       "n": 1376,
+       "x": 686
+      },
+      "rate_A": 0.4302615193026152,
+      "rate_B": 0.498546511627907
+     },
+     {
+      "day": 28,
+      "A": {
+       "n": 2136,
+       "x": 924
+      },
+      "B": {
+       "n": 1835,
+       "x": 902
+      },
+      "rate_A": 0.43258426966292135,
+      "rate_B": 0.49155313351498636
+     },
+     {
+      "day": 35,
+      "A": {
+       "n": 2667,
+       "x": 1161
+      },
+      "B": {
+       "n": 2332,
+       "x": 1135
+      },
+      "rate_A": 0.43532058492688414,
+      "rate_B": 0.48670668953687823
+     },
+     {
+      "day": 42,
+      "A": {
+       "n": 3180,
+       "x": 1386
+      },
+      "B": {
+       "n": 2764,
+       "x": 1338
+      },
+      "rate_A": 0.4358490566037736,
+      "rate_B": 0.4840810419681621
+     }
+    ],
+    "verdict": "무효",
+    "title": "배정 비율 점검(SRM)에 걸려 결과를 읽지 않습니다",
+    "why": [
+     "배정 3,180 : 2,764 (53.5 : 46.5) — 정한 비율 50 : 50 에서 벗어났습니다. SRM p < 0.001 (기준 0.001)"
+    ],
+    "gates": [
+     {
+      "id": "srm",
+      "state": "fail",
+      "note": "p < 0.001 — 벗어남"
+     },
+     {
+      "id": "sig",
+      "state": "skip",
+      "note": "보지 않음"
+     },
+     {
+      "id": "guard",
+      "state": "skip",
+      "note": "보지 않음"
+     },
+     {
+      "id": "novelty",
+      "state": "skip",
+      "note": "보지 않음"
+     },
+     {
+      "id": "power",
+      "state": "skip",
+      "note": "보지 않음"
+     }
+    ],
+    "verdict_label": "무효",
+    "sample_plan": {
+     "base_rate": 0.4358490566037736,
+     "mde_relative_pct": 10,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 2048,
+     "need_total": 4096,
+     "traffic_per_day": 141.52380952380952,
+     "days_needed": 29,
+     "planned_days": 42,
+     "detectable_in_plan": true,
+     "population": 18000,
+     "pool_share": 0.22755555555555557,
+     "fits_population": true
+    },
+    "previous": {
+     "as_of": "2026-11-22",
+     "status": "완료",
+     "verdict": "무효",
+     "verdict_label": "무효"
+    },
+    "verdict_changed": false
+   },
+   {
+    "id": "EXP-002",
+    "name": "파견 후기 카드 삽입",
+    "hypothesis": "선배의 파견 후기를 넣으면 안내 페이지 방문이 늘어난다",
+    "target_funnel_step": "안내페이지방문",
+    "primary_metric": "안내 페이지 방문률",
+    "guardrail_metric": "수신거부율",
+    "start_date": "2025-08-11",
+    "end_date": "2025-09-21",
+    "planned_days": 42,
+    "status": "완료",
+    "decision_date": "2025-09-22",
+    "window_days": 7,
+    "mde_relative": 10,
+    "observed_until": "2025-09-28",
+    "measure": {
+     "metric": "메일발송 → 안내페이지방문",
+     "unit": "재학생",
+     "A": {
+      "n": 3214,
+      "x": 542
+     },
+     "B": {
+      "n": 3188,
+      "x": 746
+     },
+     "assign": {
+      "A": 3214,
+      "B": 3188
+     },
+     "observed_days": 42
+    },
+    "test": {
+     "rate_A": 0.1686372121966397,
+     "rate_B": 0.23400250941028858,
+     "diff_pp": 6.536529721364887,
+     "lift_pct": 38.76089764661761,
+     "ci95_pp": [
+      4.578072913126052,
+      8.494986529603722
+     ],
+     "p": 6.118794360077118e-11,
+     "z": 6.541560066162612
+    },
+    "srm": {
+     "p": 0.7452196334606889,
+     "chi2": 0.10559200249921899,
+     "share_A": 0.5020306154326772
+    },
+    "guardrail": {
+     "name": "수신거부율",
+     "better": "lower",
+     "A": {
+      "n": 3214,
+      "x": 54
+     },
+     "B": {
+      "n": 3188,
+      "x": 66
+     },
+     "rate_A": 0.016801493466085875,
+     "rate_B": 0.02070263488080301,
+     "diff_pp": 0.3901141414717136,
+     "ci95_pp": [
+      -0.2745202755564841,
+      1.0547485584999114
+     ],
+     "p": 0.24997045670773277,
+     "detectable_pp": 1.0416925948973244,
+     "evaluated": true
+    },
+    "novelty": {
+     "buckets": [
+      {
+       "label": "1~7일",
+       "lift": 35.46116120866951,
+       "A": {
+        "n": 548,
+        "x": 98
+       },
+       "B": {
+        "n": 516,
+        "x": 125
+       }
+      },
+      {
+       "label": "8~14일",
+       "lift": 36.7784090909091,
+       "A": {
+        "n": 543,
+        "x": 96
+       },
+       "B": {
+        "n": 550,
+        "x": 133
+       }
+      },
+      {
+       "label": "15~21일",
+       "lift": 23.415594392164387,
+       "A": {
+        "n": 530,
+        "x": 82
+       },
+       "B": {
+        "n": 508,
+        "x": 97
+       }
+      },
+      {
+       "label": "22~28일",
+       "lift": 30.590747330960856,
+       "A": {
+        "n": 556,
+        "x": 100
+       },
+       "B": {
+        "n": 562,
+        "x": 132
+       }
+      },
+      {
+       "label": "29~35일",
+       "lift": 25.554611535919936,
+       "A": {
+        "n": 532,
+        "x": 99
+       },
+       "B": {
+        "n": 535,
+        "x": 125
+       }
+      },
+      {
+       "label": "36~42일",
+       "lift": 95.357833655706,
+       "A": {
+        "n": 505,
+        "x": 67
+       },
+       "B": {
+        "n": 517,
+        "x": 134
+       }
+      }
+     ],
+     "k": 2,
+     "first": 36.11978514978931,
+     "last": 60.45622259581297,
+     "diff_first_pp": 6.420775129277062,
+     "diff_last_pp": 8.61205730188354,
+     "z": -0.8856558052158258,
+     "p": 0.3758029612084042,
+     "halved": false,
+     "differs": false,
+     "flag": false
+    },
+    "timeline": [
+     {
+      "day": 7,
+      "A": {
+       "n": 548,
+       "x": 98
+      },
+      "B": {
+       "n": 516,
+       "x": 125
+      },
+      "rate_A": 0.17883211678832117,
+      "rate_B": 0.24224806201550386
+     },
+     {
+      "day": 14,
+      "A": {
+       "n": 1091,
+       "x": 194
+      },
+      "B": {
+       "n": 1066,
+       "x": 258
+      },
+      "rate_A": 0.1778185151237397,
+      "rate_B": 0.24202626641651032
+     },
+     {
+      "day": 21,
+      "A": {
+       "n": 1621,
+       "x": 276
+      },
+      "B": {
+       "n": 1574,
+       "x": 355
+      },
+      "rate_A": 0.1702652683528686,
+      "rate_B": 0.22554002541296062
+     },
+     {
+      "day": 28,
+      "A": {
+       "n": 2177,
+       "x": 376
+      },
+      "B": {
+       "n": 2136,
+       "x": 487
+      },
+      "rate_A": 0.17271474506201195,
+      "rate_B": 0.22799625468164794
+     },
+     {
+      "day": 35,
+      "A": {
+       "n": 2709,
+       "x": 475
+      },
+      "B": {
+       "n": 2671,
+       "x": 612
+      },
+      "rate_A": 0.17534145441122184,
+      "rate_B": 0.2291276675402471
+     },
+     {
+      "day": 42,
+      "A": {
+       "n": 3214,
+       "x": 542
+      },
+      "B": {
+       "n": 3188,
+       "x": 746
+      },
+      "rate_A": 0.1686372121966397,
+      "rate_B": 0.23400250941028858
+     }
+    ],
+    "verdict": "차이있음",
+    "title": "차이가 있습니다 — B가 높습니다",
+    "why": [
+     "안내 페이지 방문률 A 16.86% (542/3,214) → B 23.40% (746/3,188), 차이 +6.54%p · 95% 구간 [4.58, 8.49]%p · p < 0.001",
+     "가드레일 수신거부율 A 1.68% → B 2.07%, 차이 +0.39%p (구간 [−0.27, 1.05]%p) · p = 0.250 — 유의하게 오르지는 않았습니다. 지금 표본에서 검정력 80%로 볼 수 있는 차이는 약 1.0%p 이상입니다"
+    ],
+    "gates": [
+     {
+      "id": "srm",
+      "state": "pass",
+      "note": "p = 0.745"
+     },
+     {
+      "id": "sig",
+      "state": "pass",
+      "note": "p < 0.001 — 유의함"
+     },
+     {
+      "id": "guard",
+      "state": "pass",
+      "note": "수신거부율 +0.39%p · p = 0.250"
+     },
+     {
+      "id": "novelty",
+      "state": "pass",
+      "note": "앞 +36.1% → 뒤 +60.5% · 앞뒤 차이 p = 0.376"
+     },
+     {
+      "id": "power",
+      "state": "na",
+      "note": "차이가 유의해 해당 없음"
+     }
+    ],
+    "verdict_label": "차이 있음",
+    "sample_plan": {
+     "base_rate": 0.1686372121966397,
+     "mde_relative_pct": 10,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 8040,
+     "need_total": 16080,
+     "traffic_per_day": 152.42857142857142,
+     "days_needed": 106,
+     "planned_days": 42,
+     "detectable_in_plan": false,
+     "population": 18000,
+     "pool_share": 0.8933333333333333,
+     "fits_population": true
+    },
+    "previous": {
+     "as_of": "2026-11-22",
+     "status": "완료",
+     "verdict": "차이있음",
+     "verdict_label": "차이 있음"
+    },
+    "verdict_changed": false
+   },
+   {
+    "id": "EXP-003",
+    "name": "메일 제목에 학생 이름 넣기",
+    "hypothesis": "제목에 이름이 있으면 메일 열람이 늘어난다",
+    "target_funnel_step": "메일열람",
+    "primary_metric": "메일 열람률",
+    "guardrail_metric": "수신거부율",
+    "start_date": "2025-12-08",
+    "end_date": "2026-02-01",
+    "planned_days": 56,
+    "status": "완료",
+    "decision_date": "2026-02-02",
+    "window_days": 7,
+    "mde_relative": 10,
+    "observed_until": "2026-02-08",
+    "measure": {
+     "metric": "메일발송 → 메일열람",
+     "unit": "재학생",
+     "A": {
+      "n": 3592,
+      "x": 1570
+     },
+     "B": {
+      "n": 3611,
+      "x": 1700
+     },
+     "assign": {
+      "A": 3592,
+      "B": 3611
+     },
+     "observed_days": 56
+    },
+    "test": {
+     "rate_A": 0.4370824053452116,
+     "rate_B": 0.47078371642204375,
+     "diff_pp": 3.3701311076832163,
+     "lift_pct": 7.710516521527455,
+     "ci95_pp": [
+      1.071923474843253,
+      5.668338740523179
+     ],
+     "p": 0.004051619406806317,
+     "z": 2.8741248202191616
+    },
+    "srm": {
+     "p": 0.8228581433505615,
+     "chi2": 0.05011800638622796,
+     "share_A": 0.4986811050950993
+    },
+    "guardrail": {
+     "name": "수신거부율",
+     "better": "lower",
+     "A": {
+      "n": 3592,
+      "x": 58
+     },
+     "B": {
+      "n": 3611,
+      "x": 56
+     },
+     "rate_A": 0.016146993318485525,
+     "rate_B": 0.015508169482137912,
+     "diff_pp": -0.06388238363476129,
+     "ci95_pp": [
+      -0.6403510603592653,
+      0.5125862930897427
+     ],
+     "p": 0.828055026067589,
+     "detectable_pp": 0.9526726057906459,
+     "evaluated": true
+    },
+    "novelty": {
+     "buckets": [
+      {
+       "label": "1~7일",
+       "lift": 19.629612352474712,
+       "A": {
+        "n": 446,
+        "x": 194
+       },
+       "B": {
+        "n": 442,
+        "x": 230
+       }
+      },
+      {
+       "label": "8~14일",
+       "lift": 18.132303426421092,
+       "A": {
+        "n": 453,
+        "x": 198
+       },
+       "B": {
+        "n": 459,
+        "x": 237
+       }
+      },
+      {
+       "label": "15~21일",
+       "lift": 17.667509481668773,
+       "A": {
+        "n": 438,
+        "x": 182
+       },
+       "B": {
+        "n": 452,
+        "x": 221
+       }
+      },
+      {
+       "label": "22~28일",
+       "lift": 26.052093973442283,
+       "A": {
+        "n": 433,
+        "x": 176
+       },
+       "B": {
+        "n": 445,
+        "x": 228
+       }
+      },
+      {
+       "label": "29~35일",
+       "lift": 3.7404179355245093,
+       "A": {
+        "n": 466,
+        "x": 214
+       },
+       "B": {
+        "n": 445,
+        "x": 212
+       }
+      },
+      {
+       "label": "36~42일",
+       "lift": -11.692084241103839,
+       "A": {
+        "n": 437,
+        "x": 207
+       },
+       "B": {
+        "n": 459,
+        "x": 192
+       }
+      },
+      {
+       "label": "43~49일",
+       "lift": -5.30333288953978,
+       "A": {
+        "n": 454,
+        "x": 203
+       },
+       "B": {
+        "n": 444,
+        "x": 188
+       }
+      },
+      {
+       "label": "50~56일",
+       "lift": -2.0408163265306145,
+       "A": {
+        "n": 465,
+        "x": 196
+       },
+       "B": {
+        "n": 465,
+        "x": 192
+       }
+      }
+     ],
+     "k": 2,
+     "first": 18.880957889447902,
+     "last": -3.672074608035197,
+     "diff_first_pp": 8.2272941077705,
+     "diff_last_pp": -1.6125769268983514,
+     "z": 2.986458012084178,
+     "p": 0.002822434235299598,
+     "halved": true,
+     "differs": true,
+     "flag": true
+    },
+    "timeline": [
+     {
+      "day": 7,
+      "A": {
+       "n": 446,
+       "x": 194
+      },
+      "B": {
+       "n": 442,
+       "x": 230
+      },
+      "rate_A": 0.4349775784753363,
+      "rate_B": 0.5203619909502263
+     },
+     {
+      "day": 14,
+      "A": {
+       "n": 899,
+       "x": 392
+      },
+      "B": {
+       "n": 901,
+       "x": 467
+      },
+      "rate_A": 0.4360400444938821,
+      "rate_B": 0.5183129855715871
+     },
+     {
+      "day": 21,
+      "A": {
+       "n": 1337,
+       "x": 574
+      },
+      "B": {
+       "n": 1353,
+       "x": 688
+      },
+      "rate_A": 0.4293193717277487,
+      "rate_B": 0.50849963045085
+     },
+     {
+      "day": 28,
+      "A": {
+       "n": 1770,
+       "x": 750
+      },
+      "B": {
+       "n": 1798,
+       "x": 916
+      },
+      "rate_A": 0.423728813559322,
+      "rate_B": 0.5094549499443827
+     },
+     {
+      "day": 35,
+      "A": {
+       "n": 2236,
+       "x": 964
+      },
+      "B": {
+       "n": 2243,
+       "x": 1128
+      },
+      "rate_A": 0.43112701252236135,
+      "rate_B": 0.5028979045920642
+     },
+     {
+      "day": 42,
+      "A": {
+       "n": 2673,
+       "x": 1171
+      },
+      "B": {
+       "n": 2702,
+       "x": 1320
+      },
+      "rate_A": 0.4380845491956603,
+      "rate_B": 0.48852701702442636
+     },
+     {
+      "day": 49,
+      "A": {
+       "n": 3127,
+       "x": 1374
+      },
+      "B": {
+       "n": 3146,
+       "x": 1508
+      },
+      "rate_A": 0.43939878477774225,
+      "rate_B": 0.4793388429752066
+     },
+     {
+      "day": 56,
+      "A": {
+       "n": 3592,
+       "x": 1570
+      },
+      "B": {
+       "n": 3611,
+       "x": 1700
+      },
+      "rate_A": 0.4370824053452116,
+      "rate_B": 0.47078371642204375
+     }
+    ],
+    "verdict": "신규성",
+    "title": "앞 구간의 효과가 뒤 구간에서 줄었습니다 (노벨티 효과)",
+    "why": [
+     "메일 열람률 A 43.71% (1,570/3,592) → B 47.08% (1,700/3,611), 차이 +3.37%p · 95% 구간 [1.07, 5.67]%p · p = 0.004",
+     "가드레일 수신거부율 A 1.61% → B 1.55%, 차이 −0.06%p (구간 [−0.64, 0.51]%p) · p = 0.828 — 유의하게 오르지는 않았습니다. 지금 표본에서 검정력 80%로 볼 수 있는 차이는 약 1.0%p 이상입니다",
+     "앞 2구간 평균 상대 효과 +18.9% → 뒤 2구간 −3.7% (기준: 앞의 50% 미만)",
+     "앞 구간 차이 +8.23%p · 뒤 구간 차이 −1.61%p — 앞뒤 차이 p = 0.003 (기준 0.05)"
+    ],
+    "gates": [
+     {
+      "id": "srm",
+      "state": "pass",
+      "note": "p = 0.823"
+     },
+     {
+      "id": "sig",
+      "state": "pass",
+      "note": "p = 0.004 — 유의함"
+     },
+     {
+      "id": "guard",
+      "state": "pass",
+      "note": "수신거부율 −0.06%p · p = 0.828"
+     },
+     {
+      "id": "novelty",
+      "state": "flag",
+      "note": "앞 +18.9% → 뒤 −3.7% · 앞뒤 차이 p = 0.003"
+     },
+     {
+      "id": "power",
+      "state": "na",
+      "note": "차이가 유의해 해당 없음"
+     }
+    ],
+    "verdict_label": "노벨티 효과",
+    "sample_plan": {
+     "base_rate": 0.4370824053452116,
+     "mde_relative_pct": 10,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 2037,
+     "need_total": 4074,
+     "traffic_per_day": 128.625,
+     "days_needed": 32,
+     "planned_days": 56,
+     "detectable_in_plan": true,
+     "population": 18000,
+     "pool_share": 0.22633333333333333,
+     "fits_population": true
+    },
+    "previous": {
+     "as_of": "2026-11-22",
+     "status": "완료",
+     "verdict": "신규성",
+     "verdict_label": "노벨티 효과"
+    },
+    "verdict_changed": false
+   },
+   {
+    "id": "EXP-004",
+    "name": "설명회 신청 버튼 상단 배치",
+    "hypothesis": "버튼이 위에 있으면 설명회 신청이 늘어난다",
+    "target_funnel_step": "설명회신청",
+    "primary_metric": "설명회 신청률",
+    "guardrail_metric": "수신거부율",
+    "start_date": "2026-02-09",
+    "end_date": "2026-03-22",
+    "planned_days": 42,
+    "status": "완료",
+    "decision_date": "2026-03-23",
+    "window_days": 7,
+    "mde_relative": 10,
+    "observed_until": "2026-03-29",
+    "measure": {
+     "metric": "메일발송 → 설명회신청",
+     "unit": "재학생",
+     "A": {
+      "n": 1196,
+      "x": 57
+     },
+     "B": {
+      "n": 1207,
+      "x": 58
+     },
+     "assign": {
+      "A": 1196,
+      "B": 1207
+     },
+     "observed_days": 42
+    },
+    "test": {
+     "rate_A": 0.047658862876254184,
+     "rate_B": 0.048053024026512015,
+     "diff_pp": 0.0394161150257831,
+     "lift_pct": 0.8270469047515272,
+     "ci95_pp": [
+      -1.667534477149049,
+      1.7463667072006153
+     ],
+     "p": 0.9639010689085381,
+     "z": 0.045258583509951586
+    },
+    "srm": {
+     "p": 0.8224489890275308,
+     "chi2": 0.05035372451102788,
+     "share_A": 0.49771119434040784
+    },
+    "guardrail": {
+     "name": "수신거부율",
+     "better": "lower",
+     "A": {
+      "n": 1196,
+      "x": 21
+     },
+     "B": {
+      "n": 1207,
+      "x": 17
+     },
+     "rate_A": 0.017558528428093644,
+     "rate_B": 0.014084507042253521,
+     "diff_pp": -0.34740213858401225,
+     "ci95_pp": [
+      -1.3454055969896308,
+      0.6506013198216063
+     ],
+     "p": 0.4950757940496757,
+     "detectable_pp": 1.8612040133779262,
+     "evaluated": true
+    },
+    "novelty": {
+     "buckets": [
+      {
+       "label": "1~7일",
+       "lift": -19.683257918552034,
+       "A": {
+        "n": 213,
+        "x": 13
+       },
+       "B": {
+        "n": 204,
+        "x": 10
+       }
+      },
+      {
+       "label": "8~14일",
+       "lift": 32.500000000000014,
+       "A": {
+        "n": 212,
+        "x": 8
+       },
+       "B": {
+        "n": 200,
+        "x": 10
+       }
+      },
+      {
+       "label": "15~21일",
+       "lift": 31.57894736842104,
+       "A": {
+        "n": 200,
+        "x": 8
+       },
+       "B": {
+        "n": 209,
+        "x": 11
+       }
+      },
+      {
+       "label": "22~28일",
+       "lift": 18.434343434343425,
+       "A": {
+        "n": 201,
+        "x": 12
+       },
+       "B": {
+        "n": 198,
+        "x": 14
+       }
+      },
+      {
+       "label": "29~35일",
+       "lift": 18.883415435139582,
+       "A": {
+        "n": 181,
+        "x": 6
+       },
+       "B": {
+        "n": 203,
+        "x": 8
+       }
+      },
+      {
+       "label": "36~42일",
+       "lift": -51.03626943005182,
+       "A": {
+        "n": 189,
+        "x": 10
+       },
+       "B": {
+        "n": 193,
+        "x": 5
+       }
+      }
+     ],
+     "k": 2,
+     "first": 6.40837104072399,
+     "last": -16.076426997456117,
+     "diff_first_pp": 0.00931857891671578,
+     "diff_last_pp": -1.0414960414960415,
+     "z": 0.5133645485852844,
+     "p": 0.6076963221996481,
+     "halved": true,
+     "differs": false,
+     "flag": false
+    },
+    "timeline": [
+     {
+      "day": 7,
+      "A": {
+       "n": 213,
+       "x": 13
+      },
+      "B": {
+       "n": 204,
+       "x": 10
+      },
+      "rate_A": 0.06103286384976526,
+      "rate_B": 0.049019607843137254
+     },
+     {
+      "day": 14,
+      "A": {
+       "n": 425,
+       "x": 21
+      },
+      "B": {
+       "n": 404,
+       "x": 20
+      },
+      "rate_A": 0.04941176470588235,
+      "rate_B": 0.04950495049504951
+     },
+     {
+      "day": 21,
+      "A": {
+       "n": 625,
+       "x": 29
+      },
+      "B": {
+       "n": 613,
+       "x": 31
+      },
+      "rate_A": 0.0464,
+      "rate_B": 0.05057096247960848
+     },
+     {
+      "day": 28,
+      "A": {
+       "n": 826,
+       "x": 41
+      },
+      "B": {
+       "n": 811,
+       "x": 45
+      },
+      "rate_A": 0.04963680387409201,
+      "rate_B": 0.055487053020961775
+     },
+     {
+      "day": 35,
+      "A": {
+       "n": 1007,
+       "x": 47
+      },
+      "B": {
+       "n": 1014,
+       "x": 53
+      },
+      "rate_A": 0.04667328699106256,
+      "rate_B": 0.05226824457593689
+     },
+     {
+      "day": 42,
+      "A": {
+       "n": 1196,
+       "x": 57
+      },
+      "B": {
+       "n": 1207,
+       "x": 58
+      },
+      "rate_A": 0.047658862876254184,
+      "rate_B": 0.048053024026512015
+     }
+    ],
+    "verdict": "보류",
+    "title": "판단 보류 — 표본이 모자랍니다",
+    "why": [
+     "설명회 신청률 A 4.77% (57/1,196) → B 4.81% (58/1,207), 차이 +0.04%p · 95% 구간 [−1.67, 1.75]%p · p = 0.964",
+     "상대 10% 차이를 보는 필요 표본 크기는 그룹당 32,851명 — 지금 1,196명, 31,655명 더 (지금 배정 속도면 1,107일)"
+    ],
+    "gates": [
+     {
+      "id": "srm",
+      "state": "pass",
+      "note": "p = 0.822"
+     },
+     {
+      "id": "sig",
+      "state": "off",
+      "note": "p = 0.964 — 유의하지 않음"
+     },
+     {
+      "id": "guard",
+      "state": "skip",
+      "note": "주지표 차이가 유의하지 않음"
+     },
+     {
+      "id": "novelty",
+      "state": "skip",
+      "note": "주지표 차이가 유의하지 않음"
+     },
+     {
+      "id": "power",
+      "state": "fail",
+      "note": "그룹당 1,196 / 32,851명"
+     }
+    ],
+    "need_per_group": 32851,
+    "more": {
+     "perGroup": 31655,
+     "days": 1107
+    },
+    "verdict_label": "판단 보류",
+    "sample_plan": {
+     "base_rate": 0.047658862876254184,
+     "mde_relative_pct": 10,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 32851,
+     "need_total": 65702,
+     "traffic_per_day": 57.214285714285715,
+     "days_needed": 1149,
+     "planned_days": 42,
+     "detectable_in_plan": false,
+     "population": 18000,
+     "pool_share": 3.6501111111111113,
+     "fits_population": false
+    },
+    "previous": {
+     "as_of": "2026-11-22",
+     "status": "완료",
+     "verdict": "보류",
+     "verdict_label": "판단 보류"
+    },
+    "verdict_changed": false
+   },
+   {
+    "id": "EXP-005",
+    "name": "지원 마감 알림 추가 발송",
+    "hypothesis": "마감 알림을 더 보내면 지원 시작이 늘어난다",
+    "target_funnel_step": "지원시작",
+    "primary_metric": "지원 시작률",
+    "guardrail_metric": "수신거부율",
+    "start_date": "2026-08-03",
+    "end_date": "2026-09-13",
+    "planned_days": 42,
+    "status": "완료",
+    "decision_date": "2026-09-14",
+    "window_days": 7,
+    "mde_relative": 10,
+    "observed_until": "2026-09-20",
+    "measure": {
+     "metric": "메일발송 → 지원시작",
+     "unit": "재학생",
+     "A": {
+      "n": 3243,
+      "x": 222
+     },
+     "B": {
+      "n": 3226,
+      "x": 295
+     },
+     "assign": {
+      "A": 3243,
+      "B": 3226
+     },
+     "observed_days": 42
+    },
+    "test": {
+     "rate_A": 0.06845513413506013,
+     "rate_B": 0.09144451332920024,
+     "diff_pp": 2.298937919414011,
+     "lift_pct": 33.583133660628995,
+     "ci95_pp": [
+      0.9780676690411463,
+      3.6198081697868756
+     ],
+     "p": 0.0006467289174036939,
+     "z": 3.411262784596453
+    },
+    "srm": {
+     "p": 0.83260356773373,
+     "chi2": 0.04467460194775081,
+     "share_A": 0.5013139588808162
+    },
+    "guardrail": {
+     "name": "수신거부율",
+     "better": "lower",
+     "A": {
+      "n": 3243,
+      "x": 62
+     },
+     "B": {
+      "n": 3226,
+      "x": 143
+     },
+     "rate_A": 0.019118100524205983,
+     "rate_B": 0.04432734035957842,
+     "diff_pp": 2.520923983537244,
+     "ci95_pp": [
+      1.6685300458489427,
+      3.3733179212255453
+     ],
+     "p": 6.79142031501101e-09,
+     "detectable_pp": 1.089731729879741,
+     "evaluated": true
+    },
+    "novelty": {
+     "buckets": [
+      {
+       "label": "1~7일",
+       "lift": 28.094951923076916,
+       "A": {
+        "n": 522,
+        "x": 39
+       },
+       "B": {
+        "n": 512,
+        "x": 49
+       }
+      },
+      {
+       "label": "8~14일",
+       "lift": 29.398058252427163,
+       "A": {
+        "n": 544,
+        "x": 40
+       },
+       "B": {
+        "n": 515,
+        "x": 49
+       }
+      },
+      {
+       "label": "15~21일",
+       "lift": 44.21615536166621,
+       "A": {
+        "n": 549,
+        "x": 38
+       },
+       "B": {
+        "n": 561,
+        "x": 56
+       }
+      },
+      {
+       "label": "22~28일",
+       "lift": 33.13375011006428,
+       "A": {
+        "n": 560,
+        "x": 41
+       },
+       "B": {
+        "n": 554,
+        "x": 54
+       }
+      },
+      {
+       "label": "29~35일",
+       "lift": 54.22352176738141,
+       "A": {
+        "n": 505,
+        "x": 30
+       },
+       "B": {
+        "n": 513,
+        "x": 47
+       }
+      },
+      {
+       "label": "36~42일",
+       "lift": 15.998763778716384,
+       "A": {
+        "n": 563,
+        "x": 34
+       },
+       "B": {
+        "n": 571,
+        "x": 40
+       }
+      }
+     ],
+     "k": 2,
+     "first": 28.74650508775204,
+     "last": 35.1111427730489,
+     "diff_first_pp": 2.1314745766737127,
+     "diff_last_pp": 2.0333208950067023,
+     "z": 0.05981634162160055,
+     "p": 0.9523017711680981,
+     "halved": false,
+     "differs": false,
+     "flag": false
+    },
+    "timeline": [
+     {
+      "day": 7,
+      "A": {
+       "n": 522,
+       "x": 39
+      },
+      "B": {
+       "n": 512,
+       "x": 49
+      },
+      "rate_A": 0.07471264367816093,
+      "rate_B": 0.095703125
+     },
+     {
+      "day": 14,
+      "A": {
+       "n": 1066,
+       "x": 79
+      },
+      "B": {
+       "n": 1027,
+       "x": 98
+      },
+      "rate_A": 0.07410881801125703,
+      "rate_B": 0.09542356377799416
+     },
+     {
+      "day": 21,
+      "A": {
+       "n": 1615,
+       "x": 117
+      },
+      "B": {
+       "n": 1588,
+       "x": 154
+      },
+      "rate_A": 0.07244582043343653,
+      "rate_B": 0.09697732997481108
+     },
+     {
+      "day": 28,
+      "A": {
+       "n": 2175,
+       "x": 158
+      },
+      "B": {
+       "n": 2142,
+       "x": 208
+      },
+      "rate_A": 0.07264367816091954,
+      "rate_B": 0.09710550887021475
+     },
+     {
+      "day": 35,
+      "A": {
+       "n": 2680,
+       "x": 188
+      },
+      "B": {
+       "n": 2655,
+       "x": 255
+      },
+      "rate_A": 0.07014925373134329,
+      "rate_B": 0.096045197740113
+     },
+     {
+      "day": 42,
+      "A": {
+       "n": 3243,
+       "x": 222
+      },
+      "B": {
+       "n": 3226,
+       "x": 295
+      },
+      "rate_A": 0.06845513413506013,
+      "rate_B": 0.09144451332920024
+     }
+    ],
+    "verdict": "가드레일",
+    "title": "주지표에 차이가 있고 가드레일 수신거부율이 유의하게 올랐습니다",
+    "why": [
+     "지원 시작률 A 6.85% (222/3,243) → B 9.14% (295/3,226), 차이 +2.30%p · 95% 구간 [0.98, 3.62]%p · p < 0.001",
+     "가드레일 수신거부율 A 1.91% → B 4.43%, 차이 +2.52%p (구간 [1.67, 3.37]%p) · p < 0.001 — 유의하게 올랐습니다"
+    ],
+    "gates": [
+     {
+      "id": "srm",
+      "state": "pass",
+      "note": "p = 0.833"
+     },
+     {
+      "id": "sig",
+      "state": "pass",
+      "note": "p < 0.001 — 유의함"
+     },
+     {
+      "id": "guard",
+      "state": "flag",
+      "note": "수신거부율 +2.52%p · p < 0.001"
+     },
+     {
+      "id": "novelty",
+      "state": "skip",
+      "note": "보지 않음"
+     },
+     {
+      "id": "power",
+      "state": "na",
+      "note": "차이가 유의해 해당 없음"
+     }
+    ],
+    "verdict_label": "가드레일",
+    "sample_plan": {
+     "base_rate": 0.06845513413506013,
+     "mde_relative_pct": 10,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 22344,
+     "need_total": 44688,
+     "traffic_per_day": 154.02380952380952,
+     "days_needed": 291,
+     "planned_days": 42,
+     "detectable_in_plan": false,
+     "population": 18000,
+     "pool_share": 2.482666666666667,
+     "fits_population": false
+    },
+    "previous": {
+     "as_of": "2026-11-22",
+     "status": "완료",
+     "verdict": "가드레일",
+     "verdict_label": "가드레일"
+    },
+    "verdict_changed": false
+   }
+  ]
+ },
+ "registry": {
+  "file": "rules/experiments.yaml",
+  "items": [
+   {
+    "id": "EXP-001",
+    "title": "모집 안내 메일 발송 시각 변경",
+    "status": "완료",
+    "criteria_written": "after_end",
+    "hypothesis": "저녁에 보내면 메일 열람이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "실험 목록의 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "메일 열람률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «메일열람»에 도달한 비율"
+    },
+    "success": "treatment 의 메일 열람률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "검정력을 채운 표본에서 차이가 유의하지 않거나, treatment 의 메일 열람률이 유의하게 낮다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ]
+   },
+   {
+    "id": "EXP-002",
+    "title": "파견 후기 카드 삽입",
+    "status": "완료",
+    "criteria_written": "after_end",
+    "hypothesis": "선배의 파견 후기를 넣으면 안내 페이지 방문이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "실험 목록의 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "안내 페이지 방문률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «안내페이지방문»에 도달한 비율"
+    },
+    "success": "treatment 의 안내 페이지 방문률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "검정력을 채운 표본에서 차이가 유의하지 않거나, treatment 의 안내 페이지 방문률이 유의하게 낮다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ]
+   },
+   {
+    "id": "EXP-003",
+    "title": "메일 제목에 학생 이름 넣기",
+    "status": "완료",
+    "criteria_written": "after_end",
+    "hypothesis": "제목에 이름이 있으면 메일 열람이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "실험 목록의 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "메일 열람률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «메일열람»에 도달한 비율"
+    },
+    "success": "treatment 의 메일 열람률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "검정력을 채운 표본에서 차이가 유의하지 않거나, treatment 의 메일 열람률이 유의하게 낮다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ]
+   },
+   {
+    "id": "EXP-004",
+    "title": "설명회 신청 버튼 상단 배치",
+    "status": "완료",
+    "criteria_written": "after_end",
+    "hypothesis": "버튼이 위에 있으면 설명회 신청이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "실험 목록의 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "설명회 신청률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «설명회신청»에 도달한 비율"
+    },
+    "success": "treatment 의 설명회 신청률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "검정력을 채운 표본에서 차이가 유의하지 않거나, treatment 의 설명회 신청률이 유의하게 낮다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ]
+   },
+   {
+    "id": "EXP-005",
+    "title": "지원 마감 알림 추가 발송",
+    "status": "완료",
+    "criteria_written": "after_end",
+    "hypothesis": "마감 알림을 더 보내면 지원 시작이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "실험 목록의 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "지원 시작률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «지원시작»에 도달한 비율"
+    },
+    "success": "treatment 의 지원 시작률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "검정력을 채운 표본에서 차이가 유의하지 않거나, treatment 의 지원 시작률이 유의하게 낮다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ]
+   },
+   {
+    "id": "EXP-006",
+    "title": "설명회 신청 버튼 상단 배치 (재실험)",
+    "status": "설계 중",
+    "criteria_written": "before_start",
+    "hypothesis": "버튼이 위에 있으면 설명회 신청이 늘어난다",
+    "segment": {
+     "dim": "unit",
+     "value": "재학생",
+     "why": "EXP-004 와 같은 대상 단위"
+    },
+    "primary_metric": {
+     "definition": null,
+     "name": "설명회 신청률",
+     "unit": "%",
+     "scope": "배정된 재학생 전원 가운데 관찰 기간 안에 «설명회신청»에 도달한 비율"
+    },
+    "success": "treatment 의 설명회 신청률이 control 보다 높고 그 차이가 유의하며, SRM · 가드레일 · 노벨티 효과 점검에 걸리지 않는다",
+    "falsify": "설계 MDE 의 필요 표본 크기를 채운 표본에서 차이가 유의하지 않거나, treatment 의 설명회 신청률이 유의하게 낮다. 앞의 경우는 «효과 없음»이 아니라 설계 MDE 크기의 차이를 확인하지 못한 것이다",
+    "hold": "사건 수 하한이나 필요 표본 크기를 채우지 못한 채 차이가 유의하지 않다. SRM 에 걸리면 가설은 판정하지 않는다(무효)",
+    "guardrails": [
+     {
+      "name": "수신거부율",
+      "better": "lower"
+     }
+    ],
+    "baseline": {
+     "design": "EXP-006",
+     "rate": 0.0476589,
+     "traffic_per_day": 129,
+     "term": {
+      "year": 2027,
+      "name": "1학기"
+     },
+     "already_mailed": 0,
+     "window": "EXP-004 control, 배정 2026-02-09 ~ 2026-03-22",
+     "how": "배정일부터 관찰 기간 안에 «설명회신청»에 도달한 학생 ÷ 배정된 학생. 하루 유입은 담당자가 정한 발송 수"
+    },
+    "sample_plan": {
+     "base_rate": 0.0476589,
+     "mde_relative_pct": 30,
+     "alpha": 0.05,
+     "power": 0.8,
+     "need_per_group": 3975,
+     "need_total": 7950,
+     "traffic_per_day": 129,
+     "days_needed": 62,
+     "planned_days": 84,
+     "detectable_in_plan": true,
+     "population": 18000,
+     "pool_share": 0.44166666666666665,
+     "fits_population": true,
+     "detectable": "yes",
+     "label": "검출할 수 있음",
+     "why": "상대 30% 차이를 보는 표본은 그룹당 3,975명 · 전체 7,950명. 하루 129명이면 62일 — 최대 84일 이내. 2027년 1학기에 남은 인원 18,000명 이내",
+     "design": "EXP-006",
+     "rerun_of": "EXP-004",
+     "term": {
+      "label": "2027년 1학기",
+      "start": "2027-03-01",
+      "end": "2027-08-31"
+     },
+     "already_mailed": 0,
+     "available": 18000,
+     "days_ok": true,
+     "pool_ok": true,
+     "window_days": 7,
+     "latest_start": "2027-07-01"
+    }
+   }
+  ]
+ },
+ "quality": {
+  "tables": [
+   {
+    "table": "load_log",
+    "rows": 728,
+    "latest": "2026-11-29",
+    "earliest": "2024-12-02",
+    "status": "pass",
+    "checks": 6,
+    "failed": 0,
+    "why": "하루 한 행의 수집 기록. 여기가 늦으면 이번 주기가 다 들어왔는지 말할 수 없다"
+   },
+   {
+    "table": "partners",
+    "rows": 31,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 5,
+    "failed": 0,
+    "why": "협정교가 겹치면 권역으로 나눌 때 두 번 붙고, 권역이 비면 권역 세그먼트에서 빠진다"
+   },
+   {
+    "table": "out_applications",
+    "rows": 1225,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 16,
+    "failed": 0,
+    "why": "지원 건이 겹치거나 시작일이 비면 아웃바운드 지표의 분자 · 분모가 틀린다"
+   },
+   {
+    "table": "out_funnel_events",
+    "rows": 5479,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 9,
+    "failed": 0,
+    "why": "단계 · 날짜가 비면 퍼널 학생 수가 틀린다"
+   },
+   {
+    "table": "in_nominations",
+    "rows": 804,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 16,
+    "failed": 0,
+    "why": "추천 건이 겹치거나 협정교가 비면 인바운드 지표의 분자 · 분모와 권역 세그먼트가 틀린다"
+   },
+   {
+    "table": "experiments",
+    "rows": 5,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 8,
+    "failed": 0,
+    "why": "실험 기간이 비면 진행 중 · 완료를 구분할 수 없다"
+   },
+   {
+    "table": "experiment_assignments",
+    "rows": 28421,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 9,
+    "failed": 0,
+    "why": "한 학생이 한 실험에 두 번 배정되면 두 그룹에 다 들어가 차이가 줄어든다"
+   },
+   {
+    "table": "experiment_events",
+    "rows": 51993,
+    "latest": null,
+    "earliest": null,
+    "status": "pass",
+    "checks": 9,
+    "failed": 0,
+    "why": "학생 · 단계가 비면 실험 주지표와 가드레일의 분자가 틀린다"
+   }
+  ],
+  "findings": [
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "min_rows",
+    "message": "load_log: 728행 (기준 650행 이상)",
+    "value": 728
+   },
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "required",
+    "message": "load_log: 필수 컬럼 1개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "types",
+    "message": "load_log.load_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "key",
+    "message": "load_log: 키 load_date 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "nulls",
+    "message": "load_log.load_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "load_log",
+    "rule": "latest",
+    "message": "load_log.load_date: 최신 날짜 2026-11-29 (이번 주기 끝 2026-11-29 이후여야 함)",
+    "value": "2026-11-29"
+   },
+   {
+    "level": "pass",
+    "table": "partners",
+    "rule": "min_rows",
+    "message": "partners: 31행 (기준 28행 이상)",
+    "value": 31
+   },
+   {
+    "level": "pass",
+    "table": "partners",
+    "rule": "required",
+    "message": "partners: 필수 컬럼 2개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "partners",
+    "rule": "key",
+    "message": "partners: 키 partner_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "partners",
+    "rule": "nulls",
+    "message": "partners.partner_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "partners",
+    "rule": "nulls",
+    "message": "partners.region: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "min_rows",
+    "message": "out_applications: 1,225행 (기준 1,100행 이상)",
+    "value": 1225
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "required",
+    "message": "out_applications: 필수 컬럼 10개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.application_id: 타입 VARCHAR",
+    "value": "VARCHAR"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.started_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.submitted_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.notified_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.is_selected: 타입 BOOLEAN",
+    "value": "BOOLEAN"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.replied_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "types",
+    "message": "out_applications.partner_accepted: 타입 BOOLEAN",
+    "value": "BOOLEAN"
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "key",
+    "message": "out_applications: 키 application_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "nulls",
+    "message": "out_applications.application_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "nulls",
+    "message": "out_applications.student_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "nulls",
+    "message": "out_applications.program_type: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "nulls",
+    "message": "out_applications.partner_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "nulls",
+    "message": "out_applications.started_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_applications",
+    "rule": "after_cutoff",
+    "message": "out_applications.started_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "min_rows",
+    "message": "out_funnel_events: 5,479행 (기준 4,900행 이상)",
+    "value": 5479
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "required",
+    "message": "out_funnel_events: 필수 컬럼 5개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "types",
+    "message": "out_funnel_events.event_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "key",
+    "message": "out_funnel_events: 키 event_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "nulls",
+    "message": "out_funnel_events.event_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "nulls",
+    "message": "out_funnel_events.student_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "nulls",
+    "message": "out_funnel_events.event_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "nulls",
+    "message": "out_funnel_events.funnel_step: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "out_funnel_events",
+    "rule": "after_cutoff",
+    "message": "out_funnel_events.event_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "min_rows",
+    "message": "in_nominations: 804행 (기준 720행 이상)",
+    "value": 804
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "required",
+    "message": "in_nominations: 필수 컬럼 10개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.nomination_id: 타입 VARCHAR",
+    "value": "VARCHAR"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.received_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.review_completed_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.supplement_requested: 타입 BOOLEAN",
+    "value": "BOOLEAN"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.coe_due_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.coe_issued_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.visa_due_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "types",
+    "message": "in_nominations.visa_submitted_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "key",
+    "message": "in_nominations: 키 nomination_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "nulls",
+    "message": "in_nominations.nomination_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "nulls",
+    "message": "in_nominations.program_type: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "nulls",
+    "message": "in_nominations.partner_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "nulls",
+    "message": "in_nominations.received_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "in_nominations",
+    "rule": "after_cutoff",
+    "message": "in_nominations.received_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "min_rows",
+    "message": "experiments: 5행 (기준 5행 이상)",
+    "value": 5
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "required",
+    "message": "experiments: 필수 컬럼 3개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "types",
+    "message": "experiments.start_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "types",
+    "message": "experiments.end_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "key",
+    "message": "experiments: 키 experiment_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "nulls",
+    "message": "experiments.experiment_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "nulls",
+    "message": "experiments.start_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiments",
+    "rule": "nulls",
+    "message": "experiments.end_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "min_rows",
+    "message": "experiment_assignments: 28,421행 (기준 25,000행 이상)",
+    "value": 28421
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "required",
+    "message": "experiment_assignments: 필수 컬럼 4개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "types",
+    "message": "experiment_assignments.assigned_at: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "key",
+    "message": "experiment_assignments: 키 experiment_id+student_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "nulls",
+    "message": "experiment_assignments.experiment_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "nulls",
+    "message": "experiment_assignments.student_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "nulls",
+    "message": "experiment_assignments.variant: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "nulls",
+    "message": "experiment_assignments.assigned_at: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_assignments",
+    "rule": "after_cutoff",
+    "message": "experiment_assignments.assigned_at: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "min_rows",
+    "message": "experiment_events: 51,993행 (기준 46,000행 이상)",
+    "value": 51993
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "required",
+    "message": "experiment_events: 필수 컬럼 5개 있음",
+    "value": null
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "types",
+    "message": "experiment_events.event_date: 타입 DATE",
+    "value": "DATE"
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "key",
+    "message": "experiment_events: 키 event_id 중복 0개",
+    "value": 0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "nulls",
+    "message": "experiment_events.experiment_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "nulls",
+    "message": "experiment_events.student_id: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "nulls",
+    "message": "experiment_events.event_date: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "nulls",
+    "message": "experiment_events.event_step: 결측값 0.00% (기준 0.00% 이하)",
+    "value": 0.0
+   },
+   {
+    "level": "pass",
+    "table": "experiment_events",
+    "rule": "after_cutoff",
+    "message": "experiment_events.event_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "value": 0
+   }
+  ],
+  "blocked_tables": [],
+  "warned_tables": [],
+  "cleaning": {
+   "file": "workspace/cleaning_plan.yaml",
+   "steps": []
+  }
+ },
+ "annotations": [
+  {
+   "date": "2025-12-08",
+   "kind": "experiment",
+   "text": "EXP-003 메일 제목에 학생 이름 넣기 시작"
+  },
+  {
+   "date": "2026-02-01",
+   "kind": "experiment",
+   "text": "EXP-003 메일 제목에 학생 이름 넣기 종료"
+  },
+  {
+   "date": "2026-02-09",
+   "kind": "experiment",
+   "text": "EXP-004 설명회 신청 버튼 상단 배치 시작"
+  },
+  {
+   "date": "2026-03-22",
+   "kind": "experiment",
+   "text": "EXP-004 설명회 신청 버튼 상단 배치 종료"
+  },
+  {
+   "date": "2026-08-03",
+   "kind": "experiment",
+   "text": "EXP-005 지원 마감 알림 추가 발송 시작"
+  },
+  {
+   "date": "2026-09-13",
+   "kind": "experiment",
+   "text": "EXP-005 지원 마감 알림 추가 발송 종료"
+  }
+ ],
+ "definitions": {
+  "out_application_completion_rate": {
+   "id": "out_application_completion_rate",
+   "name": "[아웃바운드] 지원 완료율",
+   "unit": "%",
+   "purpose": "그 기간에 지원을 시작한 건 가운데, 시작 당일이나 다음 날 지원서를 제출한 건의 비율",
+   "type": "ratio",
+   "entity": "out_applications",
+   "time": "started_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{제출_1일안}"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 50,
+    "reason": "모집 주당 지원 시작이 75~135건 안팎이라, 이보다 적은 주 · 세그먼트는 몇 건 차이로 비율이 흔들린다"
+   },
+   "maturity": {
+    "days": 1,
+    "reason": "시작 다음 날까지의 제출을 세므로, 기간이 끝나고 하루가 지나야 분자가 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "하루 뒤에 제출한 학생이 모집 기간 안에 끝내 제출했는지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "그 주 제출 건수 ÷ 그 주 시작 건수",
+     "reason": "지난 주에 시작한 건의 제출이 분자에 섞여 분자가 분모의 부분집합이 아니다. 두 비율 검정을 쓸 수 없다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/out_application_completion_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"submitted_date\" IS NOT NULL AND b.\"submitted_date\" <= b.\"started_date\" + INTERVAL 1 DAY)) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"started_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "out_selection_rate": {
+   "id": "out_selection_rate",
+   "name": "[아웃바운드] 내부 선발 합격률",
+   "unit": "%",
+   "purpose": "그 기간에 심사 결과를 통보한 건 가운데 선발된 건의 비율",
+   "type": "ratio",
+   "entity": "out_applications",
+   "time": "notified_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{is_selected} = TRUE"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 50,
+    "reason": "심사 2주에 통보가 건별로 나가 주당 130건 안팎이라, 세그먼트로 나눌 때 흔들리지 않게"
+   },
+   "maturity": {
+    "days": 0,
+    "reason": "통보일로 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "선발되지 않은 학생이 어떤 심사 항목에서 걸렸는지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "선발 인원 ÷ 지원 시작 인원",
+     "reason": "학기에 한 번 정해지는 값이고 분모에 제출하지 않은 학생이 섞인다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/out_selection_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"is_selected\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"notified_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "out_partner_accept_rate": {
+   "id": "out_partner_accept_rate",
+   "name": "[아웃바운드] 협정교 수락률",
+   "unit": "%",
+   "purpose": "그 기간에 협정교가 회신한 추천 건 가운데 수락한 건의 비율",
+   "type": "ratio",
+   "entity": "out_applications",
+   "time": "replied_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{partner_accepted} = TRUE"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 30,
+    "reason": "추천 4주에 회신이 주당 45건 안팎이라, 이보다 적으면 한두 건 차이로 비율이 흔들린다"
+   },
+   "maturity": {
+    "days": 0,
+    "reason": "회신일로 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "아직 회신하지 않은 협정교가 수락할지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "추천 후 N일 안 수락 비율(추천 주 코호트)",
+     "reason": "회신에 걸리는 날만큼 성숙 기간이 필요해 최신 주가 늘 미성숙이다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/out_partner_accept_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"partner_accepted\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"replied_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "in_doc_supplement_rate": {
+   "id": "in_doc_supplement_rate",
+   "name": "[인바운드] 서류 보완 요청률",
+   "unit": "%",
+   "purpose": "그 기간에 서류 검토를 마친 건 가운데 보완을 요청한 건의 비율",
+   "type": "ratio",
+   "entity": "in_nominations",
+   "time": "review_completed_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{supplement_requested} = TRUE"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 30,
+    "reason": "검토가 몰리는 주에 80건 안팎이라, 이보다 적으면 몇 건 차이로 비율이 흔들린다"
+   },
+   "maturity": {
+    "days": 0,
+    "reason": "검토 완료일로 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "보완을 요청한 서류 항목이 무엇인지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "접수 후 N일 안 검토 완료 비율",
+     "reason": "검토가 3주에 걸쳐 건별로 끝나 N을 짧게 잡으면 거의 0이고 길게 잡으면 성숙 기간이 길어진다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/in_doc_supplement_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"supplement_requested\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"review_completed_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "in_coe_timely_rate": {
+   "id": "in_coe_timely_rate",
+   "name": "[인바운드] 입학허가서 기한 내 발급률",
+   "unit": "%",
+   "purpose": "그 기간에 입학허가서를 발급한 건 가운데 그 건의 발급 기한 안에 발급한 건의 비율",
+   "type": "ratio",
+   "entity": "in_nominations",
+   "time": "coe_issued_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{발급_기한안}"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 30,
+    "reason": "발급 2주에 주당 95건 안팎이라, 세그먼트로 나눌 때 흔들리지 않게"
+   },
+   "maturity": {
+    "days": 0,
+    "reason": "발급일로 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "아직 발급하지 않은 건이 기한을 얼마나 넘기고 있는지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "검토 완료 후 N일 안 발급 비율",
+     "reason": "건마다 발급 기한(coe_due_date)이 따로 있어 하나의 N으로 자르지 않는다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/in_coe_timely_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"coe_issued_date\" IS NOT NULL AND b.\"coe_issued_date\" <= b.\"coe_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"coe_issued_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "in_visa_docs_on_time_rate": {
+   "id": "in_visa_docs_on_time_rate",
+   "name": "[인바운드] 비자 서류 기한 내 제출률",
+   "unit": "%",
+   "purpose": "그 기간에 비자 서류 제출 기한이 돌아온 건 가운데 기한 안에 제출한 건의 비율",
+   "type": "ratio",
+   "entity": "in_nominations",
+   "time": "visa_due_date",
+   "numerator": {
+    "agg": "count",
+    "filter": "{비자서류_기한안}"
+   },
+   "denominator": {
+    "agg": "count"
+   },
+   "min_sample": {
+    "value": 30,
+    "reason": "비자 서류 4주에 주당 48건 안팎이라, 분모가 작은 편이다"
+   },
+   "maturity": {
+    "days": 0,
+    "reason": "기한 당일까지의 제출이 주가 끝나면 확정된다"
+   },
+   "segments": [
+    "partners.region",
+    "program_type"
+   ],
+   "unanswerable": "기한 뒤에 제출한 건이 비자를 받았는지는 이 지표로 알 수 없다",
+   "rejected": [
+    {
+     "name": "비자 발급 성공률",
+     "reason": "영사관 처리가 몇 주 걸려 최신 주가 늘 미성숙이고 외부 요인이 크다"
+    }
+   ],
+   "file": "workspace/semantic/metrics/in_visa_docs_on_time_rate.yaml",
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 week - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('week', DATE '2026-11-23'), DATE '2026-11-29' + INTERVAL 1 day, INTERVAL 1 week) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"visa_submitted_date\" IS NOT NULL AND b.\"visa_submitted_date\" <= b.\"visa_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"visa_due_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+  },
+  "out_funnel_step_students": {
+   "id": "out_funnel_step_students",
+   "name": "[아웃바운드] 퍼널 단계 학생 수",
+   "unit": "명",
+   "purpose": "그 기간에 각 퍼널 단계 기록이 있는 학생 수 — funnel_step으로 나눠 본다(핵심 지표 카드에는 싣지 않는다)",
+   "type": "simple",
+   "entity": "out_funnel_events",
+   "time": "event_date",
+   "agg": "count_distinct",
+   "expr": "{student_id}",
+   "maturity": {
+    "days": 0,
+    "reason": "이벤트 날짜로 확정된다"
+   },
+   "segments": [
+    "funnel_step"
+   ],
+   "unanswerable": "같은 학생이 단계를 순서대로 지났는지는 이 지표로 알 수 없다 — 기간 안 단계별 학생 수일 뿐 코호트 전환이 아니다",
+   "file": "workspace/semantic/metrics/out_funnel_step_students.yaml",
+   "compiled_sql": null
+  }
+ },
+ "glossary": [
+  {
+   "term": "지원 완료율",
+   "synonyms": [
+    "제출률"
+   ],
+   "ref": "metric:out_application_completion_rate",
+   "definition": "지원 시작 당일이나 다음 날 제출한 비율"
+  },
+  {
+   "term": "내부 선발 합격률",
+   "synonyms": [
+    "선발률",
+    "합격률"
+   ],
+   "ref": "metric:out_selection_rate",
+   "definition": "심사 결과 통보 건 중 선발 비율"
+  },
+  {
+   "term": "협정교 수락률",
+   "synonyms": [
+    "수락률"
+   ],
+   "ref": "metric:out_partner_accept_rate",
+   "definition": "협정교 회신 건 중 수락 비율"
+  },
+  {
+   "term": "서류 보완 요청률",
+   "synonyms": [
+    "보완율"
+   ],
+   "ref": "metric:in_doc_supplement_rate",
+   "definition": "서류 검토 완료 건 중 보완 요청 비율"
+  },
+  {
+   "term": "입학허가서 기한 내 발급률",
+   "synonyms": [
+    "COE 기한 준수율"
+   ],
+   "ref": "metric:in_coe_timely_rate",
+   "definition": "발급 건 중 발급 기한 안 발급 비율"
+  },
+  {
+   "term": "비자 서류 기한 내 제출률",
+   "synonyms": [
+    "비자 서류 제출률"
+   ],
+   "ref": "metric:in_visa_docs_on_time_rate",
+   "definition": "기한 도래 건 중 기한 안 제출 비율"
+  }
+ ],
+ "limits": [
+  {
+   "metric": "out_application_completion_rate",
+   "text": "하루 뒤에 제출한 학생이 모집 기간 안에 끝내 제출했는지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": "out_selection_rate",
+   "text": "선발되지 않은 학생이 어떤 심사 항목에서 걸렸는지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": "out_partner_accept_rate",
+   "text": "아직 회신하지 않은 협정교가 수락할지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": "in_doc_supplement_rate",
+   "text": "보완을 요청한 서류 항목이 무엇인지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": "in_coe_timely_rate",
+   "text": "아직 발급하지 않은 건이 기한을 얼마나 넘기고 있는지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": "in_visa_docs_on_time_rate",
+   "text": "기한 뒤에 제출한 건이 비자를 받았는지는 이 지표로 알 수 없다"
+  },
+  {
+   "metric": null,
+   "text": "변화 판정은 «움직였는가»까지만 말한다. 왜 움직였는지(원인)는 이 스냅샷으로 알 수 없다"
+  },
+  {
+   "metric": null,
+   "text": "기여도 분석(contribution analysis)은 변화가 난 위치를 말할 뿐 원인을 말하지 않는다. 세그먼트끼리 겹치는 영향은 나누지 않는다"
+  },
+  {
+   "metric": null,
+   "text": "실험 판정은 주기와 관계없이 데이터 마감일(2026-11-29)까지의 데이터로 했다"
+  }
+ ],
+ "human_note": null,
+ "rules_snapshot": {
+  "change": {
+   "labels": {
+    "real": "유의한 변화",
+    "noise": "노이즈",
+    "hold": "판단 보류",
+    "mix_flag": "믹스 효과",
+    "no_activity": {
+     "weekly": "이번 주 해당 업무 없음",
+     "monthly": "이번 달 해당 업무 없음"
+    },
+    "no_activity_previous": {
+     "weekly": "지난 주 해당 업무 없음",
+     "monthly": "지난 달 해당 업무 없음"
+    }
+   },
+   "sample": {
+    "min_events": 10
+   },
+   "chance": {
+    "alpha": 0.05,
+    "ci_level": 0.95,
+    "false_alarm_note": "실제 오경보는 유의수준보다 클 수 있습니다. 같은 단계 안의 주간 흔들림이 검정이 가정한 크기의 약 1.5배였고, 그만큼이면 유의수준 0.05에서도 아무 변화 없이 «유의한 변화»가 나올 확률이 10% 안팎입니다(2024-12 ~ 2026-11 주간 데이터로 잰 값이며 월간은 따로 재지 않았습니다).",
+    "noise_note": "«노이즈»는 «변화 없음»이 아닙니다. 검정력 80%로 잡을 수 있는 차이는 분모 45~80에서 약 22%p, 100~135에서 약 16~17%p이고, 이보다 작은 변화는 있어도 «노이즈»로 나올 수 있습니다.",
+    "xmr": {
+     "k": 2.66,
+     "min_history": 8,
+     "trim_mr": 3.27
+    }
+   },
+   "confounding": {
+    "mix_share_flag": 0.7
+   }
+  },
+  "display": {
+   "small_sample_text": "표본 부족",
+   "gray_text": "원천 데이터 확인 필요",
+   "status_color": {
+    "정상": "#2E7D32",
+    "주의": "#ED6C02",
+    "위험": "#C62828",
+    "미확인": "#757575",
+    "표본 부족": "#757575",
+    "미성숙": "#757575",
+    "회색": "#9E9E9E"
+   },
+   "verdict_color": {
+    "유의한 변화": "#1565C0",
+    "노이즈": "#757575",
+    "판단 보류": "#ED6C02"
+   }
+  },
+  "thresholds": {},
+  "forbidden": {
+   "원인 단정": [
+    "때문",
+    "덕분",
+    "탓",
+    "원인은",
+    "영향으로",
+    "결과로"
+   ],
+   "좋고 나쁨": [
+    "개선",
+    "악화",
+    "좋아",
+    "나빠",
+    "호조",
+    "부진",
+    "우수",
+    "저조"
+   ],
+   "하자는 말": [
+    "해야",
+    "하자",
+    "권장",
+    "바람직",
+    "필요합니다"
+   ],
+   "강조": [
+    "매우",
+    "크게",
+    "급격",
+    "대폭",
+    "무려",
+    "확연"
+   ]
+  }
+ },
+ "run_seconds": 1.45
+}

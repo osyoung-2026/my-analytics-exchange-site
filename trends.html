@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>추이</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+EA.boot({ id: "trends", title: "추이", group: "점검" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, TH = v.rules.thresholds || {};
+  const ms = v.metrics;
+  const span = (m) => m.series.length ? `${F.periodAxis(m.series[0].period, v.cycle)} ~ ${F.periodAxis(m.series.at(-1).period, v.cycle)}` : "";
+  const withTh = ms.filter((m) => m.threshold);
+  const allNull = (m) => !m.series.some((p) => p.value != null);
+  let showMarks = EA.param("marks") !== "off";
+
+  EA.html("#ea-page", `
+    <section class="grid">
+      <div class="card span-8"><div class="card__head"><div><h2 class="card__title">임계값</h2><p class="card__sub">rules/display.yaml thresholds — 지표 담당자가 정하는 «주의 · 위험» 선. 없는 지표는 표시 상태가 «미확인»입니다</p></div></div>
+        <div class="card__body"><div id="t-th"></div></div>${U.sourceFooter({ rule: "rules/display.yaml" })}</div>
+      <div class="card span-4"><div class="card__head"><div><h2 class="card__title">주석</h2><p class="card__sub">추이 범위 안에서 시작 · 종료한 실험 (annotations)</p></div></div>
+        <div class="card__body">${v.annotations.length ? U.annotationList(v.annotations) : `<p class="muted">주석이 없습니다.</p>`}</div></div>
+    </section>
+    <section class="section">
+      ${U.sectionHead(`지표별 추이 · ${M.cycle === "weekly" ? "주간" : "월간"}`, `빈 구간은 값이 없는 주기(표본 부족 · 원천 범위 밖) · 점선은 ${M.baseline_label} · 칠한 띠는 주의(노랑) · 위험(빨강) 구역`,
+        U.chips([{ id: "on", label: "실험 주석 보이기" }, { id: "off", label: "주석 숨기기" }], showMarks ? "on" : "off", "marks"))}
+      <div class="auto-grid" id="g-trends"></div>
+    </section>
+  `);
+
+  U.dataTable("#t-th", { caption: "임계값", rows: ms, sortable: false, dense: true, columns: [
+    { key: "name", label: "지표", strong: true },
+    { key: "th", label: "주의 · 위험", type: "num", format: (x, r) => (r.threshold ? `${F.num(r.threshold.warn, 1)} · ${F.num(r.threshold.danger, 1)}${esc(r.unit)}<span class="cell-sub">${r.threshold.direction === "higher_is_better" ? "아래로 내려가면" : "위로 올라가면"}</span>` : `<span class="faint">없음</span>`) },
+    { key: "cur", label: "이번", type: "num", format: (x, r) => U.metricValue(r, "current") },
+    { key: "status", label: "표시 상태", format: (x, r) => U.displayPill(r) },
+    { key: "why", label: "근거", wrap: true, format: (x, r) => `<span class="muted">${esc(r.threshold ? (TH[r.id] || {}).why || r.display.reason : r.display.reason || "")}</span>` },
+  ] });
+
+  function draw() {
+    const host = EA.$("#g-trends");
+    EA.charts.disposeIn(host);
+    host.innerHTML = ms.map((m) => {
+      const pts = m.series.filter((p) => p.value != null).length;
+      const sub = `${span(m)} · ${pts}/${m.series.length}주기 값 있음 · 단위 ${m.unit}${m.matured ? "" : " · 마지막 주기 미성숙"}`;
+      if (allNull(m)) return `<section class="card"><div class="card__head"><div><h3 class="card__title">${esc(m.name)}</h3><p class="card__sub">${esc(sub)}</p></div>${U.displayPill(m)}</div>
+        <div class="card__body">${U.alertBand("sample", { title: `모든 주기가 «${esc((v.rules.display || {}).small_sample_text || "표본 부족")}»입니다`, body: `값 대신 주기별 분모(응답 수)와 최소 표본 ${F.num((v.defs[m.id] || {}).min_sample ? v.defs[m.id].min_sample.value : null)}을 보여 줍니다.` })}
+        <div id="tr-${m.id}" class="chart chart--sm"></div></div>${U.sourceFooter(m.source)}</section>`;
+      return U.chartCard({ id: `tr-${m.id}`, title: m.name, subtitle: sub, aside: `<div style="display:flex;gap:6px;align-items:center">${U.displayPill(m)}${U.verdictBadge(m.verdict)}</div>`, source: m.source,
+        legend: [{ label: m.name, kind: "line", color: "var(--series-1)" }, { label: M.baseline_label, kind: "dash", color: "var(--ink-3)" }].concat(m.threshold ? [{ label: "주의 구역", kind: "band", color: "var(--zone-warn)" }, { label: "위험 구역", kind: "band", color: "var(--zone-crit)" }] : []) });
+    }).join("");
+    ms.forEach((m) => {
+      if (allNull(m)) {
+        const ok = m.series.filter((p) => p.denominator != null);
+        const min = (v.defs[m.id] || {}).min_sample ? v.defs[m.id].min_sample.value : null;
+        EA.charts.lines(`#tr-${m.id}`, { categories: ok.map((p) => p.period), unit: "건", decimals: 0, xFmt: (s) => F.periodAxis(s, v.cycle),
+          series: [{ name: "분모(응답 수)", data: ok.map((p) => p.denominator) }, { name: "최소 표본", data: ok.map(() => min), tone: "compare" }] });
+        return;
+      }
+      EA.charts.trend(`#tr-${m.id}`, m, { cycle: v.cycle, marks: showMarks ? EA.annotationMarks(v, m.series) : [], baselineLabel: M.baseline_label, unconfirmed: !m.matured, nullText: m.hiddenText || "값 없음" });
+    });
+  }
+  draw();
+  document.querySelectorAll("[data-marks]").forEach((b) => b.addEventListener("click", () => { showMarks = b.dataset.marks === "on"; document.querySelectorAll("[data-marks]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); }));
+});
+</script>
+</body>
+</html>
