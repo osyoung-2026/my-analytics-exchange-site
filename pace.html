@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>목표 페이스</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+// 목표 페이스 — 스냅샷의 forecast 절(SCHEMA.md 10)과 kpis 판정만 읽습니다. 화면은 다시 세지 않고 문장도 고치지 않습니다.
+//   · 숫자 자리는 data-fc="스냅샷 경로"(data-d 소수 자릿수 · data-s 부호), 문장 자리는 data-fct="스냅샷 경로" 를 달아 둡니다.
+//     스냅샷과 화면의 글자가 같은지 기계로 대조할 때 읽는 표시입니다.
+//   · 문장마다 출처 꼬리표 — 자동 계산(pipeline/forecast.py) · 사람이 정함(rules/targets.yaml) · 6주 판정(pipeline/change.py).
+EA.boot({ id: "pace", title: "목표 페이스", group: "전망" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, C = EA.charts;
+  const FC = v.raw.forecast;
+  const it = FC && (FC.items || []).find((x) => x.ok);
+  if (!it) {
+    const bad = FC && (FC.items || []).find((x) => !x.ok);
+    EA.html("#ea-page", `<section class="card">${U.emptyState({
+      title: FC ? "이 기준일에는 전망을 계산하지 않았습니다" : "전망은 주간 스냅샷에만 있습니다",
+      body: FC ? `${esc(bad ? bad.why : "목표가 없습니다")} — <code>rules/targets.yaml</code>` :
+        `월간 스냅샷은 <code>forecast</code> 절이 비어 있습니다(<code>rules/targets.yaml</code>의 <code>forecast_cycles</code>). <a href="${location.pathname}?period=weekly">주간으로 보기</a>` })}</section>`);
+    return;
+  }
+
+  const T = it.target, u = it.unit, H = it.headline, day = it.cycle_day;
+  const at = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), it);
+  /** 숫자 자리 — 스냅샷 경로의 값을 그대로 서식만 입힌다 */
+  const pn = (p, d, unit) => `<span class="num" data-fc="${esc(p)}" data-d="${d}">${F.num(at(p), d)}</span>${unit || ""}`;
+  const ps = (p, d, unit) => `<span class="num" data-fc="${esc(p)}" data-d="${d}" data-s="1">${F.signed(at(p), d)}</span>${unit || ""}`;
+  /** 문장 한 줄 + 출처 꼬리표 */
+  const ln = (p, src) => `<p class="line"><span class="line__t" data-fct="${esc(p)}">${esc(at(p))}</span>${U.sourceTag(src)}</p>`;
+  const tag = U.sourceTag;
+  const stage = (k) => it.stages.findIndex((s) => s.key === k);
+  const sName = (k) => it.stages[stage(k)].name;
+  const ci = (k) => it.curves.series.findIndex((s) => s.cycle_id === k);
+  // 답의 색은 «좋다 · 나쁘다»를 말하지 않는다 — 닿는다(초록) · 가르기 어렵다(회색) · 못 미친다(강조 파랑)
+  const ANS = { reach: ["pass", "닿는다"], close: ["hold", "가르기 어렵다"], short: ["run", "못 미친다"] }[H.answer.code] || ["hold", H.answer.code];
+  const pastSeries = it.curves.series.map((s, i) => ({ s, i })).filter((x) => !x.s.current);
+  const bt = it.backtest, A = bt && bt.methods.A, B = bt && bt.methods.B;
+  const finalIdx = stage("final");
+
+  /* ---------- 1. 제목 한 줄(답) + 무엇이 · 누가 · 어디서 ---------- */
+  const head = `
+    <section class="card"><div class="card__body answer">
+      <div class="answer__q"><span data-fct="headline.answer.label">${esc(H.answer.label)}</span>${U.statusPill(ANS[0], ANS[1])}</div>
+      <h2 class="answer__title"><span data-fct="headline.answer.text">${esc(H.answer.text)}</span> ${tag(H.answer.source)}</h2>
+      <div class="answer__rows">
+        ${["what", "who", "where"].filter((k) => H[k]).map((k) => `<div class="answer__row"><div class="answer__label">${esc(H[k].label)}</div><div>${ln(`headline.${k}.text`, H[k].source)}</div></div>`).join("")}
+        <div class="answer__row answer__row--target"><div class="answer__label">${esc(H.target.label)}</div><div>${ln("headline.target.text", H.target.source)}</div></div>
+      </div>
+    </div>${U.sourceFooter({ rule: "rules/targets.yaml", snapshot_at: M.snapshot_at, note: `기준일 ${F.dateFull(it.as_of)} · ${it.cycle_id} 주기 시작 후 ${day}일째` })}</section>`;
+
+  /* ---------- 2. 핵심 숫자 넷 — 숫자마다 «무엇 대비인지» ---------- */
+  const row = (label, html) => `<div><span class="vs__label">${label}</span><b>${html}</b></div>`;
+  const nowCard = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">지금까지 — ${esc(sName("final"))}</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn(`stages.${finalIdx}.cumulative`, 0)}<span class="kpi__unit">${esc(u)}</span></div>
+      <ul class="stagelist">${it.stages.map((s, i) => `<li><span>${esc(s.name)}</span><b>${pn(`stages.${i}.cumulative`, 0, "")}</b></li>`).join("")}</ul>
+      <div class="numcard__vs">
+        ${row(`목표 ${esc(F.num(T.value))}${esc(u)} 대비 · 기준일 ${esc(F.date(it.as_of))}`, `${pn(`stages.${finalIdx}.cumulative`, 0, esc(u))}`)}
+        ${pastSeries.map((x) => row(`${esc(x.s.cycle_id)} 같은 시점(${day}일째) → 최종`, `${pn(`curves.series.${x.i}.stages.final.${day}`, 0, "")} → ${pn(`curves.series.${x.i}.stages.final.${it.curves.max_day}`, 0, esc(u))}`)).join("")}
+      </div>
+    </article>`;
+  const baseCard = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">${esc(it.baseline.label)}</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn("baseline.final", 1)}<span class="kpi__unit">${esc(u)}</span></div>
+      <div class="numcard__vs">
+        ${row(`목표 ${esc(F.num(T.value))}${esc(u)} 대비`, ps("baseline.vs_target", 1, esc(u)))}
+        ${row(`승인 (지금 ${pn(`stages.${stage("approve")}.cumulative`, 0)} + 검토 대기 ${pn("pending_review", 0)} × 지난 승인율 ${pn("past.approve_rate_pct", 1, "%")})`, pn("baseline.approve", 1, "건"))}
+        ${row("× 지난 주기 제출 비율 (합산)", pn("past.submit_rate_pct", 1, "%"))}
+        ${A ? row(`지난 주기를 같은 시점으로 되돌려 본 오차 (평균 · 최대)`, `${pn("backtest.methods.A.mean_abs", 1)} · ${pn("backtest.methods.A.max_abs", 1, esc(u))}`) : ""}
+      </div>
+    </article>`;
+  const scenCard = it.scenario ? `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">${esc(it.scenario.label)}</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn("scenario.final", 1)}<span class="kpi__unit">${esc(u)}</span></div>
+      <div class="numcard__vs">
+        ${row(`목표 ${esc(F.num(T.value))}${esc(u)} 대비`, ps("scenario.vs_target", 1, esc(u)))}
+        ${row(`승인 (지금 ${pn(`stages.${stage("approve")}.cumulative`, 0)} + 검토 대기 ${pn("pending_review", 0)} × 지금까지 승인율 ${pn("scenario.approve_rate_now_pct", 1, "%")})`, pn("scenario.approve", 1, "건"))}
+        ${row("× 지난 주기 제출 비율 (합산)", pn("past.submit_rate_pct", 1, "%"))}
+        ${B ? row(`지난 주기를 같은 시점으로 되돌려 본 오차 (평균 · 최대)`, `${pn("backtest.methods.B.mean_abs", 1)} · ${pn("backtest.methods.B.max_abs", 1, esc(u))}`) : ""}
+      </div>
+    </article>` : "";
+  const needCard = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">목표에 필요한 제출 비율</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn("baseline.submit_rate_needed_pct", 1)}<span class="kpi__unit">%</span></div>
+      <div class="numcard__vs">
+        ${row(`${esc(it.baseline.label)}의 승인 ${pn("baseline.approve", 1)}건일 때`, pn("baseline.submit_rate_needed_pct", 1, "%"))}
+        ${it.scenario ? row(`${esc(it.scenario.label)}의 승인 ${pn("scenario.approve", 1)}건일 때`, pn("scenario.submit_rate_needed_pct", 1, "%")) : ""}
+        ${row(`승인이 상한 ${pn("approve_cap", 0)}건일 때 (검토 대기 전부 승인)`, pn("needed.submit_rate_if_all_approved_pct", 1, "%"))}
+        ${row("대비 · 지난 주기 제출 비율 합산 · 최고", `${pn("past.submit_rate_pct", 1)} · ${pn("past.submit_rate_max_pct", 1, "%")}`)}
+      </div>
+    </article>`;
+
+  /* ---------- 3. 필요 제출 비율 표 · 되돌려 본 오차 표 ---------- */
+  const gridCard = `<section class="card span-6">
+      <div class="card__head"><div><h3 class="card__title">승인 건수별로 필요한 제출 비율</h3><p class="card__sub">검토 대기 ${pn("pending_review", 0)}건 가운데 몇 건이 승인되느냐에 따라 목표 ${esc(F.num(T.value))}${esc(u)}에 닿는 제출 비율이 달라집니다. 지난 주기 최고 ${pn("past.submit_rate_max_pct", 2, "%")}와 견줍니다</p></div>${tag("auto")}</div>
+      <div class="card__body"><div id="t-grid"></div></div>
+      ${U.sourceFooter({ rule: "rules/targets.yaml", note: "100%를 넘는 칸은 적지 않습니다(그 승인 건수로는 닿지 않음)" })}
+    </section>`;
+  const btRows = bt ? Object.entries(bt.methods).map(([m, x]) => ({ m, x })) : [];
+  const btCard = `<section class="card span-6">
+      <div class="card__head"><div><h3 class="card__title">지난 주기를 같은 시점으로 되돌려 본 오차</h3><p class="card__sub">시작 후 ${bt ? pn("backtest.day", 0) : "—"}일째에 나머지 주기의 비율로 맞힌 값 − 실제 (예측 − 실제, ${esc(u)}). 되돌려 본 주기가 ${pastSeries.length}개뿐이라 방법을 가르는 근거로는 약합니다</p></div>${tag("auto")}</div>
+      <div class="card__body">${bt ? `<div id="t-bt"></div>` : `<p class="muted">지난 주기가 둘보다 적어 되돌려 보지 않았습니다.</p>`}
+        <p class="line" style="margin-top:var(--s3)"><span class="line__t">${esc(it.range.label)}: ${pn("range.low", 1)}~${pn("range.high", 1, esc(u))} — 목표 ${esc(F.num(T.value))}${esc(u)}은 ${it.range.includes_target ? "이 범위 안에 있다" : "이 범위 밖에 있다"}</span>${tag("auto")}</p></div>
+      ${U.sourceFooter({ rule: "rules/targets.yaml", note: "방법을 고른 이유는 rules/targets.yaml 주석" })}
+    </section>`;
+
+  /* ---------- 4. 그래프 ---------- */
+  const legend = [{ label: `${it.cycle_id} (이번)`, kind: "line", color: "var(--series-1)" }]
+    .concat(pastSeries.map((x, k) => ({ label: x.s.cycle_id, kind: "line", color: `var(--series-${k + 2})` })), [{ label: "목표 · 상한", kind: "dash", color: "var(--ink-2)" }]);
+  const chartFinal = U.chartCard({ id: "c-final", title: `${sName("final")} 누적`, subtitle: `주기 시작일을 0일로 겹친 누적 인원. 이번 주기는 기준일(${day}일째)까지입니다`, legend,
+    aside: `<div style="display:flex;gap:6px">${tag("auto")}${tag("human")}</div>`, source: { rule: "rules/targets.yaml", snapshot_at: M.snapshot_at, note: `목표선 ${F.num(T.value)}${u}은 사람이 정한 가정` } });
+  const chartAppr = U.chartCard({ id: "c-appr", title: `${sName("approve")} 누적`, subtitle: "승인은 검토 대기가 끝나면 더 늘지 않습니다. 점선은 이번 주기의 승인 상한(지금 승인 + 검토 대기 전부)", legend,
+    aside: tag("auto"), source: { rule: "rules/targets.yaml", snapshot_at: M.snapshot_at } });
+
+  /* ---------- 5. 왜 모자라나 — 분해표 · 항별 차이 · 집단 ---------- */
+  const decompCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">왜 모자라나 — 접수 × 승인율 × 제출 비율</h3><p class="card__sub">최종 인원 = 접수 × 승인율(승인 ÷ 접수) × 제출 비율(${esc(sName("final"))} ÷ 승인). 승인은 어느 행에서도 승인 상한 ${pn("approve_cap", 0)}건을 넘지 않습니다</p></div>${tag("auto")}</div>
+      <div class="card__body" style="display:grid;gap:var(--s4)">
+        <div id="t-decomp"></div>
+        <div class="grid">
+          <div class="span-6"><h4 class="card__title" style="margin-bottom:var(--s2)">${esc(it.baseline.label)} → 목표 (${esc(F.num(T.value))}${esc(u)})</h4><div id="t-gap-base"></div></div>
+          <div class="span-6"><h4 class="card__title" style="margin-bottom:var(--s2)">지난 ${pastSeries.length}개 주기 평균 → 목표</h4><div id="t-gap-past"></div></div>
+        </div>
+        <p class="muted" style="font-size:12.5px">항을 하나씩 바꿔 건수가 어디서 달라지는지 나눈 산술 분해입니다. 바꾸는 순서에 따라 건수가 조금 달라지고, 원인을 말하지 않습니다.</p>
+      </div>
+      ${U.sourceFooter({ rule: "rules/targets.yaml", snapshot_at: M.snapshot_at })}
+    </section>`;
+  const SG = it.submit_groups;
+  const dimDefault = (SG && SG.strongest && SG.strongest.dim_key) || (SG && SG.dims[0] && SG.dims[0].key);
+  const groupCard = SG ? `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">제출 비율이 낮았던 집단</h3><p class="card__sub">지난 ${SG.cycles.length}개 주기(${esc(SG.cycles.join(" · "))})의 승인 건 ${pn("submit_groups.overall.approved", 0)}건 가운데 비자 서류를 내지 않은 건은 ${pn("submit_groups.overall.missed", 0)}건(제출 비율 ${pn("submit_groups.overall.rate_pct", 1, "%")})입니다. 집단의 비율을 그 밖과 견주고, 승인 ${esc(F.num(SG.min_approved))}건 미만은 «표본 부족»으로 둡니다. 유의수준 ${esc(SG.alpha)}</p></div>${tag("auto")}</div>
+      <div class="card__body" style="display:grid;gap:var(--s3)">
+        ${ln("headline.who.text", H.who.source)}
+        ${U.chips(SG.dims.map((d) => ({ id: d.key, label: d.label })), dimDefault, "dim")}
+        <div id="t-groups"></div>
+      </div>
+      ${U.sourceFooter({ rule: "rules/targets.yaml", tables: ["in_nominations", "partners"], note: "두 비율 z 검정(합동 분산) — 집단 ↔ 그 밖" })}
+    </section>` : "";
+
+  /* ---------- 6. 6주 판정의 인바운드 지표 ---------- */
+  const inb = v.metrics.filter((m) => /^in_/.test(m.id));
+  const act = (m) => (m.checks && m.checks.sample) || {};
+  const noNow = (m) => act(m).no_activity === "current";
+  const valOf = (m, f) => {
+    if (f === "current" && noNow(m)) return `<span class="tag-insufficient" data-kpi="${esc(m.id)}" data-f="current" data-hidden="1">${EA.icon("warn")}${esc(act(m).activity_label || "해당 업무 없음")}</span>`;
+    if (f === "previous" && typeof m.previous !== "number" && act(m).no_activity && !(m.prev && m.prev.denominator)) return `<span class="tag-insufficient" data-kpi="${esc(m.id)}" data-f="previous" data-hidden="1">${EA.icon("warn")}해당 업무 없음</span>`;
+    return U.metricValue(m, f);
+  };
+  const kpiCards = inb.map((m) => `<article class="card pace-kpi" data-kpi-card="${esc(m.id)}">
+      <div class="pace-kpi__top"><span class="pace-kpi__name">${esc(m.name)}</span>${U.verdictBadge(m.verdict)}</div>
+      <dl class="pace-kpi__vals"><div><dt>${esc(M.this_label)} (${esc(M.period_short)})</dt><dd>${valOf(m, "current")}</dd></div><div><dt>${esc(M.compare_label)} (${esc(M.prev_short)})</dt><dd>${valOf(m, "previous")}</dd></div></dl>
+      <p class="line"><span class="line__t">${esc(m.reason || "")}</span>${U.sourceTag("judge")}</p>
+      ${(m.evidence || []).length ? `<ul class="notes-list">${m.evidence.map((e) => `<li><span class="line__t">${esc(e)}</span>${U.sourceTag("judge")}</li>`).join("")}</ul>` : ""}
+    </article>`).join("");
+  const judgeSection = `<section class="section">
+      ${U.sectionHead("6주 판정 — 인바운드 지표", `이번 주(${M.period_short})와 ${M.compare_label}(${M.prev_short})의 주간 값을 견준 변화 판정입니다. 위 전망과 비교 기간이 다릅니다`)}
+      ${U.alertBand("info", { title: "비교 기간이 다릅니다", body: `<ul class="notes-list">${it.compare.sentences.map((_, i) => `<li><span class="line__t" data-fct="compare.sentences.${i}">${esc(it.compare.sentences[i])}</span>${tag(it.compare.source)}</li>`).join("")}</ul>` })}
+      <div class="pace-kpis">${kpiCards || `<div class="card"><div class="card__body"><p class="muted">이 스냅샷에는 인바운드 지표가 없습니다.</p></div></div>`}</div>
+    </section>`;
+
+  const limits = `<section class="card"><div class="card__head"><div><h3 class="card__title">한계</h3><p class="card__sub">이 전망을 읽을 때 알아 둘 것</p></div></div>
+      <div class="card__body"><ul class="notes-list">${it.limits.map((_, i) => `<li><span class="line__t" data-fct="limits.${i}">${esc(it.limits[i])}</span>${tag(i === 0 ? "human" : "auto")}</li>`).join("")}</ul></div></section>`;
+
+  EA.html("#ea-page", `
+    ${head}
+    <section class="section">
+      ${U.sectionHead("핵심 숫자", `기준일 ${F.dateFull(it.as_of)} · ${it.cycle_id} 주기 시작(${F.dateFull(it.cycle_start)}) 후 ${day}일째 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
+      <div class="numgrid">${nowCard}${baseCard}${scenCard}${needCard}</div>
+      <div class="grid">${gridCard}${btCard}</div>
+    </section>
+    <section class="section">
+      ${U.sectionHead("지난 주기와 겹쳐 보기", "주기마다 첫 접수일을 0일로 맞춘 누적입니다. 선 끝의 숫자는 그 주기의 최종 값입니다")}
+      <div class="grid"><div class="span-6">${chartFinal}</div><div class="span-6">${chartAppr}</div></div>
+    </section>
+    <section class="section">
+      ${U.sectionHead("왜 모자라나", "어느 항에서 목표와의 차이가 나는지, 지난 주기에 제출 비율이 낮았던 집단이 있는지 봅니다")}
+      ${decompCard}${groupCard}
+    </section>
+    ${judgeSection}
+    ${limits}
+    <footer class="page__foot"><span>스냅샷 <code>${esc(v.file)}</code></span><span>규칙 <code>rules/targets.yaml</code></span><span>스냅샷 시각 ${esc(F.datetime(M.snapshot_at))}</span></footer>
+  `);
+
+  /* ---------- 표 ---------- */
+  const fx = (p, d, unit) => pn(p, d, unit);
+  U.dataTable("#t-grid", { caption: "승인 건수별 필요한 제출 비율", rows: it.needed.grid.map((g, i) => ({ ...g, _i: i })), sortable: false, dense: true, columns: [
+    { key: "remaining_approved", label: "검토 대기 중 승인", type: "num", format: (x, r) => `${fx(`needed.grid.${r._i}.remaining_approved`, 0, "건")}<span class="cell-sub">${r.remaining_approval_rate_pct == null ? "" : fx(`needed.grid.${r._i}.remaining_approval_rate_pct`, 1, "%")}</span>` },
+    { key: "approve_total", label: "승인 합계", type: "num", format: (x, r) => fx(`needed.grid.${r._i}.approve_total`, 0, "건") },
+    { key: "submit_rate_needed_pct", label: "필요한 제출 비율", type: "num", format: (x, r) => `<b>${fx(`needed.grid.${r._i}.submit_rate_needed_pct`, 1, "%")}</b>` },
+    { key: "vs_past_best_pp", label: "지난 최고 대비", type: "num", format: (x, r) => `<span class="num" data-fc="needed.grid.${r._i}.vs_past_best_pp" data-d="2" data-s="1">${F.signed(x, 2)}</span>%p` },
+  ] });
+  if (bt) {
+    const cyc = bt.methods.A.rows.map((r) => r.cycle_id);
+    U.dataTable("#t-bt", { caption: "되돌려 본 오차", rows: btRows, sortable: false, dense: true, columns: [
+      { key: "m", label: "방법", strong: true, format: (x) => esc(x === "A" ? it.baseline.label : it.scenario ? it.scenario.label : "지금 흐름") },
+      ...cyc.map((c, k) => ({ key: "c" + k, label: c, type: "num", format: (_, r) => { const j = r.x.rows.findIndex((y) => y.cycle_id === c); return j < 0 ? "—" : `<span class="num" data-fc="backtest.methods.${r.m}.rows.${j}.error" data-d="1" data-s="1">${F.signed(r.x.rows[j].error, 1)}</span>`; } })),
+      { key: "mean_abs", label: "평균 절대", type: "num", format: (_, r) => fx(`backtest.methods.${r.m}.mean_abs`, 1, "") },
+      { key: "max_abs", label: "최대 절대", type: "num", format: (_, r) => fx(`backtest.methods.${r.m}.max_abs`, 1, esc(u)) },
+    ] });
+  }
+  const KIND = { baseline: "is-key", scenario: "is-key", target_path: "is-target" };
+  U.dataTable("#t-decomp", { caption: "접수 × 승인율 × 제출 비율", rows: it.decomposition.map((r, i) => ({ ...r, _i: i })), sortable: false, dense: true, rowClass: (r) => KIND[r.kind] || "", columns: [
+    { key: "label", label: "행", strong: true, format: (x, r) => `${esc(x)}${r.kind === "target_path" ? '<span class="cell-sub">검토 대기 전부 승인 · 목표를 맞추는 제출 비율</span>' : ""}` },
+    { key: "receive", label: "접수", type: "num", format: (x, r) => fx(`decomposition.${r._i}.receive`, r.kind === "past_avg" ? 1 : 0, "") },
+    { key: "approve", label: "승인", type: "num", format: (x, r) => fx(`decomposition.${r._i}.approve`, ["past", "target_path"].includes(r.kind) ? 0 : 1, "") },
+    { key: "approve_rate_pct", label: "승인율", type: "num", format: (x, r) => fx(`decomposition.${r._i}.approve_rate_pct`, 1, "%") },
+    { key: "submit_rate_pct", label: "제출 비율", type: "num", format: (x, r) => fx(`decomposition.${r._i}.submit_rate_pct`, 1, "%") },
+    { key: "final", label: `최종 (${esc(sName("final"))})`, type: "num", format: (x, r) => `<b>${fx(`decomposition.${r._i}.final`, r.kind === "past" || r.kind === "target_path" ? 0 : 1, esc(u))}</b>` },
+    { key: "end_to_end_pct", label: "접수 → 제출", type: "num", format: (x, r) => fx(`decomposition.${r._i}.end_to_end_pct`, 1, "%") },
+  ] });
+  const gapTable = (el, path, gap) => U.dataTable(el, { caption: "항별 차이", rows: gap.steps.map((s, i) => ({ ...s, _i: i })), sortable: false, dense: true, columns: [
+    { key: "label", label: "항", strong: true, wrap: true },
+    { key: "delta", label: "건수 변화", type: "num", format: (x, r) => `<span class="num" data-fc="${path}.steps.${r._i}.delta" data-d="1" data-s="1">${F.signed(x, 1)}</span>${esc(u)}` },
+    { key: "final_after", label: "그때 최종", type: "num", format: (x, r) => fx(`${path}.steps.${r._i}.final_after`, 1, esc(u)) },
+  ] });
+  if (it.gap_from_baseline) gapTable("#t-gap-base", "gap_from_baseline", it.gap_from_baseline);
+  if (it.gap) gapTable("#t-gap-past", "gap", it.gap);
+
+  if (SG) {
+    let dim = dimDefault;
+    const drawGroups = () => {
+      const di = SG.dims.findIndex((d) => d.key === dim), d = SG.dims[di];
+      U.dataTable("#t-groups", { caption: `${d.label}별 제출 비율`, rows: d.groups.map((g, i) => ({ ...g, _i: i })), sortKey: "rate_pct", sortDir: "asc", dense: true,
+        rowClass: (r) => (r.significant ? "is-key" : ""), columns: [
+          { key: "name", label: d.label, strong: true },
+          { key: "approved", label: "승인", type: "num", format: (x, r) => fx(`submit_groups.dims.${di}.groups.${r._i}.approved`, 0, "") },
+          { key: "missed", label: "미제출", type: "num", format: (x, r) => fx(`submit_groups.dims.${di}.groups.${r._i}.missed`, 0, "") },
+          { key: "rate_pct", label: "제출 비율", type: "num", format: (x, r) => (r.eligible ? `<b>${fx(`submit_groups.dims.${di}.groups.${r._i}.rate_pct`, 1, "%")}</b>` : `<span class="is-dim">${fx(`submit_groups.dims.${di}.groups.${r._i}.rate_pct`, 1, "%")}</span>`) },
+          { key: "diff_pp", label: "그 밖과의 차", type: "num", format: (x, r) => (x == null ? "—" : `<span class="num" data-fc="submit_groups.dims.${di}.groups.${r._i}.diff_pp" data-d="1" data-s="1">${F.signed(x, 1)}</span>%p`) },
+          { key: "p", label: "p 값", type: "num", format: (x) => esc(F.p(x)) },
+          { key: "significant", label: "판정", format: (x, r) => (r.significant ? U.statusPill("fail", "유의하게 낮음") : !r.eligible ? U.statusPill("hold", `표본 부족 (${SG.min_approved}건 미만)`) : r.diff_pp < 0 ? U.statusPill("hold", "낮지만 유의하지 않음") : `<span class="faint">그 밖 이상</span>`) },
+          { key: "approved_now", label: `이번 주기 승인`, type: "num", format: (x, r) => `${fx(`submit_groups.dims.${di}.groups.${r._i}.approved_now`, 0, "건")}<span class="cell-sub">${fx(`submit_groups.dims.${di}.groups.${r._i}.share_now_pct`, 0, "%")}</span>` },
+        ] });
+    };
+    drawGroups();
+    document.querySelectorAll("[data-dim]").forEach((b) => b.addEventListener("click", () => {
+      dim = b.dataset.dim; document.querySelectorAll("[data-dim]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawGroups(); }));
+  }
+
+  /* ---------- 그래프 ---------- */
+  const cs = it.curves;
+  const mk = (key) => cs.series.map((s) => ({ name: s.current ? `${s.cycle_id} (이번)` : s.cycle_id, data: s.stages[key], current: s.current }));
+  C.cumulative("#c-final", { days: cs.max_day, unit: u, series: mk("final"), hLines: [{ y: T.value, label: `목표 ${F.num(T.value)}${u}` }], vLine: { x: day, label: `기준일 ${day}일째` } });
+  C.cumulative("#c-appr", { days: cs.max_day, unit: u, series: mk("approve"), hLines: [{ y: it.approve_cap, label: `승인 상한 ${F.num(it.approve_cap)}건` }], vLine: { x: day, label: `기준일 ${day}일째` } });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일정과 영향</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+<style>
+/* 이 페이지에서만 쓰는 일정 띠 — 색 · 간격은 assets/style.css 의 변수만 쓴다(디자인 체계는 고치지 않는다) */
+.gantt { display: grid; gap: 6px; }
+.gantt__row { display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; gap: var(--s3); }
+.gantt__name { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.gantt__name small { display: block; font-weight: 400; color: var(--ink-3); font-size: 11px; }
+.gantt__lane { position: relative; height: 28px; background: var(--surface-2); border-radius: var(--r-sm); border: 1px solid var(--line); }
+.gantt__bar { position: absolute; top: 3px; bottom: 3px; min-width: 9px; border-radius: 4px; border: 2px solid var(--accent); background: var(--accent-wash); }
+.gantt__bar--locked { background: var(--accent); }
+.gantt__bar--point { border-radius: 2px; transform: translateX(-4px); }
+.gantt__asof { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px solid var(--ink-2); }
+.gantt__axis { position: relative; height: 18px; margin-left: calc(200px + var(--s3)); font-size: 11px; color: var(--ink-3); }
+.gantt__axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.gantt__legend { display: flex; gap: var(--s4); flex-wrap: wrap; font-size: 12px; color: var(--ink-2); margin-top: var(--s2); }
+.gantt__legend i { display: inline-block; width: 22px; height: 11px; border-radius: 3px; border: 2px solid var(--accent); background: var(--accent-wash); vertical-align: -1px; margin-right: 5px; }
+.gantt__legend i.is-locked { background: var(--accent); }
+.evcards { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.evcard { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4) var(--s5); }
+.evcard__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2); flex-wrap: wrap; }
+.evcard__name { font-size: 14.5px; font-weight: 650; }
+.evcard__when { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.evcard__pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.evcard__added { display: flex; justify-content: space-between; gap: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); font-size: 12.5px; color: var(--ink-2); }
+.evcard__added b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.evtable { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.evtable th { text-align: left; font-weight: 600; color: var(--ink-3); font-size: 11.5px; padding: 3px 6px 3px 0; }
+.evtable td { padding: 4px 6px 4px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.evtable td.num, .evtable th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evtable td.lab { color: var(--ink-2); }
+.evtable td.lab small { display: block; color: var(--ink-3); font-size: 11px; }
+.evcard .notes-list { font-size: 12.5px; }
+.evcard__pre { font-size: 12px; color: var(--ink-2); display: flex; gap: var(--s2); flex-wrap: wrap; align-items: center; border-top: 1px solid var(--line); padding-top: var(--s3); }
+.evcard--need { border-color: var(--accent); }
+@media (max-width: 720px) { .evcards { grid-template-columns: 1fr; } .gantt__row { grid-template-columns: 120px minmax(0, 1fr); } .gantt__axis { margin-left: calc(120px + var(--s3)); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+// 일정과 영향 — 스냅샷의 schedule 절(SCHEMA.md 11)만 읽습니다. 화면은 다시 세지 않고 문장도 고치지 않습니다.
+//   · 숫자 자리는 data-sc="스냅샷 경로"(data-d 소수 자릿수 · data-s 부호), 문장 자리는 data-sct="스냅샷 경로" 를 달아 둡니다.
+//   · 문장마다 출처 꼬리표 — 자동 계산(pipeline/schedule.py) · 사람이 정함(rules/calendar.yaml).
+//   · 곡선의 날짜 위치 · 일정 띠의 막대 위치는 날짜를 좌표로 옮기는 그리기이고 새 숫자를 만들지 않습니다.
+EA.boot({ id: "schedule", title: "일정과 영향", group: "전망" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, C = EA.charts;
+  const S = v.raw.schedule;
+  if (!S || !S.ok) {
+    EA.html("#ea-page", `<section class="card">${U.emptyState({
+      title: S ? "이 기준일에는 일정 영향을 계산하지 않았습니다" : "일정 영향은 주간 스냅샷에만 있습니다",
+      body: S ? `${esc(S.why || "")} — <code>rules/calendar.yaml</code>` :
+        `월간 스냅샷은 <code>schedule</code> 절이 비어 있습니다(<code>rules/calendar.yaml</code>의 <code>schedule_cycles</code>). <a href="${location.pathname}?period=weekly">주간으로 보기</a>` })}</section>`);
+    return;
+  }
+
+  const u = S.unit, T = S.target, H = S.headline, G = S.gap, B = S.baseline, TL = S.timeline;
+  const at = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+  /** 숫자 자리 — 스냅샷 경로의 값을 그대로 서식만 입힌다 */
+  const pn = (p, d, unit) => `<span class="num" data-sc="${esc(p)}" data-d="${d}">${F.num(at(p), d)}</span>${unit || ""}`;
+  const ps = (p, d, unit) => `<span class="num" data-sc="${esc(p)}" data-d="${d}" data-s="1">${F.signed(at(p), d)}</span>${unit || ""}`;
+  /** 출처 꼬리표 — 이 페이지의 «사람이 정함»은 rules/calendar.yaml */
+  const SRC = {
+    auto: "pipeline/schedule.py가 clean.duckdb의 지난 주기 값으로 센 값입니다. tools/verify_exchange.py가 손 SQL과 따로 구현한 모형으로 다시 세어 대조했습니다",
+    human: "rules/calendar.yaml — 담당자가 정한 일정 · 가정입니다. 학교가 정한 값이 아니고 데이터에서 구한 값도 아닙니다",
+  };
+  const tag = (src) => `<span class="src src--${esc(src)}" title="${esc(SRC[src] || SRC.auto)}">${esc(src === "human" ? "사람이 정함" : "자동 계산")}</span>`;
+  const ln = (p, src) => `<p class="line"><span class="line__t" data-sct="${esc(p)}">${esc(at(p))}</span>${tag(src)}</p>`;
+  const KIND = { review: "검토", issue: "발급", mail: "메일", holiday: "휴무", deadline: "마감" };
+  const LEVEL = { strong: ["pass", "근거 강함"], medium: ["hold", "근거 중간"], weak: ["warn", "근거 약함"], none: ["off", "근거 없음"] };
+  const ANS = { reach: ["pass", "이미 닿는다"], range: ["hold", "범위 안에서는 닿는다"], short: ["run", "일정으로 메우지 못한다"] }[H.answer.code] || ["hold", H.answer.code];
+  const md = (iso) => F.date(iso);
+  const ei = (id) => S.events.findIndex((e) => e.id === id);
+  const evOf = (kind) => S.events.find((e) => e.kind === kind);
+  const dl = evOf("deadline"), rv = evOf("review"), ml = evOf("mail"), hol = evOf("holiday"), isu = evOf("issue");
+
+  /* ---------- 1. 제목 한 줄(답) + 무엇이 · 누가 · 언제 ---------- */
+  const head = `
+    <section class="card"><div class="card__body answer">
+      <div class="answer__q"><span data-sct="headline.answer.label">${esc(H.answer.label)}</span>${U.statusPill(ANS[0], ANS[1])}</div>
+      <h2 class="answer__title"><span data-sct="headline.answer.text">${esc(H.answer.text)}</span> ${tag(H.answer.source)}</h2>
+      <div class="answer__rows">
+        ${["what", "who", "when"].map((k) => `<div class="answer__row"><div class="answer__label">${esc(H[k].label)}</div><div>${ln(`headline.${k}.text`, H[k].source)}</div></div>`).join("")}
+        <div class="answer__row answer__row--target"><div class="answer__label">기준</div><div><p class="line"><span class="line__t">목표 ${esc(F.num(T.value))}${esc(u)}(${esc(T.kind)} · ${esc(T.decided || "")} 정함)은 주기 최종 누적이다. 기준 시나리오는 목표 페이스의 «${esc(B.label)}» 하나이고 «${esc((B.not_used || []).join(" · "))}»은 쓰지 않았다. 일정 · 가정 · 사전 예상은 ${esc(F.dateFull(S.as_of))}(데이터 기준일)에 적었다.</span>${tag("human")}</p></div></div>
+      </div>
+    </div>${U.sourceFooter({ rule: "rules/calendar.yaml", snapshot_at: M.snapshot_at, note: `기준일 ${F.dateFull(S.as_of)} · ${S.cycle_id} 주기 시작 후 ${S.cycle_day}일째 · 잠금 기준은 실제 오늘이 아니라 데이터 기준일` })}</section>`;
+
+  /* ---------- 2. 핵심 숫자 ---------- */
+  const row = (label, html) => `<div><span class="vs__label">${label}</span><b>${html}</b></div>`;
+  const cardBase = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">평소 예상(목표 페이스)</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn("baseline.final", 1)}<span class="kpi__unit">${esc(u)}</span></div>
+      <div class="numcard__vs">
+        ${row(`목표 ${esc(F.num(T.value))}${esc(u)} 대비`, ps("baseline.vs_target", 1, esc(u)))}
+        ${row("일정이 평소 예상에 더하는 인원", pn("gap.added_by_schedule", 1, esc(u)))}
+        ${row("승인 · 제출 비율(지난 주기 합산)", `${pn("baseline.approve", 1, "건")} · ${pn("baseline.submit_rate_pct", 1, "%")}`)}
+      </div></article>`;
+  const rvI = ei(rv.id);
+  const cardReview = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">검토 대기가 메우는 최대</span>${tag("auto")}</div>
+      <div class="numcard__value">${ps("gap.max_from_review", 1)}<span class="kpi__unit">${esc(u)}</span></div>
+      <div class="numcard__vs">
+        ${row("전부 승인될 때 평소 예상 대비", ps(`events.${rvI}.effect.high`, 1, esc(u)))}
+        ${row("늦게 검토된 건의 승인율일 때", ps(`events.${rvI}.effect.low`, 1, esc(u)))}
+        ${row("그래도 남는 차이", pn("gap.remaining_at_review_max", 1, esc(u)))}
+      </div></article>`;
+  const cardNeed = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">안내 메일 — 필요한 효과 크기</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn("gap.needed_reduction.value", 1)}<span class="kpi__unit">${esc(u)}</span></div>
+      <div class="numcard__vs">
+        ${row("범위(승인 상한일 때 ~ 승인이 적을 때)", `${pn("gap.needed_reduction.low", 1)}~${pn("gap.needed_reduction.high", 1, esc(u))}`)}
+        ${row("평소 예상 미제출 · 목표에 닿는 한도", `${pn("gap.needed_reduction.missing_expected", 1)} · ${pn("gap.needed_reduction.missing_allowed", 1, "건")}`)}
+        ${row("미제출을 줄여야 하는 비율", pn(`events.${ei(ml.id)}.estimates.${ml.estimates.findIndex((x) => x.key === "needed_reduction_share")}.value`, 1, "%"))}
+      </div></article>`;
+  const dI = ei(dl.id), dEst = (k) => dl.estimates.findIndex((x) => x.key === k);
+  const cardDead = `<article class="card numcard">
+      <div class="numcard__top"><span class="numcard__name">마감(${esc(md(dl.start))})까지 제출 누적</span>${tag("auto")}</div>
+      <div class="numcard__value">${pn(`events.${dI}.estimates.${dEst("submitted_by_deadline")}.value`, 1)}<span class="kpi__unit">${esc(u === "명" ? "건" : u)}</span></div>
+      <div class="numcard__vs">
+        ${row("범위(지난 주기 셋 × 휴무 밀림)", `${pn(`events.${dI}.estimates.${dEst("submitted_by_deadline")}.low`, 1)}~${pn(`events.${dI}.estimates.${dEst("submitted_by_deadline")}.high`, 1, "건")}`)}
+        ${row("마감 뒤 제출(시간 모형)", `${pn(`events.${dI}.estimates.${dEst("after_deadline")}.value`, 1, "건")}`)}
+        ${row("마감 뒤 제출(지난 주기 비율, 참고)", `${pn(`events.${dI}.estimates.${dEst("after_deadline_past_share")}.low`, 1)}~${pn(`events.${dI}.estimates.${dEst("after_deadline_past_share")}.high`, 1, "건")}`)}
+      </div></article>`;
+
+  /* ---------- 3. 일정 띠 ---------- */
+  const dates = TL.dates, a0 = new Date(TL.as_of + "T00:00:00Z"), a1 = new Date(dates[dates.length - 1] + "T00:00:00Z");
+  const span = (a1 - a0) / 864e5 || 1;
+  const pos = (iso) => Math.max(0, Math.min(100, ((new Date(iso + "T00:00:00Z") - a0) / 864e5 / span) * 100));
+  const ticks = []; for (let k = 0; k * 7 <= span; k++) { const t = new Date(a0.getTime() + k * 7 * 864e5); ticks.push({ x: ((k * 7) / span) * 100, label: `${t.getUTCMonth() + 1}/${t.getUTCDate()}` }); }
+  const gantt = `<div class="gantt" role="img" aria-label="남은 일정 띠">
+      ${S.events.map((e) => {
+        const pt = e.start === e.end;
+        const l = pos(e.start), r = pos(e.end);
+        const lk = e.lock.locked;
+        return `<div class="gantt__row"><div class="gantt__name">${esc(e.name)}<small>${esc(md(e.start))}${pt ? "" : ` ~ ${esc(md(e.end))}`} · ${esc(KIND[e.kind])} · ${esc(e.stage_name)}</small></div>
+          <div class="gantt__lane"><span class="gantt__asof" style="left:${pos(TL.as_of)}%" title="데이터 기준일 ${esc(TL.as_of)}"></span>
+          <span class="gantt__bar${lk ? " gantt__bar--locked" : ""}${pt ? " gantt__bar--point" : ""}" style="left:${l}%;width:${pt ? 0 : Math.max(r - l, 0.6)}%" title="${esc(e.name)} ${esc(e.start)}${pt ? "" : " ~ " + esc(e.end)} · ${lk ? "잠김" : "열림"}"></span></div></div>`;
+      }).join("")}
+      <div class="gantt__axis">${ticks.map((t) => `<span style="left:${t.x}%">${esc(t.label)}</span>`).join("")}</div>
+      <div class="gantt__legend"><span><i></i>열림(시작 전 — 고칠 수 있음)</span><span><i class="is-locked"></i>잠김(시작일 ≤ 데이터 기준일)</span><span>세로선 = 데이터 기준일 ${esc(F.dateFull(TL.as_of))}</span></div>
+    </div>`;
+  const bandCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">일정 띠</h3><p class="card__sub">남은 다섯 일정이 데이터 기준일 뒤 어디에 놓이나. 막대 속이 빈 것은 시작 전이라 아직 고칠 수 있고, 찬 것은 시작일이 데이터 기준일 이하라 잠긴 것입니다</p></div>${tag("human")}</div>
+      <div class="card__body">${gantt}</div>
+      ${U.sourceFooter({ rule: "rules/calendar.yaml", snapshot_at: M.snapshot_at, note: "일정의 날짜는 사람이 정한 값입니다" })}
+    </section>`;
+  const legend = [{ label: "입학허가서 발급 누적(평소)", kind: "line", color: "var(--series-1)" }, { label: "비자 서류 제출 누적(평소)", kind: "line", color: "var(--series-2)" },
+    { label: "범위(최소 · 최대)", kind: "dash", color: "var(--ink-3)" }, { label: "목표 · 평소 예상 최종", kind: "dash", color: "var(--ink-2)" }];
+  const chartCard = U.chartCard({ id: "c-line", title: "일정을 따라간 누적 예상", subtitle: "지난 3개 주기의 곡선을 이번 일정에 옮긴 값입니다. 실선 = 평소, 점선 = 지난 주기 셋 × 휴무 밀림의 최소 · 최대. 음영은 일정 기간, 세로선은 안내 메일 · 마감입니다",
+    legend, size: "lg", aside: `<div style="display:flex;gap:6px">${tag("auto")}${tag("human")}</div>`,
+    source: { rule: "rules/calendar.yaml", snapshot_at: M.snapshot_at, note: `기준일 ${S.as_of}의 실제 발급 ${TL.actual.issue}건 · 제출 ${TL.actual.submit}건` } });
+
+  /* ---------- 4. 일정별 사전 예상 · 범위 ---------- */
+  const evCards = S.events.map((e, i) => {
+    const lv = LEVEL[e.evidence_level] || ["hold", e.evidence_level];
+    const est = e.estimates.map((x, j) => {
+      const p = `events.${i}.estimates.${j}`;
+      const dd = x.decimals;
+      const hasR = x.low != null || x.high != null;
+      return `<tr><td class="lab">${esc(x.label)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</td>
+        <td class="num"><b>${pn(`${p}.value`, dd)}</b>${esc(x.unit)}</td>
+        <td class="num">${hasR ? `${pn(`${p}.low`, dd)}~${pn(`${p}.high`, dd)}` : "—"}</td></tr>`;
+    }).join("");
+    const scen = e.scenarios ? `<table class="evtable"><thead><tr><th>휴무 밀림 시나리오</th><th class="num">휴무 끝(${esc(md(e.end))})까지 누적</th><th class="num">마감(${esc(md(dl.start))})까지 누적</th></tr></thead><tbody>${e.scenarios.map((s, k) =>
+      `<tr><td class="lab">${esc(s.label)}</td><td class="num">${pn(`events.${i}.scenarios.${k}.submitted_at_window_end`, 1, "건")}</td><td class="num">${pn(`events.${i}.scenarios.${k}.submitted_at_deadline`, 1, "건")}</td></tr>`).join("")}</tbody></table>` : "";
+    const pre = e.pre_estimate;
+    const added = e.effect;
+    const sameNow = pre.matches_now ? U.statusPill("pass", "지금 계산과 같음") : U.statusPill("warn", "지금 계산과 다름", `다른 항목: ${pre.mismatch.join(", ")}`);
+    return `<article class="card evcard${e.kind === "mail" ? " evcard--need" : ""}" data-ev="${esc(e.id)}">
+      <div class="evcard__top"><div><div class="evcard__name">${esc(e.name)}</div>
+        <div class="evcard__when">${esc(F.dateFull(e.start))}${e.start === e.end ? "" : ` ~ ${esc(F.dateFull(e.end))}`} · 시작 후 ${pn(`events.${i}.start_day`, 0, "일째")}${e.start === e.end ? "" : ` ~ ${pn(`events.${i}.end_day`, 0, "일째")}`} · 움직이는 단계: ${esc(e.stage_name)}</div></div>
+        <div class="evcard__pills">${U.statusPill(lv[0], lv[1], e.evidence_why)}${e.lock.locked ? U.statusPill("run", "잠김", `${e.lock.locked_on}부터 고칠 수 없음`) : U.statusPill("hold", "열림", "시작 전 — 고칠 수 있음")}</div></div>
+      <div class="evcard__added"><span>평소 예상에 더하는 인원 ${tag("auto")}</span><b>${pn(`events.${i}.effect.added`, 1, esc(u))}${e.kind === "review" ? ` · 평소 대비 범위 ${ps(`events.${i}.effect.low`, 1)}~${ps(`events.${i}.effect.high`, 1, esc(u))}` : ""}</b></div>
+      <table class="evtable"><thead><tr><th>사전 예상</th><th class="num">평소</th><th class="num">범위(최소~최대)</th></tr></thead><tbody>${est}</tbody></table>
+      ${scen}
+      <ul class="notes-list">${e.evidence.map((x, k) => `<li><span class="line__t" data-sct="events.${i}.evidence.${k}.text">${esc(x.text)}</span>${tag(x.source)}</li>`).join("")}</ul>
+      <ul class="notes-list"><li><span class="line__t"><b>가정</b> ${esc(e.assumption)}</span>${tag("human")}</li><li><span class="line__t"><b>방법</b> ${esc(e.method)}</span>${tag("human")}</li></ul>
+      <div class="evcard__pre"><span>사전 예상은 ${esc(F.dateFull(pre.recorded_on))}(데이터 기준일)에 적은 값입니다 ${tag("human")}</span>${sameNow}</div>
+    </article>`;
+  }).join("");
+
+  /* ---------- 5. 차이 메우기 · 잠금 ---------- */
+  const closeCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">목표와의 차이 ${pn("gap.value", 1, esc(u))} — 일정마다 얼마나 메우나</h3><p class="card__sub">평소 예상에 이미 들어 있는 몫 · 더하는 인원 · 평소 예상 대비 범위(참고). 일정의 효과는 평소 예상에 더하지 않았습니다</p></div>${tag("auto")}</div>
+      <div class="card__body"><div id="t-close"></div></div>
+      ${U.sourceFooter({ rule: "rules/calendar.yaml", snapshot_at: M.snapshot_at, note: "안내 메일은 효과를 더하지 않고 «필요한 효과 크기»만 보입니다" })}
+    </section>`;
+  const lockCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">일정 잠금</h3><p class="card__sub">일정은 시작일부터 고칠 수 없습니다. 잠금 기준은 실제 오늘이 아니라 데이터 기준일 ${esc(F.dateFull(S.as_of))}입니다. 잠긴 일정이 고쳐지거나 지워지면 파이프라인이 스냅샷을 내지 않고, 검증기가 해시를 따로 다시 세어 봉인 장부(<code>${esc(S.ledger)}</code>)와 맞춥니다</p></div>${tag("human")}</div>
+      <div class="card__body"><div id="t-lock"></div></div>
+      ${U.sourceFooter({ rule: "rules/calendar.yaml", note: "파일 자체를 막는 것은 아니라 고치면 파이프라인이 멈추고 검증이 어긋납니다" })}
+    </section>`;
+  const limits = `<section class="card"><div class="card__head"><div><h3 class="card__title">한계</h3><p class="card__sub">이 예상을 읽을 때 알아 둘 것</p></div></div>
+      <div class="card__body"><ul class="notes-list">${S.limits.map((_, i) => `<li><span class="line__t" data-sct="limits.${i}">${esc(S.limits[i])}</span>${tag("auto")}</li>`).join("")}</ul></div></section>`;
+
+  EA.html("#ea-page", `
+    ${head}
+    <section class="section">
+      ${U.sectionHead("핵심 숫자", `기준일 ${F.dateFull(S.as_of)} · ${S.cycle_id} 주기 시작 후 ${S.cycle_day}일째 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
+      <div class="numgrid">${cardBase}${cardReview}${cardNeed}${cardDead}</div>
+    </section>
+    <section class="section">
+      ${U.sectionHead("일정 띠와 누적 예상", "남은 일정이 놓인 날짜와, 그 일정을 따라 발급 · 제출이 쌓이는 모양입니다")}
+      ${bandCard}${chartCard}
+    </section>
+    <section class="section">
+      ${U.sectionHead("일정별 사전 예상 · 범위", "일정마다 지난 주기에서 센 근거와 사람이 정한 가정을 따로 둡니다. 평소 = 목표 페이스의 «평소대로 가면» 위의 값, 범위는 참고입니다")}
+      <div class="evcards">${evCards}</div>
+    </section>
+    <section class="section">
+      ${U.sectionHead("차이 메우기와 잠금", "어느 일정이 얼마를 메우나, 어느 일정이 이미 잠겼나")}
+      ${closeCard}${lockCard}
+    </section>
+    ${limits}
+    <footer class="page__foot"><span>스냅샷 <code>${esc(v.file)}</code></span><span>규칙 <code>rules/calendar.yaml</code></span><span>스냅샷 시각 ${esc(F.datetime(M.snapshot_at))}</span></footer>
+  `);
+
+  /* ---------- 표 ---------- */
+  U.dataTable("#t-close", { caption: "일정별 차이 메우기", rows: S.closure.rows.map((r, i) => ({ ...r, _i: i })), sortable: false, dense: true, columns: [
+    { key: "name", label: "일정", strong: true, wrap: true, format: (x, r) => `${esc(x)}<span class="cell-sub">${esc(KIND[S.events[r._i].kind])} · ${esc(S.events[r._i].stage_name)}</span>` },
+    { key: "in_baseline", label: "평소 예상에 이미 들어 있는 몫", type: "num", format: (x, r) => (x == null ? "—" : pn(`closure.rows.${r._i}.in_baseline`, 1, esc(u))) },
+    { key: "added", label: "더하는 인원", type: "num", format: (x, r) => pn(`closure.rows.${r._i}.added`, 1, esc(u)) },
+    { key: "low", label: "평소 대비 범위", type: "num", format: (x, r) => (r.low === 0 && r.high === 0 ? "±0.0" + esc(u) : `${ps(`closure.rows.${r._i}.low`, 1)}~${ps(`closure.rows.${r._i}.high`, 1, esc(u))}`) },
+    { key: "note", label: "메모", wrap: true, format: (x) => esc(x) },
+  ] });
+  U.dataTable("#t-lock", { caption: "일정 잠금", rows: S.events.map((e, i) => ({ ...e, _i: i })), sortable: false, dense: true, columns: [
+    { key: "name", label: "일정", strong: true, wrap: true },
+    { key: "start", label: "시작일", format: (x) => esc(F.dateFull(x)) },
+    { key: "lock", label: "상태", format: (x) => (x.locked ? U.statusPill("run", "잠김") : U.statusPill("hold", "열림")) },
+    { key: "sealed", label: "봉인한 날", format: (x, r) => esc(F.dateFull(r.lock.sealed_on)) },
+    { key: "locked_on", label: "잠긴 날", format: (x, r) => (r.lock.locked_on ? esc(F.dateFull(r.lock.locked_on)) : "—") },
+    { key: "hash", label: "내용 해시", format: (x, r) => `<code title="${esc(r.lock.hash)}">${esc(r.lock.hash.slice(0, 10))}…</code>` },
+    { key: "pre", label: "사전 예상 = 지금 계산", format: (x, r) => (r.pre_estimate.matches_now ? U.statusPill("pass", "같음") : U.statusPill("warn", "다름")) },
+  ] });
+
+  /* ---------- 곡선 ---------- */
+  const lab = (iso) => `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}`;
+  const idx = (iso) => { const k = dates.indexOf(iso); return k < 0 ? (iso < dates[0] ? 0 : dates.length - 1) : k; };
+  C.mount("#c-line", (t) => {
+    const all = TL.issue.high.concat(TL.submit.high, [T.value, B.final]);
+    const ax = C.niceRange(0, Math.max(...all), 5);
+    const area = (e, color) => [{ xAxis: dates[idx(e.start)], itemStyle: { color: color } }, { xAxis: dates[idx(e.end)] }];
+    const zone = [rv, isu, hol].map((e) => area(e, e.kind === "holiday" ? t.warnWash : t.band));
+    const vlines = [ml, dl].map((e) => ({ xAxis: dates[idx(e.start)], lineStyle: { color: t.ink2, type: "solid", width: 1.2 },
+      label: { show: true, position: "insideEndTop", color: t.ink, fontSize: 11, fontWeight: 600, formatter: `${KIND[e.kind] === "메일" ? "안내 메일" : "마감"} ${lab(e.start)}` } }));
+    const line = (name, data, color, o) => Object.assign({ type: "line", name, data, showSymbol: false, lineStyle: { width: 2.4, color }, itemStyle: { color } }, o || {});
+    const dash = (name, data, color) => ({ type: "line", name, data, showSymbol: false, lineStyle: { width: 1.2, color, type: [4, 3], opacity: 0.85 }, itemStyle: { color }, tooltip: { show: true } });
+    return Object.assign(C.base(t), {
+      grid: { left: 4, right: 70, top: 28, bottom: 22, containLabel: true },
+      tooltip: C.tooltip(t, { formatter: (ps) => C.tipHead(t, F.date(ps[0].axisValue)) + ps.filter((p) => !/최소|최대/.test(p.seriesName)).map((p) => C.tipRow(t, p.color, p.seriesName, F.num(p.value, 1) + "건")).join("") }),
+      xAxis: C.xCat(t, dates, { boundaryGap: false, axisLabel: { color: t.ink2, fontSize: 11, margin: 8, interval: 6, formatter: lab } }),
+      yAxis: C.yVal(t, { scale: false, min: 0, max: ax.max, interval: ax.step, axisLabel: { color: t.ink2, fontSize: 11, formatter: C.axisFmt(ax.step) } }),
+      series: [
+        line("입학허가서 발급 누적(평소)", TL.issue.base, t.series[0], { markArea: { silent: true, data: zone } }),
+        dash("발급 최소", TL.issue.low, t.series[0]), dash("발급 최대", TL.issue.high, t.series[0]),
+        line("비자 서류 제출 누적(평소)", TL.submit.base, t.series[1], { markLine: { symbol: "none", silent: true, data: vlines.concat([
+          { yAxis: T.value, lineStyle: { color: t.ink2, type: [5, 4], width: 1.2 }, label: { show: true, position: "insideStartTop", color: t.ink, fontSize: 11, fontWeight: 600, formatter: `목표 ${F.num(T.value)}${u}` } },
+          { yAxis: B.final, lineStyle: { color: t.ink3, type: [2, 3], width: 1.2 }, label: { show: true, position: "insideStartBottom", color: t.ink2, fontSize: 11, formatter: `평소 예상 최종 ${F.num(B.final, 1)}${u}` } }]) } }),
+        dash("제출 최소", TL.submit.low, t.series[1]), dash("제출 최대", TL.submit.high, t.series[1]),
+      ],
+    });
+  });
+});
+</script>
+</body>
+</html>

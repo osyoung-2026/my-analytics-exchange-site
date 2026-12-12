@@ -16,6 +16,9 @@
   };
 
   EA.PAGES = [
+    { group: "전망", items: [
+      { id: "pace", href: "pace.html", label: "목표 페이스", icon: "target" },
+      { id: "schedule", href: "schedule.html", label: "일정과 영향", icon: "run" } ] },
     { group: "보기", items: [
       { id: "index", href: "index.html", label: "개요", icon: "grid" },
       { id: "change", href: "change.html", label: "변화 판정", icon: "scale" },
@@ -67,6 +70,7 @@
     book: '<path d="M2 3.2C3.8 2.4 6 2.4 8 3.6c2-1.2 4.2-1.2 6-.4v10c-1.8-.8-4-.8-6 .4-2-1.2-4.2-1.2-6-.4z"/><path d="M8 3.6v10"/>',
     doc: '<path d="M4 1.5h5.5L13 5v9.5H4z"/><path d="M9.5 1.5V5H13M6 8.5h5M6 11h5"/>',
     run: '<circle cx="8" cy="8" r="6.3"/><path d="M8 4.5V8l2.5 1.5"/>',
+    target: '<circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="3.1"/><path d="M8 8l4.8-4.8"/>',
     arrow: '<path d="M1 6h19M16 2l4 4-4 4"/>',
     logo: '<path d="M2 13.5h12"/><path d="M3.5 11V7.5M6.5 11V4.5M9.5 11V6M12.5 11V2.5"/>',
   };
@@ -419,6 +423,43 @@
   };
 
   /**
+   * 누적 선 — «주기 시작 후 일수»로 겹친 주기별 누적. 숫자는 모두 스냅샷의 값이고 여기서는 그리기만 한다.
+   * o: { days, series:[{name, data(null 가능), current}], hLines:[{y, label}], vLine:{x, label}, unit, endLabels }
+   */
+  C.cumulative = (el, o) => C.mount(el, (t) => {
+    const xs = Array.from({ length: o.days + 1 }, (_, i) => i);
+    const vals = o.series.flatMap((s) => s.data).filter(isNum).concat((o.hLines || []).map((h) => h.y));
+    const ax = C.niceRange(0, Math.max(...vals), 5);
+    const past = [t.series[1], t.series[2], t.series[3]];
+    let pi = 0;
+    const colors = o.series.map((s) => (s.current ? t.series[0] : past[pi++ % past.length]));
+    return Object.assign(C.base(t), {
+      grid: { left: 4, right: 52, top: 26, bottom: 22, containLabel: true },
+      tooltip: C.tooltip(t, { formatter: (ps) => C.tipHead(t, `시작 후 ${ps[0].axisValue}일`) +
+        ps.filter((p) => isNum(p.value)).map((p) => C.tipRow(t, p.color, p.seriesName, F.num(p.value) + (o.unit || ""))).join("") }),
+      xAxis: C.xCat(t, xs, { name: "시작 후 일수", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: t.ink2, fontSize: 11 },
+        axisLabel: { color: t.ink2, fontSize: 11, margin: 8, interval: 6, formatter: (v) => v + "일" } }),
+      yAxis: C.yVal(t, { scale: false, min: 0, max: ax.max, interval: ax.step, axisLabel: { color: t.ink2, fontSize: 11, formatter: C.axisFmt(ax.step) } }),
+      series: o.series.map((s, i) => {
+        const last = s.data.reduce((a, v, k) => (isNum(v) ? k : a), -1);
+        const marks = [];
+        if (i === 0) {
+          (o.hLines || []).forEach((h) => marks.push({ yAxis: h.y, lineStyle: { color: t.ink2, type: [5, 4], width: 1.2 },
+            label: { show: true, position: "insideStartTop", color: t.ink, fontSize: 11, fontWeight: 600, formatter: h.label } }));
+          if (o.vLine) marks.push({ xAxis: o.vLine.x, lineStyle: { color: t.ink3, type: "solid", width: 1 },
+            label: { show: true, position: "insideEndTop", color: t.ink2, fontSize: 11, formatter: o.vLine.label } });
+        }
+        return { type: "line", name: s.name, data: s.data, showSymbol: false, connectNulls: false, z: s.current ? 5 : 2,
+          lineStyle: { width: s.current ? 3.2 : 1.8, color: colors[i] }, itemStyle: { color: colors[i] },
+          markLine: marks.length ? { symbol: "none", silent: true, data: marks } : undefined,
+          markPoint: s.current && last >= 0 ? { symbol: "circle", symbolSize: 11, itemStyle: { color: colors[i], borderColor: t.surface, borderWidth: 2 },
+            label: { show: true, position: "top", color: t.ink, fontWeight: 650, fontSize: 12, formatter: () => F.num(s.data[last]) }, data: [{ coord: [last, s.data[last]] }] } : undefined,
+          endLabel: !s.current && o.endLabels !== false ? { show: true, color: colors[i], fontSize: 11, fontWeight: 600, formatter: (p) => F.num(p.value) } : undefined };
+      }),
+    });
+  });
+
+  /**
    * 가로 막대 — 범주 비교(이번 vs 지난). opts: { categories, series:[{name, data, tone:"current"|"compare"}], unit, decimals }
    */
   C.bars = (el, opts) => {
@@ -595,6 +636,16 @@
     if (src.html) parts.push(`<span>${src.html}</span>`);
     return `<footer class="card__foot">${parts.join("")}</footer>`;
   };
+
+  /** 문장 출처 꼬리표 — src: "auto"(자동 계산) | "human"(사람이 정함) | "judge"(6주 판정) */
+  U.SRC = {
+    auto: { label: "자동 계산", title: "pipeline/forecast.py가 clean.duckdb에서 센 값입니다. tools/verify_exchange.py가 손 SQL로 다시 세어 대조했습니다" },
+    human: { label: "사람이 정함", title: "rules/targets.yaml — 담당자가 정한 값(가정)입니다. 학교가 정한 값이 아니고 데이터에서 구한 값도 아닙니다" },
+    judge: { label: "6주 판정", title: "pipeline/change.py · rules/judge.yaml의 변화 판정 결과입니다" },
+  };
+  U.sourceTag = (src) => { const s = U.SRC[src] || U.SRC.auto; return `<span class="src src--${esc(src)}" title="${esc(s.title)}">${esc(s.label)}</span>`; };
+  /** 문장 한 줄 + 출처 꼬리표 */
+  U.line = (text, src) => `<p class="line"><span class="line__t">${esc(text)}</span>${U.sourceTag(src)}</p>`;
 
   /** 점검 목록. checks: [{label, status, state, note}] */
   U.evidenceList = (checks) => `<ul class="evidence">${checks.map((c) => {

@@ -1,14 +1,16 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.2",
  "cycle": "monthly",
  "title": "국제교류 총 현황",
- "generated_at": "2026-12-05T16:46:42+09:00",
+ "generated_at": "2026-12-12T15:47:33+09:00",
  "data_cutoff": "2026-11-29",
  "modules": {
   "change": true,
   "segments": true,
   "experiments": true,
-  "sample_size": true
+  "sample_size": true,
+  "forecast": false,
+  "schedule": false
  },
  "period": {
   "start": "2026-10-01",
@@ -43,7 +45,9 @@
    "rules/gates.yaml",
    "rules/display.yaml",
    "rules/report.yaml",
-   "rules/experiments.yaml"
+   "rules/experiments.yaml",
+   "rules/targets.yaml",
+   "rules/calendar.yaml"
   ]
  },
  "summary": {
@@ -587,7 +591,7 @@
       "why": "시작 당일이나 다음 날 제출한 지원서면 참"
      }
     ],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -780,7 +784,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -957,7 +961,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1146,7 +1150,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1322,7 +1326,7 @@
       "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1510,7 +1514,7 @@
       "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-05T16:46:42+09:00",
+    "snapshot_at": "2026-12-12T15:47:33+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   }
@@ -3414,6 +3418,8 @@
    }
   ]
  },
+ "forecast": null,
+ "schedule": null,
  "quality": {
   "tables": [
    {
@@ -4508,5 +4514,5 @@
    ]
   }
  },
- "run_seconds": 1.2
+ "run_seconds": 1.42
 }

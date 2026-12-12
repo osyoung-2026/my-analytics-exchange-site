@@ -1,9 +1,9 @@
 {
  "cycle": "monthly",
- "snapshot_generated_at": "2026-12-05T16:46:42+09:00",
+ "snapshot_generated_at": "2026-12-12T15:47:33+09:00",
  "period": "2026-10",
  "verifier": "tools/verify_exchange.py",
- "checked": 1609,
+ "checked": 1613,
  "mismatches": 0,
  "skipped": 0,
  "ok": true,
@@ -20,6 +20,10 @@
    "checked": 1,
    "mismatches": 0
   },
+  "forecast": {
+   "checked": 2,
+   "mismatches": 0
+  },
   "funnel": {
    "checked": 32,
    "mismatches": 0
@@ -30,6 +34,10 @@
   },
   "sample_size": {
    "checked": 113,
+   "mismatches": 0
+  },
+  "schedule": {
+   "checked": 2,
    "mismatches": 0
   },
   "scope": {
@@ -15617,6 +15625,38 @@
    "field": "금지 표현 없음",
    "snapshot": [],
    "hand_sql": [],
+   "ok": true
+  },
+  {
+   "area": "forecast",
+   "metric": null,
+   "field": "전망을 돌린 스냅샷 = rules/targets.yaml 의 forecast_cycles",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "forecast",
+   "metric": null,
+   "field": "전망을 돌리지 않는 주기는 forecast 가 비어 있음",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "schedule",
+   "metric": null,
+   "field": "일정 영향을 돌린 스냅샷 = rules/calendar.yaml 의 schedule_cycles",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "schedule",
+   "metric": null,
+   "field": "일정 영향을 돌리지 않는 주기는 schedule 이 비어 있음",
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   }
  ]
