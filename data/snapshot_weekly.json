@@ -1,8 +1,8 @@
 {
- "schema_version": "1.2",
+ "schema_version": "1.3",
  "cycle": "weekly",
  "title": "국제교류 총 현황",
- "generated_at": "2026-12-12T15:47:39+09:00",
+ "generated_at": "2026-12-12T16:34:12+09:00",
  "data_cutoff": "2026-11-29",
  "modules": {
   "change": true,
@@ -10,7 +10,9 @@
   "experiments": true,
   "sample_size": true,
   "forecast": true,
-  "schedule": true
+  "schedule": true,
+  "issues": true,
+  "plan": true
  },
  "period": {
   "start": "2026-11-23",
@@ -87,7 +89,8 @@
    "rules/report.yaml",
    "rules/experiments.yaml",
    "rules/targets.yaml",
-   "rules/calendar.yaml"
+   "rules/calendar.yaml",
+   "rules/plan.yaml"
   ]
  },
  "summary": {
@@ -547,7 +550,7 @@
       "why": "시작 당일이나 다음 날 제출한 지원서면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -973,7 +976,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1757,7 +1760,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -2592,7 +2595,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -3017,7 +3020,7 @@
       "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -3466,7 +3469,7 @@
       "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T15:47:39+09:00",
+    "snapshot_at": "2026-12-12T16:34:12+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   }
@@ -10558,6 +10561,2157 @@
    "안내 메일의 효과는 지난 주기 데이터로 잴 수 없다(발송 시점 기록 없음). 필요한 효과 크기는 효과의 크기가 아니라 목표에 닿는 데 드는 크기다"
   ]
  },
+ "issues": {
+  "file": "rules/plan.yaml",
+  "as_of": "2026-11-29",
+  "cycle_id": "2026-2",
+  "unit": "명",
+  "cycle_day": 41,
+  "ok": true,
+  "baseline": {
+   "label": "평소대로 가면",
+   "final": 192.00591406788115,
+   "approve": 198.65092748735245,
+   "source": "forecast.items[].baseline"
+  },
+  "trend": {
+   "label": "최근 추세(이번 주기 값)",
+   "approve_rate_pct": 93.85474860335195,
+   "approve": 168,
+   "review": 179,
+   "receive": 211
+  },
+  "stages": [
+   {
+    "key": "review_speed",
+    "name": "검토 속도",
+    "status": "observed",
+    "status_label": "관측",
+    "value": 0.0,
+    "range": null,
+    "past_range": null,
+    "basis": "주기 끝에는 접수한 건이 모두 검토된다고 본다 — 속도는 «언제 끝나나»만 바꾸고 최종 인원을 바꾸지 않는다",
+    "timing": {
+     "completion_now_pct": 84.83412322274881,
+     "completion_past_pct": 83.6424957841484,
+     "diff_pp": 1.1916274386004178,
+     "pending_now": 32,
+     "pending_expected": 34.51433389544688,
+     "day": 41
+    },
+    "overlap": [
+     {
+      "a": "approve_rate",
+      "b": "review_speed",
+      "counted_in": "approve_rate",
+      "persons": 32,
+      "unit": "건",
+      "text": "승인율과 검토 속도는 같은 검토 대기 32건에 작용한다 — 승인율 쪽에서만 인원으로 세고 검토 속도는 0명과 시점으로 둔다",
+      "counted_here": false
+     }
+    ],
+    "verdict": {
+     "id": "in_doc_supplement_rate",
+     "name": "[인바운드] 서류 보완 요청률",
+     "code": "real",
+     "label": "유의한 변화",
+     "reason": "두 비율 검정 p = 0.006 < 유의수준 0.05",
+     "same_measure": false,
+     "note": "같은 측정이 아니다 — 6주 판정은 주 단위 비율이고 이 순위는 주기 누적의 인원이다"
+    },
+    "dims": [
+     {
+      "key": "region",
+      "label": "협정교 권역",
+      "mix_effect": null,
+      "groups": [
+       {
+        "name": "유럽",
+        "receive": 45,
+        "review": 36,
+        "pending": 9,
+        "completion_pct": 80.0,
+        "effect": 0.0
+       },
+       {
+        "name": "중국",
+        "receive": 76,
+        "review": 67,
+        "pending": 9,
+        "completion_pct": 88.15789473684211,
+        "effect": 0.0
+       },
+       {
+        "name": "동남아",
+        "receive": 31,
+        "review": 23,
+        "pending": 8,
+        "completion_pct": 74.19354838709677,
+        "effect": 0.0
+       },
+       {
+        "name": "일본",
+        "receive": 33,
+        "review": 29,
+        "pending": 4,
+        "completion_pct": 87.87878787878788,
+        "effect": 0.0
+       },
+       {
+        "name": "북미",
+        "receive": 13,
+        "review": 11,
+        "pending": 2,
+        "completion_pct": 84.61538461538461,
+        "effect": 0.0
+       },
+       {
+        "name": "오세아니아",
+        "receive": 13,
+        "review": 13,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       }
+      ]
+     },
+     {
+      "key": "country",
+      "label": "협정교 국가",
+      "mix_effect": null,
+      "groups": [
+       {
+        "name": "중국",
+        "receive": 76,
+        "review": 67,
+        "pending": 9,
+        "completion_pct": 88.15789473684211,
+        "effect": 0.0
+       },
+       {
+        "name": "독일",
+        "receive": 13,
+        "review": 9,
+        "pending": 4,
+        "completion_pct": 69.23076923076923,
+        "effect": 0.0
+       },
+       {
+        "name": "일본",
+        "receive": 33,
+        "review": 29,
+        "pending": 4,
+        "completion_pct": 87.87878787878788,
+        "effect": 0.0
+       },
+       {
+        "name": "말레이시아",
+        "receive": 10,
+        "review": 7,
+        "pending": 3,
+        "completion_pct": 70.0,
+        "effect": 0.0
+       },
+       {
+        "name": "폴란드",
+        "receive": 6,
+        "review": 3,
+        "pending": 3,
+        "completion_pct": 50.0,
+        "effect": 0.0
+       },
+       {
+        "name": "미국",
+        "receive": 9,
+        "review": 7,
+        "pending": 2,
+        "completion_pct": 77.77777777777777,
+        "effect": 0.0
+       },
+       {
+        "name": "베트남",
+        "receive": 7,
+        "review": 5,
+        "pending": 2,
+        "completion_pct": 71.42857142857143,
+        "effect": 0.0
+       },
+       {
+        "name": "인도네시아",
+        "receive": 7,
+        "review": 5,
+        "pending": 2,
+        "completion_pct": 71.42857142857143,
+        "effect": 0.0
+       },
+       {
+        "name": "스웨덴",
+        "receive": 4,
+        "review": 3,
+        "pending": 1,
+        "completion_pct": 75.0,
+        "effect": 0.0
+       },
+       {
+        "name": "태국",
+        "receive": 7,
+        "review": 6,
+        "pending": 1,
+        "completion_pct": 85.71428571428571,
+        "effect": 0.0
+       },
+       {
+        "name": "프랑스",
+        "receive": 3,
+        "review": 2,
+        "pending": 1,
+        "completion_pct": 66.66666666666667,
+        "effect": 0.0
+       },
+       {
+        "name": "네덜란드",
+        "receive": 8,
+        "review": 8,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       },
+       {
+        "name": "뉴질랜드",
+        "receive": 9,
+        "review": 9,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       },
+       {
+        "name": "스페인",
+        "receive": 6,
+        "review": 6,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       },
+       {
+        "name": "체코",
+        "receive": 5,
+        "review": 5,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       },
+       {
+        "name": "캐나다",
+        "receive": 4,
+        "review": 4,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       },
+       {
+        "name": "호주",
+        "receive": 4,
+        "review": 4,
+        "pending": 0,
+        "completion_pct": 100.0,
+        "effect": 0.0
+       }
+      ]
+     },
+     {
+      "key": "program_type",
+      "label": "프로그램 유형",
+      "mix_effect": null,
+      "groups": [
+       {
+        "name": "교환",
+        "receive": 145,
+        "review": 118,
+        "pending": 27,
+        "completion_pct": 81.37931034482759,
+        "effect": 0.0
+       },
+       {
+        "name": "단기",
+        "receive": 44,
+        "review": 41,
+        "pending": 3,
+        "completion_pct": 93.18181818181819,
+        "effect": 0.0
+       },
+       {
+        "name": "방문",
+        "receive": 22,
+        "review": 20,
+        "pending": 2,
+        "completion_pct": 90.9090909090909,
+        "effect": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "approve_rate",
+    "name": "승인율",
+    "status": "observed",
+    "status_label": "관측",
+    "value": -0.59675520408382,
+    "range": null,
+    "past_range": {
+     "low": -0.5154418226450218,
+     "high": 0.36668516387301814,
+     "basis": "지난 주기마다 승인율(승인 ÷ 접수)을 검토 대기에 적용한 영향 — 참고"
+    },
+    "basis": "검토 대기 건에만 적용한다 — 반려는 이미 확정이라 접수 전체에 곱하지 않는다",
+    "rate_now_pct": 93.85474860335195,
+    "rate_base_pct": 95.78414839797638,
+    "pending": 32,
+    "overlap": [
+     {
+      "a": "approve_rate",
+      "b": "review_speed",
+      "counted_in": "approve_rate",
+      "persons": 32,
+      "unit": "건",
+      "text": "승인율과 검토 속도는 같은 검토 대기 32건에 작용한다 — 승인율 쪽에서만 인원으로 세고 검토 속도는 0명과 시점으로 둔다",
+      "counted_here": true
+     }
+    ],
+    "verdict": {
+     "id": "in_doc_supplement_rate",
+     "name": "[인바운드] 서류 보완 요청률",
+     "code": "real",
+     "label": "유의한 변화",
+     "reason": "두 비율 검정 p = 0.006 < 유의수준 0.05",
+     "same_measure": false,
+     "note": "같은 측정이 아니다 — 6주 판정은 주 단위 비율이고 이 순위는 주기 누적의 인원이다"
+    },
+    "dims": [
+     {
+      "key": "region",
+      "label": "협정교 권역",
+      "groups": [
+       {
+        "name": "중국",
+        "receive": 76,
+        "review": 67,
+        "approve": 61,
+        "pending": 9,
+        "rate_now_pct": 91.04477611940298,
+        "rate_past_pct": 95.02487562189054,
+        "past_receive": 201,
+        "share_review_pct": 37.43016759776536,
+        "effect": -0.46077582815327767,
+        "small": false
+       },
+       {
+        "name": "유럽",
+        "receive": 45,
+        "review": 36,
+        "approve": 33,
+        "pending": 9,
+        "rate_now_pct": 91.66666666666666,
+        "rate_past_pct": 95.65217391304348,
+        "past_receive": 138,
+        "share_review_pct": 20.11173184357542,
+        "effect": -0.24791742927812238,
+        "small": false
+       },
+       {
+        "name": "일본",
+        "receive": 33,
+        "review": 29,
+        "approve": 28,
+        "pending": 4,
+        "rate_now_pct": 96.55172413793103,
+        "rate_past_pct": 98.9010989010989,
+        "past_receive": 91,
+        "share_review_pct": 16.201117318435752,
+        "effect": -0.11772569235784279,
+        "small": true
+       },
+       {
+        "name": "동남아",
+        "receive": 31,
+        "review": 23,
+        "approve": 22,
+        "pending": 8,
+        "rate_now_pct": 95.65217391304348,
+        "rate_past_pct": 94.64285714285714,
+        "past_receive": 112,
+        "share_review_pct": 12.849162011173185,
+        "effect": 0.040112181468700714,
+        "small": true
+       },
+       {
+        "name": "북미",
+        "receive": 13,
+        "review": 11,
+        "approve": 11,
+        "pending": 2,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 97.05882352941177,
+        "past_receive": 34,
+        "share_review_pct": 6.145251396648044,
+        "effect": 0.055902949739184374,
+        "small": true
+       },
+       {
+        "name": "오세아니아",
+        "receive": 13,
+        "review": 13,
+        "approve": 13,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 94.11764705882352,
+        "past_receive": 17,
+        "share_review_pct": 7.262569832402235,
+        "effect": 0.13213424483807218,
+        "small": true
+       }
+      ],
+      "mix_effect": 0.001514369659451049,
+      "sum_check": -0.5967552040838345,
+      "top": [
+       "중국",
+       "유럽",
+       "일본"
+      ]
+     },
+     {
+      "key": "country",
+      "label": "협정교 국가",
+      "groups": [
+       {
+        "name": "중국",
+        "receive": 76,
+        "review": 67,
+        "approve": 61,
+        "pending": 9,
+        "rate_now_pct": 91.04477611940298,
+        "rate_past_pct": 95.02487562189054,
+        "past_receive": 201,
+        "share_review_pct": 37.43016759776536,
+        "effect": -0.46077582815327767,
+        "small": false
+       },
+       {
+        "name": "체코",
+        "receive": 5,
+        "review": 5,
+        "approve": 4,
+        "pending": 0,
+        "rate_now_pct": 80.0,
+        "rate_past_pct": 100.0,
+        "past_receive": 17,
+        "share_review_pct": 2.793296089385475,
+        "effect": -0.1727909355574789,
+        "small": true
+       },
+       {
+        "name": "독일",
+        "receive": 13,
+        "review": 9,
+        "approve": 8,
+        "pending": 4,
+        "rate_now_pct": 88.88888888888889,
+        "rate_past_pct": 97.5,
+        "past_receive": 40,
+        "share_review_pct": 5.027932960893855,
+        "effect": -0.13391297505704625,
+        "small": true
+       },
+       {
+        "name": "일본",
+        "receive": 33,
+        "review": 29,
+        "approve": 28,
+        "pending": 4,
+        "rate_now_pct": 96.55172413793103,
+        "rate_past_pct": 98.9010989010989,
+        "past_receive": 91,
+        "share_review_pct": 16.201117318435752,
+        "effect": -0.11772569235784279,
+        "small": true
+       },
+       {
+        "name": "폴란드",
+        "receive": 6,
+        "review": 3,
+        "approve": 2,
+        "pending": 3,
+        "rate_now_pct": 66.66666666666666,
+        "rate_past_pct": 85.71428571428571,
+        "past_receive": 14,
+        "share_review_pct": 1.675977653631285,
+        "effect": -0.09873767746141654,
+        "small": true
+       },
+       {
+        "name": "말레이시아",
+        "receive": 10,
+        "review": 7,
+        "approve": 6,
+        "pending": 3,
+        "rate_now_pct": 85.71428571428571,
+        "rate_past_pct": 93.75,
+        "past_receive": 32,
+        "share_review_pct": 3.910614525139665,
+        "effect": -0.09719490125108196,
+        "small": true
+       },
+       {
+        "name": "네덜란드",
+        "receive": 8,
+        "review": 8,
+        "approve": 8,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 100.0,
+        "past_receive": 16,
+        "share_review_pct": 4.4692737430167595,
+        "effect": 0.0,
+        "small": true
+       },
+       {
+        "name": "미국",
+        "receive": 9,
+        "review": 7,
+        "approve": 7,
+        "pending": 2,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 100.0,
+        "past_receive": 18,
+        "share_review_pct": 3.910614525139665,
+        "effect": 0.0,
+        "small": true
+       },
+       {
+        "name": "프랑스",
+        "receive": 3,
+        "review": 2,
+        "approve": 2,
+        "pending": 1,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 100.0,
+        "past_receive": 19,
+        "share_review_pct": 1.1173184357541899,
+        "effect": 0.0,
+        "small": true
+       },
+       {
+        "name": "호주",
+        "receive": 4,
+        "review": 4,
+        "approve": 4,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 100.0,
+        "past_receive": 7,
+        "share_review_pct": 2.2346368715083798,
+        "effect": 0.0,
+        "small": true
+       },
+       {
+        "name": "베트남",
+        "receive": 7,
+        "review": 5,
+        "approve": 5,
+        "pending": 2,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 96.15384615384616,
+        "past_receive": 26,
+        "share_review_pct": 2.793296089385475,
+        "effect": 0.03322902606874593,
+        "small": true
+       },
+       {
+        "name": "스웨덴",
+        "receive": 4,
+        "review": 3,
+        "approve": 3,
+        "pending": 1,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 92.85714285714286,
+        "past_receive": 14,
+        "share_review_pct": 1.675977653631285,
+        "effect": 0.03702662904803118,
+        "small": true
+       },
+       {
+        "name": "태국",
+        "receive": 7,
+        "review": 6,
+        "approve": 6,
+        "pending": 1,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 95.83333333333334,
+        "past_receive": 24,
+        "share_review_pct": 3.35195530726257,
+        "effect": 0.0431977338893697,
+        "small": true
+       },
+       {
+        "name": "캐나다",
+        "receive": 4,
+        "review": 4,
+        "approve": 4,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 93.75,
+        "past_receive": 16,
+        "share_review_pct": 2.2346368715083798,
+        "effect": 0.04319773388936974,
+        "small": true
+       },
+       {
+        "name": "인도네시아",
+        "receive": 7,
+        "review": 5,
+        "approve": 5,
+        "pending": 2,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 93.33333333333333,
+        "past_receive": 30,
+        "share_review_pct": 2.793296089385475,
+        "effect": 0.05759697851915964,
+        "small": true
+       },
+       {
+        "name": "스페인",
+        "receive": 6,
+        "review": 6,
+        "approve": 6,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 88.88888888888889,
+        "past_receive": 18,
+        "share_review_pct": 3.35195530726257,
+        "effect": 0.11519395703831935,
+        "small": true
+       },
+       {
+        "name": "뉴질랜드",
+        "receive": 9,
+        "review": 9,
+        "approve": 9,
+        "pending": 0,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 90.0,
+        "past_receive": 10,
+        "share_review_pct": 5.027932960893855,
+        "effect": 0.15551184200173102,
+        "small": true
+       }
+      ],
+      "mix_effect": -0.0005710947004173193,
+      "sum_check": -0.5967552040838349,
+      "top": [
+       "중국",
+       "체코",
+       "독일"
+      ]
+     },
+     {
+      "key": "program_type",
+      "label": "프로그램 유형",
+      "groups": [
+       {
+        "name": "교환",
+        "receive": 145,
+        "review": 118,
+        "approve": 109,
+        "pending": 27,
+        "rate_now_pct": 92.37288135593221,
+        "rate_past_pct": 95.75,
+        "past_receive": 400,
+        "share_review_pct": 65.92178770949721,
+        "effect": -0.6885718781965543,
+        "small": false
+       },
+       {
+        "name": "단기",
+        "receive": 44,
+        "review": 41,
+        "approve": 39,
+        "pending": 3,
+        "rate_now_pct": 95.1219512195122,
+        "rate_past_pct": 95.86776859504133,
+        "past_receive": 121,
+        "share_review_pct": 22.905027932960895,
+        "effect": -0.052836897649808104,
+        "small": false
+       },
+       {
+        "name": "방문",
+        "receive": 22,
+        "review": 20,
+        "approve": 20,
+        "pending": 2,
+        "rate_now_pct": 100.0,
+        "rate_past_pct": 95.83333333333334,
+        "past_receive": 72,
+        "share_review_pct": 11.1731843575419,
+        "effect": 0.143992446297899,
+        "small": true
+       }
+      ],
+      "mix_effect": 0.0006611254646280178,
+      "sum_check": -0.5967552040838353,
+      "top": [
+       "교환",
+       "단기",
+       "방문"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "issue",
+    "name": "입학허가서 발급",
+    "status": "before",
+    "status_label": "관측 전",
+    "value": null,
+    "range": {
+     "low": 0.0,
+     "high": 0.0,
+     "basis": "지난 주기 최소~최대 — 근거 약함(지난 주기 3개)"
+    },
+    "past_range": null,
+    "basis": "지난 주기의 발급 비율(승인 중 입학허가서를 받은 건)이 흔들린 폭만큼 승인 건수에 곱한다",
+    "past_values_pct": {
+     "2025-1": 100.0,
+     "2025-2": 100.0,
+     "2026-1": 100.0
+    },
+    "observed_now": 0,
+    "overlap": [
+     {
+      "a": "issue",
+      "b": "submit_rate",
+      "counted_in": "issue",
+      "persons": 6.645013419471299,
+      "unit": "건",
+      "text": "제출 ÷ 승인에는 입학허가서를 받지 못한 건도 미제출로 들어 있다 — 발급 단계가 먼저 세고 제출 비율은 «발급받은 건 중 제출»로 좁혀 센다(평소 예상의 미제출 6.6건과 겹칠 수 있는 인원)",
+      "counted_here": true
+     }
+    ],
+    "verdict": {
+     "id": "in_coe_timely_rate",
+     "name": "[인바운드] 입학허가서 기한 내 발급률",
+     "code": "hold",
+     "label": "판단 보류",
+     "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+     "same_measure": false,
+     "note": "같은 측정이 아니다 — 6주 판정은 주 단위 비율이고 이 순위는 주기 누적의 인원이다"
+    },
+    "dims": [],
+    "groups_note": "관측 전 — 발급이 시작되면 집단별로 센다"
+   },
+   {
+    "key": "submit_rate",
+    "name": "비자 서류 제출 비율",
+    "status": "before",
+    "status_label": "관측 전",
+    "value": null,
+    "range": {
+     "low": -3.071608033714418,
+     "high": 2.506452430151449,
+     "basis": "지난 주기 최소~최대 — 근거 약함(지난 주기 3개)"
+    },
+    "past_range": null,
+    "basis": "발급받은 건 중 제출 비율의 지난 주기 흔들림 폭을 평소 예상의 승인 건수에 곱한다(발급 단계가 센 인원은 빼고)",
+    "past_values_pct": {
+     "2025-1": 95.1086956521739,
+     "2025-2": 97.91666666666666,
+     "2026-1": 96.875
+    },
+    "observed_now": 0,
+    "overlap": [
+     {
+      "a": "issue",
+      "b": "submit_rate",
+      "counted_in": "issue",
+      "persons": 6.645013419471299,
+      "unit": "건",
+      "text": "제출 ÷ 승인에는 입학허가서를 받지 못한 건도 미제출로 들어 있다 — 발급 단계가 먼저 세고 제출 비율은 «발급받은 건 중 제출»로 좁혀 센다(평소 예상의 미제출 6.6건과 겹칠 수 있는 인원)",
+      "counted_here": false
+     }
+    ],
+    "verdict": {
+     "id": "in_visa_docs_on_time_rate",
+     "name": "[인바운드] 비자 서류 기한 내 제출률",
+     "code": "hold",
+     "label": "판단 보류",
+     "reason": "이번 주 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+     "same_measure": false,
+     "note": "같은 측정이 아니다 — 6주 판정은 주 단위 비율이고 이 순위는 주기 누적의 인원이다"
+    },
+    "dims": [
+     {
+      "key": "region",
+      "label": "협정교 권역",
+      "groups": [
+       {
+        "name": "중국",
+        "approved_past": 191,
+        "missed_past": 6,
+        "rate_pct": 96.8586387434555,
+        "diff_pp": 0.3069146055244554,
+        "p": 0.8475985036039182,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 61,
+        "expected_missing_now": 1.9162303664921418,
+        "small": false
+       },
+       {
+        "name": "유럽",
+        "approved_past": 132,
+        "missed_past": 4,
+        "rate_pct": 96.96969696969697,
+        "diff_pp": 0.41006394217403264,
+        "p": 0.81843510737834,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 33,
+        "expected_missing_now": 0.9999999999999991,
+        "small": false
+       },
+       {
+        "name": "일본",
+        "approved_past": 90,
+        "missed_past": 3,
+        "rate_pct": 96.66666666666667,
+        "diff_pp": 0.01394700139469851,
+        "p": 0.9946139963588949,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 28,
+        "expected_missing_now": 0.9333333333333331,
+        "small": false
+       },
+       {
+        "name": "동남아",
+        "approved_past": 106,
+        "missed_past": 4,
+        "rate_pct": 96.22641509433963,
+        "diff_pp": -0.5268316589071342,
+        "p": 0.7855797263046345,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 22,
+        "expected_missing_now": 0.8301886792452828,
+        "small": false
+       },
+       {
+        "name": "오세아니아",
+        "approved_past": 16,
+        "missed_past": 1,
+        "rate_pct": 93.75,
+        "diff_pp": -2.9891304347826053,
+        "p": 0.512133231711067,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 13,
+        "expected_missing_now": 0.8125,
+        "small": true
+       },
+       {
+        "name": "북미",
+        "approved_past": 33,
+        "missed_past": 1,
+        "rate_pct": 96.96969696969697,
+        "diff_pp": 0.33418295100537954,
+        "p": 0.9174735024974998,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 11,
+        "expected_missing_now": 0.33333333333333304,
+        "small": false
+       }
+      ],
+      "mix_effect": null,
+      "note": "관측 전 — 지난 주기 집단별 제출 비율로 센 이번 주기 승인 건의 예상 미제출(참고, 단계 영향과 같은 값이 아님)"
+     },
+     {
+      "key": "country",
+      "label": "협정교 국가",
+      "groups": [
+       {
+        "name": "중국",
+        "approved_past": 191,
+        "missed_past": 6,
+        "rate_pct": 96.8586387434555,
+        "diff_pp": 0.3069146055244554,
+        "p": 0.8475985036039182,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 61,
+        "expected_missing_now": 1.9162303664921418,
+        "small": false
+       },
+       {
+        "name": "일본",
+        "approved_past": 90,
+        "missed_past": 3,
+        "rate_pct": 96.66666666666667,
+        "diff_pp": 0.01394700139469851,
+        "p": 0.9946139963588949,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 28,
+        "expected_missing_now": 0.9333333333333331,
+        "small": false
+       },
+       {
+        "name": "호주",
+        "approved_past": 7,
+        "missed_past": 1,
+        "rate_pct": 85.71428571428571,
+        "diff_pp": -11.07715813598167,
+        "p": 0.10526833560769311,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 4,
+        "expected_missing_now": 0.5714285714285716,
+        "small": true
+       },
+       {
+        "name": "독일",
+        "approved_past": 39,
+        "missed_past": 2,
+        "rate_pct": 94.87179487179486,
+        "diff_pp": -1.9145945421937927,
+        "p": 0.5210524078120429,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 8,
+        "expected_missing_now": 0.41025641025641146,
+        "small": false
+       },
+       {
+        "name": "말레이시아",
+        "approved_past": 30,
+        "missed_past": 2,
+        "rate_pct": 93.33333333333333,
+        "diff_pp": -3.506815365551419,
+        "p": 0.29851515621936064,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 6,
+        "expected_missing_now": 0.4000000000000006,
+        "small": false
+       },
+       {
+        "name": "미국",
+        "approved_past": 18,
+        "missed_past": 1,
+        "rate_pct": 94.44444444444444,
+        "diff_pp": -2.2828282828282864,
+        "p": 0.5960897550077648,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 7,
+        "expected_missing_now": 0.38888888888888906,
+        "small": true
+       },
+       {
+        "name": "태국",
+        "approved_past": 23,
+        "missed_past": 1,
+        "rate_pct": 95.65217391304348,
+        "diff_pp": -1.045073793378537,
+        "p": 0.7848254715501015,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 6,
+        "expected_missing_now": 0.26086956521739113,
+        "small": true
+       },
+       {
+        "name": "체코",
+        "approved_past": 17,
+        "missed_past": 1,
+        "rate_pct": 94.11764705882352,
+        "diff_pp": -2.615565282374299,
+        "p": 0.5547121995761153,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 4,
+        "expected_missing_now": 0.23529411764705932,
+        "small": true
+       },
+       {
+        "name": "스웨덴",
+        "approved_past": 13,
+        "missed_past": 1,
+        "rate_pct": 92.3076923076923,
+        "diff_pp": -4.449064449064444,
+        "p": 0.37785418842861307,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 3,
+        "expected_missing_now": 0.23076923076923095,
+        "small": true
+       },
+       {
+        "name": "베트남",
+        "approved_past": 25,
+        "missed_past": 1,
+        "rate_pct": 96.0,
+        "diff_pp": -0.6850828729281777,
+        "p": 0.852239346205744,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 5,
+        "expected_missing_now": 0.20000000000000018,
+        "small": true
+       },
+       {
+        "name": "네덜란드",
+        "approved_past": 16,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.4420289855072506,
+        "p": 0.4503444979214175,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 8,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "뉴질랜드",
+        "approved_past": 9,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.3989266547406083,
+        "p": 0.5737245027054128,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 9,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "스페인",
+        "approved_past": 16,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.4420289855072506,
+        "p": 0.4503444979214175,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 6,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "인도네시아",
+        "approved_past": 28,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.518518518518521,
+        "p": 0.3126896820969427,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 5,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "캐나다",
+        "approved_past": 15,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.4358047016274873,
+        "p": 0.46526160642948744,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 4,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "폴란드",
+        "approved_past": 12,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.4172661870503607,
+        "p": 0.5148169635983917,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 2,
+        "expected_missing_now": 0.0,
+        "small": true
+       },
+       {
+        "name": "프랑스",
+        "approved_past": 19,
+        "missed_past": 0,
+        "rate_pct": 100.0,
+        "diff_pp": 3.4608378870673917,
+        "p": 0.4094777358231254,
+        "eligible": false,
+        "significant": false,
+        "approved_now": 2,
+        "expected_missing_now": 0.0,
+        "small": true
+       }
+      ],
+      "mix_effect": null,
+      "note": "관측 전 — 지난 주기 집단별 제출 비율로 센 이번 주기 승인 건의 예상 미제출(참고, 단계 영향과 같은 값이 아님)"
+     },
+     {
+      "key": "program_type",
+      "label": "프로그램 유형",
+      "groups": [
+       {
+        "name": "교환",
+        "approved_past": 383,
+        "missed_past": 16,
+        "rate_pct": 95.822454308094,
+        "diff_pp": -2.5559240702843877,
+        "p": 0.11237409208849591,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 109,
+        "expected_missing_now": 4.5535248041775445,
+        "small": false
+       },
+       {
+        "name": "방문",
+        "approved_past": 69,
+        "missed_past": 2,
+        "rate_pct": 97.10144927536231,
+        "diff_pp": 0.5082629026168295,
+        "p": 0.8258113560562963,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 20,
+        "expected_missing_now": 0.5797101449275366,
+        "small": false
+       },
+       {
+        "name": "단기",
+        "approved_past": 116,
+        "missed_past": 1,
+        "rate_pct": 99.13793103448276,
+        "diff_pp": 3.1202319194385097,
+        "p": 0.09546805422507676,
+        "eligible": true,
+        "significant": false,
+        "approved_now": 39,
+        "expected_missing_now": 0.33620689655172264,
+        "small": false
+       }
+      ],
+      "mix_effect": null,
+      "note": "관측 전 — 지난 주기 집단별 제출 비율로 센 이번 주기 승인 건의 예상 미제출(참고, 단계 영향과 같은 값이 아님)"
+     }
+    ]
+   }
+  ],
+  "ranking": [
+   {
+    "rank": 1,
+    "key": "submit_rate",
+    "name": "비자 서류 제출 비율",
+    "status": "before",
+    "magnitude": 3.071608033714418,
+    "basis": "범위의 가장 큰 쪽(관측 전)"
+   },
+   {
+    "rank": 2,
+    "key": "approve_rate",
+    "name": "승인율",
+    "status": "observed",
+    "magnitude": 0.59675520408382,
+    "basis": "관측한 값의 크기"
+   },
+   {
+    "rank": 3,
+    "key": "review_speed",
+    "name": "검토 속도",
+    "status": "observed",
+    "magnitude": 0.0,
+    "basis": "관측한 값의 크기"
+   },
+   {
+    "rank": 4,
+    "key": "issue",
+    "name": "입학허가서 발급",
+    "status": "before",
+    "magnitude": 0.0,
+    "basis": "범위의 가장 큰 쪽(관측 전)"
+   }
+  ],
+  "joint": {
+   "label": "동시에 일어나면(곱으로 이어져 개별 영향의 합이 아님)",
+   "observed": -0.59675520408382,
+   "low": -3.658816666860986,
+   "high": 1.9019071611691345,
+   "sum_low": -3.668363237798238,
+   "sum_high": 1.909697226067629,
+   "cross_low": 0.009546570937251975,
+   "cross_high": -0.007790064898494542,
+   "note": "관측된 단계(승인율)만이면 동시 영향 = 승인율 영향. 범위 끝에서는 승인율 × 제출 비율 교차항이 생긴다"
+  },
+  "overlaps": [
+   {
+    "a": "approve_rate",
+    "b": "review_speed",
+    "counted_in": "approve_rate",
+    "persons": 32,
+    "unit": "건",
+    "text": "승인율과 검토 속도는 같은 검토 대기 32건에 작용한다 — 승인율 쪽에서만 인원으로 세고 검토 속도는 0명과 시점으로 둔다"
+   },
+   {
+    "a": "issue",
+    "b": "submit_rate",
+    "counted_in": "issue",
+    "persons": 6.645013419471299,
+    "unit": "건",
+    "text": "제출 ÷ 승인에는 입학허가서를 받지 못한 건도 미제출로 들어 있다 — 발급 단계가 먼저 세고 제출 비율은 «발급받은 건 중 제출»로 좁혀 센다(평소 예상의 미제출 6.6건과 겹칠 수 있는 인원)"
+   }
+  ],
+  "sentences": [
+   {
+    "text": "기준선 = 목표 페이스의 «평소대로 가면» 192.0명, 최근 추세 = 이번 주기 값. 영향이 큰 순서: 비자 서류 제출 비율(관측 전 3.1명) > 승인율(관측 0.6명) > 검토 속도(관측 0.0명) > 입학허가서 발급(관측 전 0.0명)",
+    "source": "auto"
+   },
+   {
+    "text": "승인율: 이번 주기 93.9% (승인 168 ÷ 검토 완료 179), 기준선 95.8% — 검토 대기 32건에 이어지면 최종 인원 −0.6명",
+    "source": "auto"
+   },
+   {
+    "text": "비자 서류 제출 비율: 관측 전 — 지난 주기 흔들림 폭으로 −3.1~+2.5명(근거 약함). 입학허가서 발급: 관측 전 — 0명에 가깝다(지난 주기에 흔들림이 없었다)",
+    "source": "auto"
+   },
+   {
+    "text": "검토 속도: 이번 주기 검토 완료율 84.8% (지난 주기 같은 일수 83.6%) — 최종 인원 영향 0명, 검토 대기 32건(기준선 기대 34.5건)",
+    "source": "auto"
+   },
+   {
+    "text": "동시에 일어나면 −3.7~+1.9명(관측된 단계만이면 −0.6명). 개별 영향의 합과의 차(교차항)는 0명에 가깝다이고 더하지 않는다",
+    "source": "auto"
+   }
+  ],
+  "past": {
+   "issue_rate_pct": {
+    "2025-1": 100.0,
+    "2025-2": 100.0,
+    "2026-1": 100.0
+   },
+   "submit_given_issue_pct": {
+    "2025-1": 95.1086956521739,
+    "2025-2": 97.91666666666666,
+    "2026-1": 96.875
+   },
+   "approve_rate_pct": {
+    "2025-1": 96.33507853403141,
+    "2025-2": 94.11764705882352,
+    "2026-1": 96.96969696969697
+   },
+   "issue_pooled_pct": 100.0,
+   "submit_given_issue_pooled_pct": 96.65492957746478
+  },
+  "supplement": {
+   "pending": 32,
+   "recorded": 0,
+   "requested": 0
+  },
+  "limits": [
+   "단계 영향은 «그 단계만 이번 값으로 바꾸고 나머지는 기준선에 둔» 값이다. 곱으로 이어져 서로 더하지 않는다",
+   "관측 전 단계의 범위는 지난 3개 주기의 최소~최대라 근거가 약하다. 이번 주기 값이 아니다",
+   "6주 판정은 가장 가까운 지표를 붙인 것이다. 측정이 같지 않고 기간(주 단위 대 주기 누적)도 다르다"
+  ]
+ },
+ "plan": {
+  "file": "rules/plan.yaml",
+  "as_of": "2026-11-29",
+  "cycle_id": "2026-2",
+  "unit": "명",
+  "target": {
+   "value": 195,
+   "kind": "사람이 정함(가정)",
+   "decided": "2026-12-12"
+  },
+  "ok": true,
+  "start": {
+   "label": "지금 흐름이 이어지면",
+   "method": "B",
+   "approve": 198.03351955307264,
+   "final": 191.40915886379733,
+   "approve_rate_pct": 93.85474860335195,
+   "source": "forecast.items[].scenario"
+  },
+  "assumptions": [
+   {
+    "id": "R1",
+    "kind": "recover_share",
+    "value": 0.5,
+    "text": "낮아진 승인율의 절반을 되찾는다",
+    "why": "근거 없는 사람의 가정 — 보완 요청 건이 회신하면 승인되고 나머지는 그대로라고 본 가장 단순한 값. 대상 건수는 데이터에 없다(보완 요청 여부가 검토 대기에는 비어 있음)",
+    "owner": "사람이 정함(가정)"
+   },
+   {
+    "id": "R2",
+    "kind": "reduce_share",
+    "value": 0.5,
+    "text": "평소 미제출의 절반을 줄인다",
+    "why": "근거 없는 사람의 가정 — 지난 주기에 안내 메일의 효과를 잰 적이 없다(시점을 아는 사람이 없다). 필요한 몫(스냅샷 plan.needed)과 견주어 본다",
+    "owner": "사람이 정함(가정)"
+   }
+  ],
+  "steps": [
+   {
+    "id": "R1",
+    "issue": "I1",
+    "stage": "approve_rate",
+    "name": "승인율 (서류 보완)",
+    "effect": 0.29837760204191,
+    "approve_after": 198.34222352021254,
+    "final_after": 191.70753646583924,
+    "formula": "검토 대기 × 되찾는 몫 × (지난 승인율 − 이번 주기 승인율) × 지난 제출 비율",
+    "alone": 0.29837760204191
+   },
+   {
+    "id": "R2",
+    "issue": "I2",
+    "stage": "submit_rate",
+    "name": "비자 서류 제출 비율",
+    "effect": 3.317343527186665,
+    "approve_after": 198.34222352021254,
+    "final_after": 195.0248799930259,
+    "formula": "I1 뒤 승인 × 줄이는 몫 × (1 − 지난 제출 비율)",
+    "alone": 3.3121803446376594
+   }
+  ],
+  "final_with": {
+   "label": "대응하면",
+   "final": 195.0248799930259,
+   "approve": 198.34222352021254,
+   "vs_target": 0.024879993025905378,
+   "vs_start": 3.615721129228575,
+   "within_cap": true,
+   "cap": 200
+  },
+  "alone": {
+   "R1": 0.29837760204191,
+   "R2": 3.3121803446376594,
+   "sum": 3.6105579466795694,
+   "cross": 0.005163182549005718,
+   "note": "대응 둘의 효과는 곱으로 이어져 따로 센 효과의 합과 같지 않다. 합과의 차(교차항)는 더하지 않고 보인다"
+  },
+  "needed": {
+   "target": 195,
+   "reduce_share_with_R1": 0.4962500125745223,
+   "reduce_share_without_R1": 0.5420660656380267,
+   "recover_share_given_R2": 0.4590170509386168,
+   "note": "필요한 몫이 1(100%)을 넘으면 그 대응만으로는 목표에 닿지 못한다"
+  },
+  "sensitivity": {
+   "recover_shares": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "reduce_shares": [
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75
+   ],
+   "grid": [
+    {
+     "recover_share": 0.0,
+     "approve": 198.03351955307264,
+     "within_cap": true,
+     "cells": [
+      {
+       "reduce_share": 0.25,
+       "final": 193.06524903611614,
+       "vs_target": -1.9347509638838574
+      },
+      {
+       "reduce_share": 0.4,
+       "final": 194.05890313950744,
+       "vs_target": -0.9410968604925642
+      },
+      {
+       "reduce_share": 0.5,
+       "final": 194.72133920843498,
+       "vs_target": -0.27866079156501655
+      },
+      {
+       "reduce_share": 0.6,
+       "final": 195.3837752773625,
+       "vs_target": 0.3837752773625027
+      },
+      {
+       "reduce_share": 0.75,
+       "final": 196.37742938075382,
+       "vs_target": 1.3774293807538243
+      }
+     ]
+    },
+    {
+     "recover_share": 0.25,
+     "approve": 198.18787153664258,
+     "within_cap": true,
+     "cells": [
+      {
+       "reduce_share": 0.25,
+       "final": 193.21572863277433,
+       "vs_target": -1.7842713672256707
+      },
+      {
+       "reduce_share": 0.4,
+       "final": 194.21015721354797,
+       "vs_target": -0.7898427864520272
+      },
+      {
+       "reduce_share": 0.5,
+       "final": 194.87310960073043,
+       "vs_target": -0.1268903992695698
+      },
+      {
+       "reduce_share": 0.6,
+       "final": 195.53606198791286,
+       "vs_target": 0.5360619879128592
+      },
+      {
+       "reduce_share": 0.75,
+       "final": 196.5304905686865,
+       "vs_target": 1.5304905686865027
+      }
+     ]
+    },
+    {
+     "recover_share": 0.5,
+     "approve": 198.34222352021254,
+     "within_cap": true,
+     "cells": [
+      {
+       "reduce_share": 0.25,
+       "final": 193.36620822943254,
+       "vs_target": -1.6337917705674556
+      },
+      {
+       "reduce_share": 0.4,
+       "final": 194.36141128758854,
+       "vs_target": -0.6385887124114618
+      },
+      {
+       "reduce_share": 0.5,
+       "final": 195.0248799930259,
+       "vs_target": 0.024879993025905378
+      },
+      {
+       "reduce_share": 0.6,
+       "final": 195.68834869846322,
+       "vs_target": 0.6883486984632157
+      },
+      {
+       "reduce_share": 0.75,
+       "final": 196.6835517566192,
+       "vs_target": 1.6835517566192095
+      }
+     ]
+    },
+    {
+     "recover_share": 0.75,
+     "approve": 198.49657550378248,
+     "within_cap": true,
+     "cells": [
+      {
+       "reduce_share": 0.25,
+       "final": 193.51668782609076,
+       "vs_target": -1.4833121739092405
+      },
+      {
+       "reduce_share": 0.4,
+       "final": 194.5126653616291,
+       "vs_target": -0.4873346383708963
+      },
+      {
+       "reduce_share": 0.5,
+       "final": 195.17665038532135,
+       "vs_target": 0.17665038532135213
+      },
+      {
+       "reduce_share": 0.6,
+       "final": 195.84063540901357,
+       "vs_target": 0.8406354090135721
+      },
+      {
+       "reduce_share": 0.75,
+       "final": 196.83661294455192,
+       "vs_target": 1.8366129445519164
+      }
+     ]
+    },
+    {
+     "recover_share": 1.0,
+     "approve": 198.65092748735245,
+     "within_cap": true,
+     "cells": [
+      {
+       "reduce_share": 0.25,
+       "final": 193.66716742274897,
+       "vs_target": -1.3328325772510254
+      },
+      {
+       "reduce_share": 0.4,
+       "final": 194.66391943566967,
+       "vs_target": -0.33608056433033084
+      },
+      {
+       "reduce_share": 0.5,
+       "final": 195.3284207776168,
+       "vs_target": 0.3284207776167989
+      },
+      {
+       "reduce_share": 0.6,
+       "final": 195.99292211956393,
+       "vs_target": 0.9929221195639286
+      },
+      {
+       "reduce_share": 0.75,
+       "final": 196.98967413248462,
+       "vs_target": 1.9896741324846232
+      }
+     ]
+    }
+   ]
+  },
+  "milestones": [
+   {
+    "cutoff": "2026-12-06",
+    "cycle_day": 48,
+    "review_done": 195.0,
+    "pending": 16.0,
+    "approve": {
+     "no_response": 183.0167597765363,
+     "response": 183.17111176010627
+    },
+    "issue": {
+     "no_response": 0.0,
+     "response": 0.0
+    },
+    "submit": {
+     "no_response": 0.0,
+     "response_R1_only": 0.0,
+     "response": 0.0
+    },
+    "unsubmitted": {
+     "no_response": 0.0,
+     "response": 0.0
+    },
+    "rescued_by_R2": 0.0
+   },
+   {
+    "cutoff": "2026-12-13",
+    "cycle_day": 55,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 92.392399087261,
+     "response": 92.53642470573297
+    },
+    "submit": {
+     "no_response": 12.388143757501338,
+     "response_R1_only": 12.407454978814128,
+     "response": 12.407454978814128
+    },
+    "unsubmitted": {
+     "no_response": 80.00425532975966,
+     "response": 80.12896972691884
+    },
+    "rescued_by_R2": 0.0
+   },
+   {
+    "cutoff": "2026-12-20",
+    "cycle_day": 62,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 196.9875678652923,
+     "response": 197.29464135373254
+    },
+    "submit": {
+     "no_response": 43.30755597397431,
+     "response_R1_only": 43.37506582971222,
+     "response": 43.37506582971222
+    },
+    "unsubmitted": {
+     "no_response": 153.680011891318,
+     "response": 153.91957552402033
+    },
+    "rescued_by_R2": 0.0
+   },
+   {
+    "cutoff": "2026-12-27",
+    "cycle_day": 69,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 83.54232195438743,
+     "response_R1_only": 83.6725516562561,
+     "response": 84.55296187257771
+    },
+    "unsubmitted": {
+     "no_response": 114.4911975986852,
+     "response": 113.78926164763483
+    },
+    "rescued_by_R2": 0.8804102163216072
+   },
+   {
+    "cutoff": "2027-01-03",
+    "cycle_day": 76,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 127.70677262093292,
+     "response_R1_only": 127.90584794630051,
+     "response": 129.9016924831775
+    },
+    "unsubmitted": {
+     "no_response": 70.32674693213971,
+     "response": 68.44053103703504
+    },
+    "rescued_by_R2": 1.9958445368769873
+   },
+   {
+    "cutoff": "2027-01-10",
+    "cycle_day": 83,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 164.14689462607734,
+     "response_R1_only": 164.40277452802084,
+     "response": 167.31896477544808
+    },
+    "unsubmitted": {
+     "no_response": 33.886624926995296,
+     "response": 31.023258744764462
+    },
+    "rescued_by_R2": 2.916190247427238
+   },
+   {
+    "cutoff": "2027-01-17",
+    "cycle_day": 90,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 183.79531805673923,
+     "response_R1_only": 184.08182684552358,
+     "response": 187.39917037271024
+    },
+    "unsubmitted": {
+     "no_response": 14.238201496333403,
+     "response": 10.943053147502297
+    },
+    "rescued_by_R2": 3.317343527186665
+   },
+   {
+    "cutoff": "2027-01-24",
+    "cycle_day": 97,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 189.9114346160368,
+     "response_R1_only": 190.20747749505804,
+     "response": 193.5248210222447
+    },
+    "unsubmitted": {
+     "no_response": 8.12208493703585,
+     "response": 4.817402497967834
+    },
+    "rescued_by_R2": 3.317343527186665
+   },
+   {
+    "cutoff": "2027-01-31",
+    "cycle_day": 104,
+    "review_done": 211.0,
+    "pending": 0.0,
+    "approve": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "issue": {
+     "no_response": 198.03351955307264,
+     "response": 198.34222352021254
+    },
+    "submit": {
+     "no_response": 191.12618719239669,
+     "response_R1_only": 191.42412368488428,
+     "response": 194.74146721207094
+    },
+    "unsubmitted": {
+     "no_response": 6.907332360675952,
+     "response": 3.600756308141598
+    },
+    "rescued_by_R2": 3.317343527186665
+   }
+  ],
+  "next_week": {
+   "cutoff": "2026-12-06",
+   "review_progress_pct": 50.0,
+   "new_reviews": 16.0,
+   "R1": {
+    "expect": [
+     {
+      "measure": "새로 검토를 끝낸 건 수",
+      "unit": "건",
+      "no_response": 16.0,
+      "response": 16.0,
+      "sd": null,
+      "note": "대응과 무관(검토 일정에 따라)"
+     },
+     {
+      "measure": "새로 검토한 건의 승인 건수",
+      "unit": "건",
+      "no_response": 15.016759776536313,
+      "response": 15.171111760106267,
+      "sd": 0.9606339781097062,
+      "note": "이항 분산의 표준편차(두 기대값 중 큰 쪽)"
+     },
+     {
+      "measure": "새로 검토한 건의 승인율",
+      "unit": "%",
+      "no_response": 93.85474860335195,
+      "response": 94.81944850066417,
+      "sd": 6.003962363185663,
+      "note": "n이 작아 표준오차가 크다"
+     },
+     {
+      "measure": "승인 누적",
+      "unit": "건",
+      "no_response": 183.0167597765363,
+      "response": 183.17111176010627,
+      "sd": 0.9606339781097062,
+      "note": "기준일 승인 누적 + 새 승인"
+     },
+     {
+      "measure": "승인율 누적(승인 ÷ 검토 완료)",
+      "unit": "%",
+      "no_response": 93.85474860335195,
+      "response": 93.93390346672118,
+      "sd": null,
+      "note": "두 값의 차가 작아 눈에 띄지 않는다"
+     }
+    ],
+    "diff_count": 0.1543519835699545,
+    "sd": 0.9606339781097062,
+    "diff_in_sd": 0.16067720597774568,
+    "sd_multiple": 2.0,
+    "distinguishable": false,
+    "target_subset": {
+     "pending": 32,
+     "recorded": 0,
+     "requested": 0,
+     "note": "검토 대기 건에는 보완 요청 여부가 기록돼 있지 않아 대응 대상(보완 요청 건)을 세지 못한다"
+    }
+   }
+  },
+  "leading": [
+   {
+    "id": "L1",
+    "indicator": "승인 누적(대상 규모)",
+    "unit": "건",
+    "no_response": 183.0167597765363,
+    "response": 183.17111176010627,
+    "why": "I2의 대상은 승인 학생 전원이다 — 대상이 계획대로 늘어나는지 본다. 두 기대값의 차는 I1의 몫이다",
+    "first_discriminating": null,
+    "visible_next_week": true
+   },
+   {
+    "id": "L2",
+    "indicator": "입학허가서 발급 누적",
+    "unit": "건",
+    "no_response": 0.0,
+    "response": 0.0,
+    "why": "체크리스트와 마감일은 입학허가서와 함께 나간다 — 발급 시작(12-08)이 일정대로인지 본다. 다음 주(12-06)에는 두 쪽 모두 0건이 정상이다",
+    "first_discriminating": "2026-12-13",
+    "visible_next_week": false
+   },
+   {
+    "id": "L3",
+    "indicator": "제출 누적",
+    "unit": "건",
+    "no_response": 0.0,
+    "response": 0.0,
+    "why": "발급 뒤 제출이 시작하는 시점. 다음 주에는 두 쪽 모두 0건이 정상이다",
+    "first_discriminating": "2026-12-13",
+    "visible_next_week": false
+   },
+   {
+    "id": "L4",
+    "indicator": "미제출 잔여(발급 누적 − 제출 누적)",
+    "unit": "건",
+    "no_response": 0.0,
+    "response": 0.0,
+    "why": "개별 안내(12-22)가 미제출을 줄이는지 가장 직접 본다 — 12-22 뒤 첫 주 배치부터 두 기대값이 갈린다",
+    "first_discriminating": "2026-12-27",
+    "visible_next_week": false
+   }
+  ],
+  "responses": [
+   {
+    "id": "R1",
+    "issue": "I1",
+    "stage": "approve_rate",
+    "what": "보완 요청이 나간 건을 협정교 담당자에게 누락 서류 목록과 함께 한 번에 다시 안내하고, 회신 기한을 12-04로 둔다",
+    "to_whom": "검토 대기 32건 중 보완 요청 건",
+    "where": "협정교 담당자 메일",
+    "who": "인바운드 담당",
+    "start": "2026-11-30",
+    "end": "2026-12-04",
+    "assumption": {
+     "id": "R1",
+     "kind": "recover_share",
+     "value": 0.5,
+     "text": "낮아진 승인율의 절반을 되찾는다",
+     "why": "근거 없는 사람의 가정 — 보완 요청 건이 회신하면 승인되고 나머지는 그대로라고 본 가장 단순한 값. 대상 건수는 데이터에 없다(보완 요청 여부가 검토 대기에는 비어 있음)",
+     "owner": "사람이 정함(가정)"
+    },
+    "effect": 0.29837760204191,
+    "next_week": {
+     "cutoff": "2026-12-06",
+     "visible": true,
+     "expect": [
+      {
+       "measure": "새로 검토를 끝낸 건 수",
+       "unit": "건",
+       "no_response": 16.0,
+       "response": 16.0,
+       "sd": null,
+       "note": "대응과 무관(검토 일정에 따라)"
+      },
+      {
+       "measure": "새로 검토한 건의 승인 건수",
+       "unit": "건",
+       "no_response": 15.016759776536313,
+       "response": 15.171111760106267,
+       "sd": 0.9606339781097062,
+       "note": "이항 분산의 표준편차(두 기대값 중 큰 쪽)"
+      },
+      {
+       "measure": "새로 검토한 건의 승인율",
+       "unit": "%",
+       "no_response": 93.85474860335195,
+       "response": 94.81944850066417,
+       "sd": 6.003962363185663,
+       "note": "n이 작아 표준오차가 크다"
+      },
+      {
+       "measure": "승인 누적",
+       "unit": "건",
+       "no_response": 183.0167597765363,
+       "response": 183.17111176010627,
+       "sd": 0.9606339781097062,
+       "note": "기준일 승인 누적 + 새 승인"
+      },
+      {
+       "measure": "승인율 누적(승인 ÷ 검토 완료)",
+       "unit": "%",
+       "no_response": 93.85474860335195,
+       "response": 93.93390346672118,
+       "sd": null,
+       "note": "두 값의 차가 작아 눈에 띄지 않는다"
+      }
+     ],
+     "distinguishable": false,
+     "note": "대상 건을 세지 못하고 차이가 표준편차보다 작아, 다음 주 값만으로는 대응 여부를 가르지 못한다. 검토가 끝나는 12-13 이후 배치에서 승인 누적을 다시 본다(차이는 그래도 한 건 안팎)"
+    },
+    "observable_from": "2026-12-06"
+   },
+   {
+    "id": "R2",
+    "issue": "I2",
+    "stage": "submit_rate",
+    "what": "입학허가서와 함께 비자 서류 체크리스트와 마감일을 보내고, 12-22에 미제출자에게 개별 안내한다",
+    "to_whom": "승인 학생 전원",
+    "where": "학생 메일 (협정교 담당자 참조)",
+    "who": "인바운드 담당",
+    "start": "2026-12-08",
+    "end": "2027-01-15",
+    "follow_up": "2026-12-22",
+    "assumption": {
+     "id": "R2",
+     "kind": "reduce_share",
+     "value": 0.5,
+     "text": "평소 미제출의 절반을 줄인다",
+     "why": "근거 없는 사람의 가정 — 지난 주기에 안내 메일의 효과를 잰 적이 없다(시점을 아는 사람이 없다). 필요한 몫(스냅샷 plan.needed)과 견주어 본다",
+     "owner": "사람이 정함(가정)"
+    },
+    "effect": 3.317343527186665,
+    "next_week": {
+     "cutoff": "2026-12-06",
+     "visible": false,
+     "expect": null,
+     "distinguishable": false,
+     "note": "다음 주(12-06)에는 입학허가서 발급도 제출도 0건이라 효과가 관측되지 않는다. 앞선 지표(leading)로 대신 본다"
+    },
+    "observable_from": "2026-12-27"
+   }
+  ],
+  "criteria": {
+   "file": "records/plan/2026-11-30.json",
+   "id": "PLAN-2026-11-30",
+   "sha256": "e24ceaa4dd891427713d83737339d85d87d0d3b4813d0eb95211c6c3810e3c37",
+   "source": "사람이 정함",
+   "source_note": "성공 기준 값은 담당자가 정했다. 학교가 정한 값이 아니고 데이터에서 구한 값도 아니다. 아래 «예상»은 등록할 때 파이프라인(pipeline/plan.py)이 센 값을 옮겨 적은 것이다.",
+   "registered": {
+    "data_cutoff": "2026-11-29",
+    "worked_on": "2026-12-12",
+    "note": "정한 날은 데이터 기준일(2026-11-29)이고 실제 작업일은 2026-12-12이다. 대응 시작(I1 2026-11-30) 전에 정한 것으로 등록한다 — 기준은 데이터 기준일 이후 데이터를 보고 정하지 않았다."
+   },
+   "review": {
+    "batch_from": "2026-11-30",
+    "batch_to": "2027-01-17",
+    "judge_at": "2027-01-17",
+    "rule": "다음 주기 배치(11-30~01-17)가 들어오면 두 기준을 함께 판정한다. 데이터 기준일이 01-17에 닿기 전에는 판정하지 않는다."
+   },
+   "immutable": "이 파일을 넣은 커밋 뒤에는 바꿀 수 없다 — 내용 해시(sha256) · git HEAD와의 일치 · 커밋 훅(.git/hooks/pre-commit)으로 막는다. 바꿔야 하면 새 파일(새 시작일 이름)로 등록한다.",
+   "state": "pending",
+   "items": [
+    {
+     "id": "C1",
+     "response": "R1",
+     "issue": "I1",
+     "measure": "새로 검토한 건의 승인율",
+     "unit": "%",
+     "op": "ge",
+     "value": 94.5,
+     "definition": "12-13까지(11-30~12-13) 검토 대기 32건 가운데 새로 검토를 끝낸 건의 승인 ÷ 검토 완료. 누적 건수는 정수라 두 예상이 갈리지 않아 비율로 본다",
+     "window": {
+      "after": "2026-11-29",
+      "to": "2026-12-13"
+     },
+     "at": null,
+     "expectation": {
+      "registered": {
+       "no_response": 93.85,
+       "response": 94.82
+      },
+      "now": {
+       "no_response": 93.85474860335195,
+       "response": 94.81944850066417
+      },
+      "basis": "무대응 = 이번 주기 승인율(승인 ÷ 검토 완료), 대응 = 거기에 낮아진 승인율의 절반(되찾는 몫 0.5)을 더한 값",
+      "matches_now": true
+     },
+     "between": {
+      "ok": true,
+      "position_pct": 67.01030927835119,
+      "low": 93.85,
+      "high": 94.82
+     },
+     "source": "사람이 정함",
+     "observed": null,
+     "result": null,
+     "integer": {
+      "n": 32,
+      "min_approved": 31,
+      "pass_probability": {
+       "no_response": 0.40671864853407125,
+       "response": 0.50094465549776
+      },
+      "note": "검토 대기 32건이 모두 12-13까지 검토되면 31건 이상 승인돼야 기준 이상이다. 이항 분산으로 센 확률이다(건마다 독립이라는 가정)"
+     }
+    },
+    {
+     "id": "C2",
+     "response": "R2",
+     "issue": "I2",
+     "measure": "비자 서류 제출 누적",
+     "unit": "건",
+     "op": "ge",
+     "value": 186,
+     "definition": "2027-01-17까지 비자 서류 제출 누적(주기 전체) 186건 이상",
+     "window": null,
+     "at": "2027-01-17",
+     "expectation": {
+      "registered": {
+       "no_response": 183.8,
+       "response": 187.4
+      },
+      "now": {
+       "no_response": 183.79531805673923,
+       "response": 187.39917037271024
+      },
+      "basis": "무대응 = 평소 제출 곡선 × 무대응 승인 비, 대응 = I1 승인 비 + 12-22 개별 안내로 돌아선 제출(줄이는 몫 0.5)",
+      "matches_now": true
+     },
+     "between": {
+      "ok": true,
+      "position_pct": 61.111111111110894,
+      "low": 183.8,
+      "high": 187.4
+     },
+     "source": "사람이 정함",
+     "observed": null,
+     "result": null,
+     "integer": null
+    }
+   ],
+   "overall": null,
+   "sentences": [
+    {
+     "text": "성공 기준은 담당자가 정했다 — 정한 날 2026-11-29(데이터 기준일), 실제 작업일 2026-12-12. 대응 시작 전에 등록했고 등록한 커밋 뒤에는 바꿀 수 없다",
+     "source": "human"
+    },
+    {
+     "text": "I1 기준 94.5% 이상은 두 예상(93.85% · 94.82%) 사이에 온다. 다만 32건 가운데 31건 이상 승인돼야 넘는 기준이라 대응하지 않아도 넘길 확률이 41%, 대응하면 50%다",
+     "source": "auto"
+    },
+    {
+     "text": "I2 기준 186건 이상은 두 예상(183.80건 · 187.40건) 사이에 온다",
+     "source": "auto"
+    },
+    {
+     "text": "판정은 데이터 기준일이 2027-01-17에 닿은 배치(2026-11-30~2027-01-17)에서 두 기준을 함께 한다. 지금은 판정 전이다",
+     "source": "human"
+    }
+   ]
+  },
+  "path": [
+   {
+    "key": "start",
+    "label": "지금 흐름이 이어지면",
+    "final": 191.40915886379733,
+    "gap": 3.5908411362026698
+   },
+   {
+    "key": "R1",
+    "label": "I1(승인율) 뒤",
+    "final": 191.70753646583924,
+    "gap": 3.2924635341607598
+   },
+   {
+    "key": "R2",
+    "label": "I2(비자 서류 제출 비율) 뒤 = 대응하면",
+    "final": 195.0248799930259,
+    "gap": -0.024879993025905378
+   }
+  ],
+  "range": {
+   "low": 193.06524903611614,
+   "high": 196.98967413248462,
+   "text": "되찾는 몫 · 줄이는 몫을 민감도 표의 값으로 흔들었을 때 최소~최대(참고)"
+  },
+  "headline": {
+   "answer": {
+    "code": "reach",
+    "label": "이번 주 무엇을 하면 목표와의 차이가 얼마나 줄어드나",
+    "text": "대응 둘을 하면 목표 195명과의 차이는 3.6명에서 0.0명(목표 이상)으로 줄고 최종은 195.0명다 — 사람이 정한 가정(되찾는 몫 50% · 줄이는 몫 50%)이 맞을 때이고, 가정을 흔들면 193.1~197.0명",
+    "source": "auto"
+   },
+   "what": {
+    "label": "무엇을",
+    "text": "I1 보완 요청이 나간 건을 협정교 담당자에게 누락 서류 목록과 함께 한 번에 다시 안내하고, 회신 기한을 12-04로 둔다 / I2 입학허가서와 함께 비자 서류 체크리스트와 마감일을 보내고, 12-22에 미제출자에게 개별 안내한다",
+    "source": "human"
+   },
+   "who": {
+    "label": "누가",
+    "text": "인바운드 담당(I1 2026-11-30~2026-12-04) · 인바운드 담당(I2 2026-12-08~2027-01-15)",
+    "source": "human"
+   },
+   "when": {
+    "label": "기준",
+    "text": "출발점은 무대응 전망(지금 흐름이 이어지면) 191.4명이고 그 위에 I1 → I2 순서로 더했다. 효과는 가정에 몫을 곱한 값이며 데이터에서 잰 값이 아니다",
+    "source": "auto"
+   }
+  },
+  "sentences": [
+   {
+    "text": "무대응(지금 흐름이 이어지면) 최종 191.4명 → 대응 I1 +0.3명 → 대응 I2 +3.3명 → 대응하면 최종 195.0명 (목표 195명과의 차이 ±0.0명)",
+    "source": "auto"
+   },
+   {
+    "text": "I1과 I2를 따로 센 효과의 합(+3.6명)과 차례로 센 합(+3.6명)은 같지 않다 — 차이(교차항) 0.0명는 더하지 않는다",
+    "source": "auto"
+   },
+   {
+    "text": "목표 195명에 닿으려면 I2가 평소 미제출의 49.6% 이상(I1이 가정대로일 때), I1 없이는 54.2% 이상을 줄여야 한다 — 가정은 50%",
+    "source": "auto"
+   },
+   {
+    "text": "대응 효과는 사람이 정한 가정(되찾는 몫 50% · 줄이는 몫 50%)에서 나온다. 데이터에서 잰 값이 아니다",
+    "source": "auto"
+   },
+   {
+    "text": "다음 주 배치(2026-12-06): I1의 승인 누적은 대응 안 할 때 183.0건 · 할 때 183.2건 — 차이 0.2건은 표준편차 1.0건 안이라 구분되지 않는다",
+    "source": "auto"
+   },
+   {
+    "text": "I2는 다음 주에 관측되지 않는다. 미제출 잔여가 갈리는 첫 배치는 2026-12-27(2026-12-22 개별 안내 뒤)",
+    "source": "auto"
+   }
+  ],
+  "limits": [
+   "대응 효과는 가정(몫)을 곱한 값이다 — 데이터에서 잰 효과가 아니다(과거 안내 메일 시점을 아는 사람이 없다)",
+   "I1의 대상(보완 요청 건)을 검토 대기 건에서 세지 못해 몫을 검토 대기 전체에 적용했다 — 대상이 일부면 효과는 상한에 가깝다",
+   "I2로 돌아선 제출은 개별 안내 뒤 마감까지 평소 제출 증가분에 비례해 쌓인다고 두었다 — 시점은 가정이다",
+   "성공 기준은 사람이 정해 사전 등록 파일(records/plan/)에 적은 값을 옮긴 것이다 — 이 계산이 정하지 않는다"
+  ]
+ },
  "quality": {
   "tables": [
    {
@@ -11676,5 +13830,5 @@
    ]
   }
  },
- "run_seconds": 1.42
+ "run_seconds": 1.52
 }

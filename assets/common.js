@@ -18,7 +18,8 @@
   EA.PAGES = [
     { group: "전망", items: [
       { id: "pace", href: "pace.html", label: "목표 페이스", icon: "target" },
-      { id: "schedule", href: "schedule.html", label: "일정과 영향", icon: "run" } ] },
+      { id: "schedule", href: "schedule.html", label: "일정과 영향", icon: "run" },
+      { id: "plan", href: "plan.html", label: "이슈와 대응안", icon: "flask" } ] },
     { group: "보기", items: [
       { id: "index", href: "index.html", label: "개요", icon: "grid" },
       { id: "change", href: "change.html", label: "변화 판정", icon: "scale" },

@@ -1,9 +1,9 @@
 {
  "cycle": "monthly",
- "snapshot_generated_at": "2026-12-12T15:47:33+09:00",
+ "snapshot_generated_at": "2026-12-12T16:34:18+09:00",
  "period": "2026-10",
  "verifier": "tools/verify_exchange.py",
- "checked": 1613,
+ "checked": 1616,
  "mismatches": 0,
  "skipped": 0,
  "ok": true,
@@ -28,8 +28,16 @@
    "checked": 32,
    "mismatches": 0
   },
+  "issues": {
+   "checked": 2,
+   "mismatches": 0
+  },
   "kpi": {
    "checked": 667,
+   "mismatches": 0
+  },
+  "plan": {
+   "checked": 1,
    "mismatches": 0
   },
   "sample_size": {
@@ -15657,6 +15665,36 @@
    "field": "일정 영향을 돌리지 않는 주기는 schedule 이 비어 있음",
    "snapshot": null,
    "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "issues",
+   "metric": null,
+   "field": "이슈 후보를 돌린 스냅샷 = rules/plan.yaml 의 plan_cycles",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "plan",
+   "metric": null,
+   "field": "대응 효과를 돌린 스냅샷 = 이슈 + 일정 영향이 있는 주기",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "issues",
+   "metric": null,
+   "field": "이슈 후보를 돌리지 않는 주기는 issues · plan 이 비어 있음",
+   "snapshot": [
+    null,
+    null
+   ],
+   "hand_sql": [
+    null,
+    null
+   ],
    "ok": true
   }
  ]

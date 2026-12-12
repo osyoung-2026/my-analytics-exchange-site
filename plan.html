@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이슈와 대응안</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+<style>
+/* 이 페이지에서만 쓰는 모양 — 색 · 간격은 assets/style.css 의 변수만 쓴다(디자인 체계는 고치지 않는다) */
+.rcards { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+.rcard { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4) var(--s5); }
+.rcard__top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2); flex-wrap: wrap; }
+.rcard__name { font-size: 14.5px; font-weight: 650; }
+.rcard__when { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.rcard__eff { display: flex; justify-content: space-between; gap: var(--s3); border-top: 1px solid var(--line); padding-top: var(--s3); font-size: 12.5px; color: var(--ink-2); }
+.rcard__eff b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.kv { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.kv th { text-align: left; width: 74px; vertical-align: baseline; font-weight: 600; color: var(--ink-3); font-size: 11.5px; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+.kv td { padding: 4px 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+.kv tr:first-child th, .kv tr:first-child td { border-top: 0; }
+.assume { border: 1px solid var(--accent); background: var(--accent-wash); border-radius: var(--r-sm); padding: var(--s2) var(--s3); font-size: 12.5px; }
+.assume small { display: block; color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+.sens { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sens th { font-weight: 600; color: var(--ink-3); font-size: 11.5px; padding: 4px 8px; text-align: right; }
+.sens th:first-child { text-align: left; }
+.sens td { text-align: right; padding: 5px 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sens td:first-child { text-align: left; color: var(--ink-2); }
+.sens td.is-hit { background: var(--accent-wash); font-weight: 650; }
+.sens td.is-assumed { outline: 2px solid var(--accent); outline-offset: -2px; }
+.crit { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.crit th { text-align: left; font-weight: 600; color: var(--ink-3); font-size: 11.5px; padding: 4px 8px 4px 0; }
+.crit td { padding: 8px 8px 8px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.crit td.num, .crit th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scale { position: relative; height: 26px; min-width: 190px; }
+.scale__track { position: absolute; left: 0; right: 0; top: 12px; height: 2px; background: var(--line); }
+.scale__dot { position: absolute; top: 7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink-2); background: var(--surface); }
+.scale__dot--resp { border-color: var(--accent); background: var(--accent); }
+.scale__mark { position: absolute; top: 2px; bottom: 2px; width: 0; border-left: 2px solid var(--ink); }
+.scale__lab { position: absolute; top: -10px; font-size: 10.5px; color: var(--ink-3); transform: translateX(-50%); white-space: nowrap; }
+.reg { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--s3); }
+.reg__cell { border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s3); font-size: 12.5px; }
+.reg__cell span { display: block; color: var(--ink-3); font-size: 11px; margin-bottom: 2px; }
+.reg__cell b { font-variant-numeric: tabular-nums; word-break: break-all; }
+@media (max-width: 720px) { .rcards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+// 이슈와 대응안 — 스냅샷의 issues(SCHEMA.md 12) · plan(13)만 읽습니다. 화면은 다시 세지 않고 문장도 고치지 않습니다.
+//   · 숫자 자리는 data-sc="스냅샷 경로"(data-d 소수 자릿수 · data-s 부호), 문장 자리는 data-sct="스냅샷 경로" 를 달아 둡니다.
+//   · 문장마다 출처 꼬리표 — 자동 계산(pipeline/issues.py · plan.py) · 사람이 정함(rules/plan.yaml · records/plan/…).
+//   · 성공 기준의 값 · 예상 · 등록한 날은 사전 등록 파일(records/plan/2026-11-30.json)에서 스냅샷이 옮긴 것이고 화면은 고치지 않습니다.
+EA.boot({ id: "plan", title: "이슈와 대응안", group: "전망" }, (v) => {
+  const U = EA.ui, F = EA.fmt, M = v.meta, esc = EA.esc, C = EA.charts;
+  const P = v.raw.plan, I = v.raw.issues;
+  if (!P || !P.ok || !I || !I.ok) {
+    EA.html("#ea-page", `<section class="card">${U.emptyState({
+      title: P || I ? "이 기준일에는 이슈와 대응안을 계산하지 않았습니다" : "이슈와 대응안은 주간 스냅샷에만 있습니다",
+      body: P || I ? `${esc((P && P.why) || (I && I.why) || "")} — <code>rules/plan.yaml</code>` :
+        `월간 스냅샷은 <code>issues</code> · <code>plan</code> 절이 비어 있습니다(<code>rules/plan.yaml</code>의 <code>plan_cycles</code>). <a href="${location.pathname}?period=weekly">주간으로 보기</a>` })}</section>`);
+    return;
+  }
+
+  const u = P.unit, T = P.target, H = P.headline, CR = P.criteria;
+  const at = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), v.raw);
+  const pn = (p, d, unit) => `<span class="num" data-sc="${esc(p)}" data-d="${d}">${F.num(at(p), d)}</span>${unit || ""}`;
+  const ps = (p, d, unit) => `<span class="num" data-sc="${esc(p)}" data-d="${d}" data-s="1">${F.signed(at(p), d)}</span>${unit || ""}`;
+  const SRC = {
+    auto: "pipeline/issues.py · plan.py가 clean.duckdb의 값으로 센 값입니다. tools/verify_exchange.py가 손 SQL과 따로 구현한 계산으로 다시 세어 대조했습니다",
+    human: "rules/plan.yaml · records/plan/2026-11-30.json — 담당자가 정한 대응안 · 가정 · 성공 기준입니다. 학교가 정한 값이 아니고 데이터에서 구한 값도 아닙니다",
+  };
+  const tag = (src) => { const k = src === "human" || src === "사람이 정함" ? "human" : "auto"; return `<span class="src src--${k}" title="${esc(SRC[k])}">${esc(k === "human" ? "사람이 정함" : "자동 계산")}</span>`; };
+  const ln = (p, src) => `<p class="line"><span class="line__t" data-sct="${esc(p)}">${esc(at(p))}</span>${tag(src)}</p>`;
+  const ANS = { reach: ["pass", "목표에 닿는다(가정이 맞으면)"], short: ["run", "목표에 못 미친다"] }[H.answer.code] || ["hold", H.answer.code];
+  const md = (iso) => F.date(iso);
+  const R = P.responses, ST = P.steps;
+  const stage = (k) => I.stages.find((s) => s.key === k);
+
+  /* ---------- 1. 제목 한 줄(답) ---------- */
+  const head = `
+    <section class="card"><div class="card__body answer">
+      <div class="answer__q"><span data-sct="plan.headline.answer.label">${esc(H.answer.label)}</span>${U.statusPill(ANS[0], ANS[1])}</div>
+      <h2 class="answer__title"><span data-sct="plan.headline.answer.text">${esc(H.answer.text)}</span> ${tag(H.answer.source)}</h2>
+      <div class="answer__rows">
+        ${["what", "who", "when"].map((k) => `<div class="answer__row"><div class="answer__label">${esc(H[k].label)}</div><div>${ln(`plan.headline.${k}.text`, H[k].source)}</div></div>`).join("")}
+        <div class="answer__row answer__row--target"><div class="answer__label">목표</div><div><p class="line"><span class="line__t">목표 ${esc(F.num(T.value))}${esc(u)}(${esc(T.kind)} · ${esc(T.decided || "")} 정함)은 주기 최종 누적이다. 대응안 · 가정은 ${esc(F.dateFull(P.as_of))}(데이터 기준일) 기준으로 적었다.</span>${tag("human")}</p></div></div>
+      </div>
+    </div>${U.sourceFooter({ rule: "rules/plan.yaml", snapshot_at: M.snapshot_at, note: `기준일 ${F.dateFull(P.as_of)} · ${P.cycle_id} 주기 · 대응 효과는 가정(몫)을 곱한 값이고 데이터에서 잰 값이 아닙니다` })}</section>`;
+
+  /* ---------- 2. 핵심 숫자 ---------- */
+  const row = (label, html) => `<div><span class="vs__label">${label}</span><b>${html}</b></div>`;
+  const card = (name, src, big, unit, rows) => `<article class="card numcard"><div class="numcard__top"><span class="numcard__name">${name}</span>${tag(src)}</div>
+      <div class="numcard__value">${big}<span class="kpi__unit">${esc(unit)}</span></div><div class="numcard__vs">${rows}</div></article>`;
+  const numStart = card("무대응 전망(지금 흐름이 이어지면)", "auto", pn("plan.start.final", 1), u,
+    row(`목표 ${esc(F.num(T.value))}${esc(u)}과의 차이`, pn("plan.path.0.gap", 1, esc(u))) + row("승인(승인율 " + F.num(P.start.approve_rate_pct, 1) + "%)", pn("plan.start.approve", 1, "건")));
+  const numI1 = card("I1 승인율 — 서류 보완 안내", "auto", ps("plan.steps.0.effect", 1), u,
+    row("되찾는 몫(가정)", pn("plan.assumptions.0.value", 2)) + row("I1만 했을 때 · 뒤 최종", `${ps("plan.alone.R1", 1)} · ${pn("plan.steps.0.final_after", 1, esc(u))}`));
+  const numI2 = card("I2 비자 서류 제출 비율 — 체크리스트 · 개별 안내", "auto", ps("plan.steps.1.effect", 1), u,
+    row("줄이는 몫(가정)", pn("plan.assumptions.1.value", 2)) + row("I2만 했을 때(무대응 승인 위)", ps("plan.alone.R2", 1, esc(u))));
+  const numEnd = card("대응하면 최종", "auto", pn("plan.final_with.final", 1), u,
+    row("목표와의 차이", ps("plan.final_with.vs_target", 1, esc(u))) + row("가정을 흔든 범위(참고)", `${pn("plan.range.low", 1)}~${pn("plan.range.high", 1, esc(u))}`) + row("I1 · I2 교차항(더하지 않음)", ps("plan.alone.cross", 2, esc(u))));
+  const chartCard = U.chartCard({ id: "c-gap", title: "목표와의 차이가 줄어드는 길", subtitle: "무대응 전망에서 대응 I1 → I2를 차례로 더했을 때 목표까지 남는 인원입니다(0이면 목표에 닿음). 효과는 사람이 정한 가정을 곱한 값입니다",
+    legend: [{ label: "목표까지 남는 인원", kind: "bar", color: "var(--series-1)" }], size: "md", aside: `<div style="display:flex;gap:6px">${tag("auto")}${tag("human")}</div>`,
+    source: { rule: "rules/plan.yaml", snapshot_at: M.snapshot_at, note: "무대응 = 목표 페이스의 «지금 흐름이 이어지면»" } });
+
+  /* ---------- 3. 이슈 후보 ---------- */
+  const whereOf = (s) => (s.dims || []).map((dm, di) => {
+    const si = I.stages.findIndex((x) => x.key === s.key);
+    const names = s.key === "approve_rate" ? dm.top.slice(0, 2) : dm.groups.slice(0, 2).map((g) => g.name);
+    const vals = names.map((n) => { const gi = dm.groups.findIndex((g) => g.name === n); const g = dm.groups[gi];
+      const p = `issues.stages.${si}.dims.${di}.groups.${gi}`;
+      return s.key === "approve_rate" ? `${esc(n)} ${ps(p + ".effect", 1)}` : s.key === "submit_rate" ? `${esc(n)} ${pn(p + ".expected_missing_now", 1)}` : `${esc(n)} 대기 ${pn(p + ".pending", 0)}`; });
+    return `<div>${esc(dm.label)}: ${vals.join(" · ")}</div>`;
+  }).join("");
+  const issueCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">이슈 후보 — 영향이 큰 순서</h3><p class="card__sub">기준선(평소대로 가면 ${pn("issues.baseline.final", 1, esc(u))}) 대비, 이번 주기 값이 주기 끝까지 이어지면 최종 인원이 몇 명 달라지나. 관측 전 단계는 지난 주기 최소~최대 범위만(근거 약함), 곱으로 이어진 단계의 영향은 더하지 않습니다</p></div>${tag("auto")}</div>
+      <div class="card__body"><div id="t-issue"></div>
+        <ul class="notes-list" style="margin-top:var(--s3)">${I.sentences.slice(1).map((_, i) => `<li><span class="line__t" data-sct="issues.sentences.${i + 1}.text">${esc(I.sentences[i + 1].text)}</span>${tag(I.sentences[i + 1].source)}</li>`).join("")}
+          ${I.overlaps.map((o, i) => `<li><span class="line__t" data-sct="issues.overlaps.${i}.text">${esc(o.text)}</span>${tag("auto")}</li>`).join("")}</ul></div>
+      ${U.sourceFooter({ rule: "rules/plan.yaml", snapshot_at: M.snapshot_at, note: "6주 판정은 가장 가까운 지표를 붙인 것으로 같은 측정이 아닙니다(주 단위 비율 대 주기 누적 인원)" })}
+    </section>`;
+
+  /* ---------- 4. 대응 둘 ---------- */
+  const rCards = R.map((r, i) => {
+    const a = r.assumption, nw = r.next_week;
+    return `<article class="card rcard" data-r="${esc(r.id)}">
+      <div class="rcard__top"><div><div class="rcard__name">${esc(r.id)} · ${esc(I.stages.find((s) => s.key === r.stage).name)}${tag("human")}</div>
+        <div class="rcard__when">${esc(F.dateFull(r.start))} ~ ${esc(F.dateFull(r.end))}${r.follow_up ? ` · 개별 안내 ${esc(F.dateFull(r.follow_up))}` : ""}</div></div>
+        <div>${U.statusPill(nw.visible ? "hold" : "off", nw.visible ? "다음 주 값으로는 가르기 어려움" : "다음 주에는 관측되지 않음", nw.note)}</div></div>
+      <table class="kv"><tbody>
+        <tr><th>무엇을</th><td><span class="line__t" data-sct="plan.responses.${i}.what">${esc(r.what)}</span></td></tr>
+        <tr><th>누구에게</th><td>${esc(r.to_whom)}</td></tr>
+        <tr><th>채널</th><td>${esc(r.where)}</td></tr>
+        <tr><th>담당 · 기간</th><td>${esc(r.who)} · ${esc(md(r.start))}~${esc(md(r.end))}</td></tr>
+      </tbody></table>
+      <div class="assume"><b>가정</b> <span data-sct="plan.responses.${i}.assumption.text">${esc(a.text)}</span> ${tag("human")}<small>${esc(a.why)}</small></div>
+      <div class="rcard__eff"><span>무대응 위에 더하는 효과 ${tag("auto")}</span><b>${ps(`plan.steps.${i}.effect`, 1, esc(u))} → 최종 ${pn(`plan.steps.${i}.final_after`, 1, esc(u))}</b></div>
+    </article>`;
+  }).join("");
+
+  /* ---------- 5. 가정에 따른 범위 ---------- */
+  const SN = P.sensitivity, s1 = P.assumptions[0].value, s2 = P.assumptions[1].value;
+  const sens = `<table class="sens"><thead><tr><th>I1 되찾는 몫 ╲ I2 줄이는 몫</th>${SN.reduce_shares.map((b) => `<th>${esc(F.num(b * 100, 0))}%</th>`).join("")}</tr></thead><tbody>
+      ${SN.grid.map((g, gi) => `<tr><td>${esc(F.num(g.recover_share * 100, 0))}%${g.within_cap ? "" : " (승인 상한 초과)"}</td>${g.cells.map((c, ci) => `<td class="${c.vs_target >= 0 ? "is-hit" : ""}${g.recover_share === s1 && c.reduce_share === s2 ? " is-assumed" : ""}">${pn(`plan.sensitivity.grid.${gi}.cells.${ci}.final`, 1)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const needCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">가정에 따른 범위</h3><p class="card__sub">몫을 흔들었을 때 최종 인원(${esc(u)}). 굵은 칸은 목표 ${esc(F.num(T.value))}${esc(u)} 이상, 테두리 칸은 담당자가 정한 가정입니다. 범위 ${pn("plan.range.low", 1)}~${pn("plan.range.high", 1, esc(u))}는 참고입니다</p></div>${tag("auto")}</div>
+      <div class="card__body">${sens}
+        <ul class="notes-list" style="margin-top:var(--s3)">
+          ${[2, 3].map((i) => `<li><span class="line__t" data-sct="plan.sentences.${i}.text">${esc(P.sentences[i].text)}</span>${tag(P.sentences[i].source)}</li>`).join("")}
+          <li><span class="line__t">필요한 몫: I2 ${pn("plan.needed.reduce_share_with_R1", 3)}(I1이 가정대로일 때) · ${pn("plan.needed.reduce_share_without_R1", 3)}(I1 없이), I1 ${pn("plan.needed.recover_share_given_R2", 3)}(I2가 가정대로일 때) — 1을 넘으면 그 대응만으로는 닿지 못한다</span>${tag("auto")}</li></ul></div>
+      ${U.sourceFooter({ rule: "rules/plan.yaml", snapshot_at: M.snapshot_at, note: "몫은 근거 없는 사람의 가정입니다. 이 환경에는 과거 대응의 효과를 잰 자료가 없습니다" })}
+    </section>`;
+
+  /* ---------- 6. 성공 기준 · 등록한 날 ---------- */
+  let critCard = `<section class="card"><div class="card__head"><div><h3 class="card__title">성공 기준</h3></div></div><div class="card__body"><p class="line"><span class="line__t">성공 기준이 아직 등록되지 않았습니다(<code>records/plan/</code>).</span></p></div></section>`;
+  if (CR) {
+    const pill = CR.state === "judged" ? U.statusPill("pass", "판정함") : U.statusPill("hold", "판정 전", `데이터 기준일이 ${CR.review.judge_at}에 닿는 배치에서 판정`);
+    const sc = (it, i) => {
+      const b = it.between, pos = Math.max(0, Math.min(100, b.position_pct));
+      return `<div class="scale" role="img" aria-label="기준이 두 예상 사이 ${esc(F.num(b.position_pct, 0))}% 지점">
+        <span class="scale__track"></span><span class="scale__dot" style="left:0" title="대응하지 않을 때"></span><span class="scale__dot scale__dot--resp" style="left:100%" title="대응할 때"></span>
+        <span class="scale__mark" style="left:${pos}%" title="기준 ${esc(String(it.value))}${esc(it.unit)}"></span><span class="scale__lab" style="left:${pos}%">기준</span></div>`;
+    };
+    const rows = CR.items.map((it, i) => {
+      const p = `plan.criteria.items.${i}`;
+      const dd = it.unit === "%" ? 2 : 2;
+      const ig = it.integer ? `<div class="cell-sub">${esc(it.integer.note)} 기준을 넘길 확률: 대응하지 않을 때 ${pn(p + ".integer.pass_probability.no_response", 2)} · 대응할 때 ${pn(p + ".integer.pass_probability.response", 2)}</div>` : `<div class="cell-sub">관측값의 흔들림을 모형으로 세지 않았다(건수 기준)</div>`;
+      return `<tr><td><b>${esc(it.id)} · ${esc(it.response)} · ${esc(it.measure)}</b><div class="cell-sub">${esc(it.definition)}</div>${ig}</td>
+        <td class="num">${pn(p + ".expectation.registered.no_response", dd)}${esc(it.unit)}</td>
+        <td class="num"><b>${pn(p + ".value", it.unit === "%" ? 1 : 0)}${esc(it.unit)} 이상</b><div class="cell-sub">${tag("human")}</div></td>
+        <td class="num">${pn(p + ".expectation.registered.response", dd)}${esc(it.unit)}</td>
+        <td>${sc(it, i)}<div class="cell-sub">${it.between.ok ? U.statusPill("pass", "두 예상 사이") : U.statusPill("warn", "두 예상 밖")} ${esc(F.num(it.between.position_pct, 0))}% 지점 · 지금 계산 ${it.expectation.matches_now ? "= 등록값" : "≠ 등록값"}</div></td></tr>`;
+    }).join("");
+    critCard = `<section class="card">
+      <div class="card__head"><div><h3 class="card__title">성공 기준 — 사전 등록</h3><p class="card__sub">기준이 «대응하지 않을 때»와 «대응할 때» 예상 사이에 오는지. 값은 담당자가 정했고 이 화면은 고치지 않습니다. 판정은 데이터 기준일이 ${esc(F.dateFull(CR.review.judge_at))}에 닿은 배치(${esc(md(CR.review.batch_from))}~${esc(md(CR.review.batch_to))})에서 두 기준을 함께 합니다</p></div><div style="display:flex;gap:6px">${pill}${tag("human")}</div></div>
+      <div class="card__body">
+        <table class="crit"><thead><tr><th>기준</th><th class="num">대응하지 않을 때 예상</th><th class="num">성공 기준</th><th class="num">대응할 때 예상</th><th>기준의 자리</th></tr></thead><tbody>${rows}</tbody></table>
+        <ul class="notes-list" style="margin-top:var(--s3)">${CR.sentences.map((x, i) => `<li><span class="line__t" data-sct="plan.criteria.sentences.${i}.text">${esc(x.text)}</span>${tag(x.source)}</li>`).join("")}</ul>
+        <h4 style="margin:var(--s4) 0 var(--s2);font-size:13px">등록</h4>
+        <div class="reg">
+          <div class="reg__cell"><span>정한 날(데이터 기준일)</span><b>${esc(F.dateFull(CR.registered.data_cutoff))}</b></div>
+          <div class="reg__cell"><span>실제 작업일</span><b>${esc(F.dateFull(CR.registered.worked_on))}</b></div>
+          <div class="reg__cell"><span>출처</span><b>${esc(CR.source)}</b></div>
+          <div class="reg__cell"><span>등록 파일</span><b>${esc(CR.file)}</b></div>
+          <div class="reg__cell"><span>내용 해시(sha256)</span><b title="${esc(CR.sha256)}">${esc(CR.sha256.slice(0, 16))}…</b></div>
+          <div class="reg__cell"><span>상태</span><b>${esc(CR.state === "judged" ? "판정함" : "판정 전")}</b></div>
+        </div>
+        <ul class="notes-list" style="margin-top:var(--s3)"><li><span class="line__t" data-sct="plan.criteria.registered.note">${esc(CR.registered.note)}</span>${tag("human")}</li>
+          <li><span class="line__t" data-sct="plan.criteria.immutable">${esc(CR.immutable)}</span>${tag("human")}</li></ul>
+      </div>
+      ${U.sourceFooter({ rule: CR.file, snapshot_at: M.snapshot_at, note: "등록 파일은 커밋 뒤 바꿀 수 없습니다. 검증기가 해시 · git HEAD · 커밋 훅을 확인합니다" })}
+    </section>`;
+  }
+  const limits = `<section class="card"><div class="card__head"><div><h3 class="card__title">한계</h3><p class="card__sub">이 숫자를 읽을 때 알아 둘 것</p></div></div>
+      <div class="card__body"><ul class="notes-list">${P.limits.map((x, i) => `<li><span class="line__t" data-sct="plan.limits.${i}">${esc(x)}</span>${tag("auto")}</li>`).join("")}${I.limits.map((x, i) => `<li><span class="line__t" data-sct="issues.limits.${i}">${esc(x)}</span>${tag("auto")}</li>`).join("")}</ul></div></section>`;
+
+  EA.html("#ea-page", `
+    ${head}
+    <section class="section">
+      ${U.sectionHead("핵심 숫자", `무대응 전망에서 대응 후까지 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
+      <div class="numgrid">${numStart}${numI1}${numI2}${numEnd}</div>
+      ${chartCard}
+    </section>
+    <section class="section">
+      ${U.sectionHead("이슈 후보", "어느 단계가 최종 인원을 얼마나 움직이나 — 인원 크기와 관측 여부를 같이 봅니다")}
+      ${issueCard}
+    </section>
+    <section class="section">
+      ${U.sectionHead("대응 둘", "이번 주에 다루는 이슈 I1 · I2의 대상 · 채널 · 담당 · 기간 · 가정")}
+      <div class="rcards">${rCards}</div>
+    </section>
+    <section class="section">
+      ${U.sectionHead("가정에 따른 범위", "대응 효과는 가정에 몫을 곱한 값이라 몫이 달라지면 최종 인원이 달라집니다")}
+      ${needCard}
+    </section>
+    <section class="section">
+      ${U.sectionHead("성공 기준과 등록", "대응 시작 전에 정해 등록했고, 등록한 커밋 뒤에는 바꿀 수 없습니다")}
+      ${critCard}
+    </section>
+    ${limits}
+    <footer class="page__foot"><span>스냅샷 <code>${esc(v.file)}</code></span><span>규칙 <code>rules/plan.yaml</code> · <code>${esc(CR ? CR.file : "records/plan/")}</code></span><span>스냅샷 시각 ${esc(F.datetime(M.snapshot_at))}</span></footer>
+  `);
+
+  /* ---------- 이슈 표 ---------- */
+  const rk = new Map(I.ranking.map((r) => [r.key, r.rank]));
+  const rows = [...I.stages].sort((a, b) => rk.get(a.key) - rk.get(b.key)).map((s) => ({ ...s, _i: I.stages.findIndex((x) => x.key === s.key), _rank: rk.get(s.key) }));
+  U.dataTable("#t-issue", { caption: "이슈 후보", rows, sortable: false, dense: true, columns: [
+    { key: "_rank", label: "순위", type: "num", format: (x) => esc(String(x)) },
+    { key: "name", label: "단계", strong: true, wrap: true, format: (x, r) => `${esc(x)}<span class="cell-sub">${r.status === "observed" ? U.statusPill("pass", "관측") : U.statusPill("warn", "관측 전 · 근거 약함")}${r.key === "approve_rate" || r.key === "review_speed" ? "" : ""}</span>` },
+    { key: "value", label: "영향(명)", type: "num", format: (x, r) => (r.value != null ? ps(`issues.stages.${r._i}.value`, 1, esc(u)) + (r.key === "review_speed" ? `<span class="cell-sub">시점만(완료율 ${pn(`issues.stages.${r._i}.timing.completion_now_pct`, 1)}% · 지난 ${pn(`issues.stages.${r._i}.timing.completion_past_pct`, 1)}%)</span>` : "")
+        : `${ps(`issues.stages.${r._i}.range.low`, 1)}~${ps(`issues.stages.${r._i}.range.high`, 1, esc(u))}<span class="cell-sub">지난 주기 최소~최대</span>`) },
+    { key: "dims", label: "어디서(지역 · 국가 · 프로그램)", wrap: true, format: (x, r) => `<div class="cell-sub" style="margin:0">${whereOf(r) || "관측 전"}</div>` },
+    { key: "verdict", label: "6주 판정(가까운 지표)", wrap: true, format: (x) => (x ? `${esc(x.name)}<span class="cell-sub">${esc(x.label)} · 같은 측정 아님</span>` : "—") },
+    { key: "overlap", label: "겹침", wrap: true, format: (x) => (x.length ? x.map((o) => (o.counted_here ? "여기서 셈" : `${esc(o.counted_in === "approve_rate" ? "승인율" : "발급")}에서 셈`)).join(" · ") : "—") },
+  ] });
+
+  /* ---------- 길 그래프 ---------- */
+  C.mount("#c-gap", (t) => {
+    const cats = P.path.map((x) => x.label);
+    const data = P.path.map((x) => x.gap);
+    const ax = C.niceRange(0, Math.max(...data, 1), 4);
+    return Object.assign(C.base(t), {
+      grid: { left: 24, right: 40, top: 24, bottom: 8, containLabel: true },
+      tooltip: C.tooltip(t, { formatter: (ps_) => C.tipHead(t, ps_[0].name) + C.tipRow(t, t.series[0], "목표까지 남는 인원", F.num(ps_[0].value, 1) + u) }),
+      xAxis: C.xCat(t, cats, { boundaryGap: true, axisLabel: { color: t.ink2, fontSize: 11.5, interval: 0, margin: 8, width: 150, overflow: "break" } }),
+      yAxis: C.yVal(t, { scale: false, min: 0, max: ax.max, interval: ax.step, axisLabel: { color: t.ink2, fontSize: 11, formatter: C.axisFmt(ax.step) } }),
+      series: [{ type: "bar", data, barMaxWidth: 64, itemStyle: { color: t.series[0], borderRadius: [4, 4, 0, 0] },
+        label: { show: true, position: "top", color: t.ink, fontSize: 12, fontWeight: 600, formatter: (p) => F.num(p.value, 1) + u } }],
+    });
+  });
+});
+</script>
+</body>
+</html>
