@@ -58,7 +58,24 @@ EA.boot({ id: "index", title: "개요", group: "보기" }, (v) => {
   const marks = EA.annotationMarks(v, lead.series);
   const vr = v.verify, MOD = v.modules;
 
+  // 이번 주 결론 카드 — 보고서 1쪽과 같은 문장 · 같은 숫자(brand.js EA.weekly). 스냅샷에서 읽어 매주 저절로 바뀐다. 주간 스냅샷에만 있다
+  const WK = EA.weekly.ok(v.raw) ? v.raw : null;
+  const weeklyCard = !WK ? "" : (() => {
+    const h = { num: EA.weekly.plain(WK), sgn: EA.weekly.signed(WK), txt: EA.weekly.text(WK) };
+    return `<section class="card wk-card" aria-label="이번 주 결론">
+      <div class="wk-card__head"><h2 class="wk-card__kicker">이번 주 결론</h2><span class="wk-card__meta">${esc(M.period_short)} · 기준일 ${esc(F.dateFull(WK.review.as_of))}</span></div>
+      <p class="wk-card__concl" data-verbatim>${EA.weekly.conclusion(WK, h.num)}</p>
+      <div class="wk-stats">${EA.weekly.stats(WK, h).map((x) => `<div class="wk-stat"><div class="wk-stat__k">${esc(x.k)}</div><div class="wk-stat__v">${x.v}</div><div class="wk-stat__s">${x.sub}</div></div>`).join("")}</div>
+      <div class="wk-actions">
+        <a class="wk-btn wk-btn--main" href="report_weekly.pdf" target="_blank" rel="noopener">보고서 PDF</a>
+        <a class="wk-btn" href="${EA.link("mail.html")}">보고 메일</a>
+        <a class="wk-btn" href="flow.html">업무 흐름 지도</a>
+      </div>
+    </section>`;
+  })();
+
   EA.html("#ea-page", `
+    ${weeklyCard}
     <section class="grid">
       <div class="card span-8">
         <div class="card__head"><div><h2 class="card__title">${esc(M.period_short)} 요약</h2><p class="card__sub">스냅샷 <code>summary.facts</code> — 지표마다 이번 값 · ${esc(M.compare_label)} 값 · 판정을 숫자만으로 적은 문장입니다. 분모에 들 건이 없는 주기는 «해당 업무 없음»으로 보여 줍니다</p></div></div>
@@ -69,6 +86,7 @@ EA.boot({ id: "index", title: "개요", group: "보기" }, (v) => {
         <div class="card__head"><div><h2 class="card__title">판정</h2><p class="card__sub">지표 ${ms.length}개 · 판정 절차 데이터 성숙도 → 표본 → 통계적 유의성</p></div></div>
         <div class="card__body" style="display:grid;gap:var(--s4)">
           ${MOD.change ? U.verdictTally(S.verdict_counts) : U.notBuilt("change")}
+          ${EA.holdLine(ms)}
           ${U.kv([
             ["비교 기준", F.num(M.window), `${M.unit_word} 이력`],
             ["유의수준", F.num(v.rules.change && v.rules.change.chance ? v.rules.change.chance.alpha : null, 2), ""],

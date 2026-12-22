@@ -106,8 +106,78 @@
     try { localStorage.setItem(KEY, b.dataset.audiencePick); } catch (e) { return; }
     location.reload();
   });
+  // ── 왼쪽 메뉴 묶음: 이번 주 보고 / 전망 / 변화 판정 / 점검 (공통 스크립트의 EA.PAGES 를 덮어쓴다 — 쪽 id 는 그대로)
+  EA.PAGES = [
+    { group: "이번 주 보고", items: [
+      { id: "index", href: "index.html", label: "개요", icon: "grid" },
+      { id: "report", href: "report.html", label: "보고서", icon: "doc" },
+      { id: "mail", href: "mail.html", label: "메일", icon: "mail" },
+      { id: "flow", href: "flow.html", label: "흐름 지도", icon: "map" } ] },
+    { group: "전망", items: [
+      { id: "review", href: "review.html", label: "주간 리뷰", icon: "doc" },
+      { id: "pace", href: "pace.html", label: "목표 페이스", icon: "target" },
+      { id: "schedule", href: "schedule.html", label: "일정과 영향", icon: "run" },
+      { id: "plan", href: "plan.html", label: "이슈와 대응안", icon: "flask" } ] },
+    { group: "변화 판정", items: [
+      { id: "change", href: "change.html", label: "변화 판정", icon: "scale" },
+      { id: "segments", href: "segments.html", label: "기여도 분석", icon: "split" },
+      { id: "experiments", href: "experiments.html", label: "실험 현황", icon: "flask" } ] },
+    { group: "점검", items: [
+      { id: "quality", href: "quality.html", label: "데이터 품질", icon: "shield" },
+      { id: "trends", href: "trends.html", label: "추이", icon: "trend" },
+      { id: "definitions", href: "definitions.html", label: "지표 정의 · 계보", icon: "book" } ] },
+  ];
+  const groupOf = (id) => (EA.PAGES.find((g) => g.items.some((i) => i.id === id)) || {}).group;
+  const EXTRA_ICONS = {   // 메뉴에만 쓰는 그림 두 개(공통 그림 모음에 없음)
+    mail: '<rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.4"/><path d="M2.4 4.4L8 9l5.6-4.6"/>',
+    map: '<path d="M1.8 3.6l4 -1.4 4.4 1.6 4 -1.4v9.6l-4 1.4-4.4-1.6-4 1.4z"/><path d="M5.8 2.2v9.6M10.2 3.8v9.6"/>',
+  };
+  const baseIcon = EA.icon;
+  EA.icon = (name, cls) => (EXTRA_ICONS[name]
+    ? `<svg class="${cls || ""}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EXTRA_ICONS[name]}</svg>`
+    : baseIcon(name, cls));
+
+  // ── 이번 주 결론 · 숫자 넷 — 보고서 1쪽(report.html)과 첫 화면 카드가 같은 문장 · 같은 숫자를 쓰도록 한 곳에서 만든다. 값은 스냅샷에서만 읽는다
+  const pathAt = (S, p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+  EA.weekly = {
+    ok: (S) => !!(S && S.cycle === "weekly" && S.review && S.review.ok && S.forecast && S.forecast.items && S.forecast.items.some((x) => x.ok)),
+    plain: (S) => (p, d) => esc(F.num(pathAt(S, p), d || 0)),
+    signed: (S) => (p, d) => esc(F.signed(pathAt(S, p), d || 0)),
+    text: (S) => (p) => esc(pathAt(S, p)),
+    // h: {num(path, 자리수) → 글자 · sgn · txt(path)} — 보고서는 숫자마다 스냅샷 경로를 단 칸으로, 화면 카드는 글자만 받는다
+    conclusion(S, num) {
+      const R = S.review, u = R.unit, FC = S.forecast.items.find((x) => x.ok), T = R.target.value;
+      const incl = FC.range && FC.range.includes_target;
+      const where = incl ? "범위가 목표에 걸쳐 있어 닿는지 가르기 어렵다" : (FC.range && FC.range.low > T ? "범위 전체가 목표 이상이다" : "범위 전체가 목표 아래다");
+      const rng = `${num("review.final.low", 1)}~${num("review.final.high", 1)}`;
+      return `지금 비자 서류 ${num("review.remaining.submitted")}${u}이 제출됐고, 목표 ${num("review.target.value")}${u}(${esc(R.target.kind)})까지 ${num("review.remaining.to_target")}${u} 남았다. 평소대로 가면 마감 뒤 최종 ${num("review.final.value", 1)}${u}(범위 ${rng}${u})으로, ${where}. 정할 것: 미제출 ${num("review.final.unsubmitted")}${u}에게 추가 연락을 할지.`;
+    },
+    stats(S, h) {
+      const R = S.review, u = R.unit, rng = `${h.num("review.final.low", 1)}~${h.num("review.final.high", 1)}`;
+      const ki = S.kpis.findIndex((k) => k.id === "in_visa_docs_on_time_rate"), K = S.kpis[ki], has = K && K.current && K.current.value != null;
+      const out = [
+        { k: "비자 서류 제출 인원", v: `${h.num("review.remaining.submitted")}<small>${u}</small>`, sub: `목표 ${h.num("review.target.value")}${u}(${esc(R.target.kind)}) · ${h.num("review.remaining.to_target")}${u} 남음` },
+        { k: "마감 뒤 전망(늦은 제출 예상 포함)", v: `${h.num("review.final.value", 1)}<small>${u}</small>`, sub: `범위 ${rng}${u} · 목표와 ${h.sgn("forecast.items.0.baseline.vs_target", 1)}${u}` },
+        { k: "미제출 인원", v: `${h.num("review.final.unsubmitted")}<small>${u}</small>`, sub: `발급 ${h.num("review.now.issue")}${u} 가운데 기준일까지 비자 서류를 내지 않은 학생` },
+      ];
+      if (K) out.push({ k: K.name.replace(/^\[[^\]]*\]\s*/, ""), v: has ? `${h.num(`kpis.${ki}.current.value`, 2)}<small>%</small>` : "—",
+        sub: has ? `${h.num(`kpis.${ki}.current.numerator`)}/${h.num(`kpis.${ki}.current.denominator`)}건 · ${h.txt(`kpis.${ki}.verdict.label`)}` : esc(K.verdict.label) });
+      return out;
+    },
+  };
+  // 판정이 모두(또는 일부) «판단 보류»인 이유 한 줄 — 스냅샷 지표마다 적힌 이유(checks.sample.why)를 그대로 묶어 센다
+  EA.holdLine = (ms) => {
+    const hold = (ms || []).filter((m) => m.verdict === "hold" && m.checks && m.checks.sample && m.checks.sample.why);
+    if (!hold.length) return "";
+    const groups = new Map();
+    hold.forEach((m) => { const w = m.checks.sample.why, i = w.indexOf(" — "), head = i < 0 ? w : w.slice(0, i), why = i < 0 ? "" : w.slice(i + 3); const g = groups.get(head) || { why, n: 0 }; g.n += 1; groups.set(head, g); });
+    const lead = hold.length === ms.length ? `${ms.length}개 모두 «판단 보류»입니다` : `판단 보류 ${hold.length}개`;
+    const parts = [...groups.entries()].map(([head, g]) => `${esc(head)} ${g.n}개${g.why ? `(${esc(g.why)})` : ""}`).join(" · ");
+    return `<p class="hold-line" data-verbatim>${lead} — ${parts}</p>`;
+  };
+
   const boot = EA.boot;
-  EA.boot = (page, render) => boot(page, viewer && AU.maker_pages.includes(page.id)
+  EA.boot = (page, render) => boot(Object.assign({}, page, { group: groupOf(page.id) || page.group }), viewer && AU.maker_pages.includes(page.id)
     ? () => EA.html("#ea-page", `<section class="card">${U.emptyState({ icon: "info", title: "만드는 사람 화면입니다", body: `위의 «만드는 사람» 단추를 누르면 볼 수 있습니다. <a href="${EA.link("review.html")}">주간 리뷰로</a>` })}</section>`)
     : render);
 
@@ -121,13 +191,19 @@
     }
     const controls = EA.$("#ea-topbar .topbar__controls");
     if (controls) controls.insertAdjacentHTML("afterbegin", switcher());
-    // 업무 흐름 지도 — docs/전체_흐름.html 을 site/ 에 복사한 한 장짜리. 같은 자리에 둔다.
+    // 업무 흐름 지도 — docs/전체_흐름.html 을 site/flow.html 로 복사한 한 장짜리(docs 쪽 이름은 그대로). 같은 자리에 둔다.
     // 이번 주 보고서 PDF — tools/make_report_pdf.py 가 만들어 site/ 에 복사한다. 모든 페이지 머리말에 같은 링크를 둔다
-    if (controls) controls.insertAdjacentHTML("beforeend", `<a class="brand-pdf" href="report_weekly.pdf" target="_blank" rel="noopener" title="${esc(B.company)} ${esc(reportName("weekly"))} — A4 3쪽">이번 주 보고서 PDF</a><a class="brand-flow" href="전체_흐름.html" title="원본 데이터에서 메일까지 한 장 — 단계마다 들어오는 것 · 나가는 것 · 사람이 정한 것 · 멈추는 조건">업무 흐름 지도</a>`);
+    if (controls) controls.insertAdjacentHTML("beforeend", `<a class="brand-pdf" href="report_weekly.pdf" target="_blank" rel="noopener" title="${esc(B.company)} ${esc(reportName("weekly"))} — A4 3쪽">이번 주 보고서 PDF</a><a class="brand-flow" href="flow.html" title="원본 데이터에서 메일까지 한 장 — 단계마다 들어오는 것 · 나가는 것 · 사람이 정한 것 · 멈추는 조건">업무 흐름 지도</a>`);
     const brand = EA.$("#ea-nav .nav__brand");
     if (brand) brand.innerHTML = `${mark()}<span class="nav__env">${esc(reportName(period))}</span><span class="nav__envsub">${esc(B.team)}</span>`;
     const title = EA.$("#ea-topbar .topbar__title");
     if (title) title.insertAdjacentHTML("afterbegin", `<span class="brand-line">${esc(line(period))}</span>`);   // 인쇄에는 사이드바가 없어 여기 이름이 남는다
     document.title = `${page.title} — ${B.company} ${reportName(period)}`;
+    // 화면 아래 꼬리말 — 기관 · 예시라는 것 · 데이터 기준일(스냅샷 meta.data_cutoff). 인쇄(보고서 PDF)에는 넣지 않는다
+    const main = EA.$(".main");
+    if (main && !EA.$(".brand-foot")) {
+      const cut = view && view.meta && view.meta.data_cutoff;
+      main.insertAdjacentHTML("beforeend", `<footer class="brand-foot" data-verbatim>${esc(B.company)} ${esc(B.team)} · 합성 데이터로 만든 예시 · 데이터 기준일 ${cut ? esc(F.dateFull(cut)) : "—"}</footer>`);
+    }
   };
 })();

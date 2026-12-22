@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메일</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/print.css" media="print">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/brand-data.js"></script>
+<script src="brand.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
+  <div class="main">
+    <header class="topbar" id="ea-topbar"></header>
+    <main class="page" id="ea-page"></main>
+  </div>
+</div>
+<script>
+/* 보고 메일 미리보기 — 국제교류팀장에게 가는 메일의 제목 · 첫 줄 · 숫자 셋 · 첨부 파일 이름만 보인다(주소는 두지 않는다).
+   글은 data/mail_weekly.json — run_cycle 의 메일 단계(tools/report_mail.py)가 메일을 만들 때마다 새로 쓴다.
+   이 화면은 그 글이 지금 보는 스냅샷에서 만든 것인지(snapshot_generated_at)만 맞춰 보고, 글을 고치거나 다시 만들지 않는다. */
+EA.boot({ id: "mail", title: "보고 메일 미리보기", group: "이번 주 보고" }, async (v) => {
+  const U = EA.ui, esc = EA.esc, S = v.raw;
+  if (S.cycle !== "weekly") {
+    EA.html("#ea-page", `<section class="card">${U.emptyState({ title: "주간 보고에서 확인하세요",
+      body: `보고 메일은 매주 한 통입니다. <a href="${location.pathname}?period=weekly">주간으로 보기</a>` })}</section>`);
+    return;
+  }
+  let M = null;
+  try { const r = await fetch("data/mail_weekly.json", { cache: "no-store" }); if (r.ok) M = await r.json(); } catch (e) { /* 아래에서 «아직 없음»으로 보인다 */ }
+  if (!M || M.snapshot_generated_at !== S.generated_at) {
+    EA.html("#ea-page", `<section class="card">${U.emptyState({ title: "이번 주 메일 미리보기가 아직 없습니다",
+      body: M ? `보이는 글은 다른 주기(${esc(M.period)})의 것이라 보여 드리지 않습니다. 메일 단계까지 돌린 뒤 다시 열어 주세요.` : "메일 단계까지 돌린 뒤 다시 열어 주세요." })}</section>`);
+    return;
+  }
+  EA.html("#ea-page", `
+    <section class="card mail-card" data-verbatim>
+      <div class="card__head"><div><h2 class="card__title">보고 메일 — ${esc(M.period)}</h2><p class="card__sub">${esc(B_NAME())}에게 가는 메일의 글입니다</p></div></div>
+      <div class="card__body mail-body">
+        <dl class="mail-dl">
+          <div class="mail-row"><dt>제목</dt><dd class="mail-subject">${esc(M.subject)}</dd></div>
+          <div class="mail-row"><dt>첫 줄</dt><dd>${esc(M.first_line)}</dd></div>
+          <div class="mail-row"><dt>숫자 셋</dt><dd><ul class="mail-nums">${M.numbers.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></dd></div>
+          <div class="mail-row"><dt>첨부 파일</dt><dd><span class="mail-file">${esc(M.attachment_name)}</span></dd></div>
+        </dl>
+      </div>
+    </section>`);
+  function B_NAME() { const B = window.EA_BRAND || {}; return B.recipient || "받는 사람"; }
+});
+</script>
+</body>
+</html>

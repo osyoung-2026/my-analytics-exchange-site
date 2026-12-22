@@ -108,5 +108,53 @@ a:hover, .card__link:hover { color: var(--brand-action-hover); }
 :root[data-audience="maker"] .for-viewer { display: none !important; }
 :root[data-audience="viewer"] code { font-family: inherit; font-size: inherit; background: none; border: 0; padding: 0; }
 @media (max-width: 900px) { .nav__brand { justify-content: center; } .brand-name { font-size: 15px; } .brand-logo { height: 22px; } }
+
+/* ── 첫 화면 «이번 주 결론» 카드(index.html) — 판정 색은 쓰지 않는다 */
+.wk-card { padding: var(--s5); display: grid; gap: var(--s4); border-top: 4px solid var(--accent); }
+.wk-card__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.wk-card__kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--accent-ink); }
+.wk-card__meta { font-size: 12px; color: var(--ink-2); }
+.wk-card__concl { margin: 0; max-width: 62em; font-size: 19px; line-height: 1.65; font-weight: 600; color: var(--ink); word-break: keep-all; overflow-wrap: break-word; }
+.wk-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+.wk-stat { min-width: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 12px; }
+.wk-stat__k { font-size: 12px; color: var(--ink-2); }
+.wk-stat__v { font-size: 26px; line-height: 1.25; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.wk-stat__v small { margin-left: 3px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.wk-stat__s { margin-top: 2px; font-size: 12px; color: var(--ink-2); word-break: keep-all; overflow-wrap: break-word; }
+.wk-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.wk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 16px; border: 1px solid var(--accent); border-radius: var(--r-md); background: transparent; color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.wk-btn:hover { background: var(--brand-tint); color: var(--brand-action-hover); }
+.wk-btn--main { background: var(--accent); color: var(--ink-inverse); }
+.wk-btn--main:hover { background: var(--brand-action-hover); color: var(--ink-inverse); }
+@media (max-width: 900px) { .wk-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wk-card { padding: var(--s4); } .wk-card__concl { font-size: 16.5px; } .wk-stat__v { font-size: 22px; } .wk-btn { flex: 1 1 100%; } }
+
+/* 판정 «판단 보류» 이유 한 줄 */
+.hold-line { margin: 0; padding: 8px 10px; border-left: 3px solid var(--line-strong); background: var(--surface-2); border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+
+/* 화면 아래 꼬리말(기관 · 예시 · 데이터 기준일) */
+.brand-foot { margin: 0; padding: var(--s4) var(--gutter) var(--s6); border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink-2); }
+@media print { .brand-foot { display: none; } }
+
+/* 메일 미리보기(mail.html) */
+.mail-dl { margin: 0; display: grid; }
+.mail-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.mail-row:first-child { border-top: 0; padding-top: 0; }
+.mail-row dt { font-size: 13px; color: var(--ink-2); }
+.mail-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; word-break: keep-all; }
+.mail-subject { font-size: 18px; font-weight: 700; }
+.mail-nums { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.mail-file { display: inline-block; padding: 2px 8px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+@media (max-width: 560px) { .mail-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 휴대폰 폭(390px)에서 본문이 가로로 넘치지 않게 — 넓은 표는 그 자리에서 가로로 민다 */
+@media (max-width: 640px) {
+  .page > *, .grid > *, .card, .section, .card__body > *, [class*="span-"] > * { min-width: 0; max-width: 100%; }
+  code, .page__foot span { overflow-wrap: anywhere; }
+  table.crit { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .scale { max-width: 100%; }
+}
+/* 보고서(A4) 화면: 종이 폭 그대로 두고 화면 안에서 가로로 민다 */
+@media (max-width: 800px) { body:has(.rp-sheet) #ea-page { overflow-x: auto; } }
 :root[data-audience="viewer"] a[href^="quality.html"] { display: none; }
 :root[data-audience="viewer"] a[href^="definitions.html"] { display: none; }

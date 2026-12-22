@@ -135,13 +135,11 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
   /* ================= 1쪽 · 결론 ================= */
   const oi = OP.routes.findIndex((r) => r.id === "O1"), O = OP.routes[oi], OPx = `options.routes.${oi}`;
   const si = OP.sentences.findIndex((x) => x.id === "O1");
-  const incl = FC.range && FC.range.includes_target;
-  const where = incl ? "범위가 목표에 걸쳐 있어 닿는지 가르기 어렵다" : (FC.range && FC.range.low > T ? "범위 전체가 목표 이상이다" : "범위 전체가 목표 아래다");
   const rng = `${num("review.final.low", 1)}~${num("review.final.high", 1)}`;
   const concl = `
     <section class="rp-concl">
       <p class="rp-concl__k">결론 · 정할 것: 비자 서류를 아직 안 낸 학생에게 추가 연락을 할지</p>
-      <p class="rp-concl__t">지금 비자 서류 ${num("review.remaining.submitted")}${u}이 제출됐고, 목표 ${num("review.target.value")}${u}(${esc(R.target.kind)})까지 ${num("review.remaining.to_target")}${u} 남았다. 평소대로 가면 마감 뒤 최종 ${num("review.final.value", 1)}${u}(범위 ${rng}${u})으로, ${where}. 정할 것: 미제출 ${num("review.final.unsubmitted")}${u}에게 추가 연락을 할지.</p>
+      <p class="rp-concl__t">${EA.weekly.conclusion(S, num)}</p>
     </section>`;
   const pct = (x) => Math.max(0, Math.min(100, (100 * x) / T)).toFixed(1);
   const left = `
@@ -152,15 +150,9 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
         마감 뒤 늦은 제출 예상 ${num("review.final.late", 1)}${u}을 더한 최종 ${num("review.final.value", 1)}${u} → 목표와 ${sgn("forecast.items.0.baseline.vs_target", 1)}${u}</p>
       <div class="rp-bar"><i class="fc" style="width:${pct(R.final.value)}%"></i><i style="width:${pct(R.remaining.submitted)}%"></i></div>
     </section>`;
-  const ki = S.kpis.findIndex((k) => k.id === "in_visa_docs_on_time_rate"), K = S.kpis[ki];
   const stat = (k, val, sub) => `<div class="rp-stat"><div class="rp-stat__k">${esc(k)}</div><div class="rp-stat__v">${val}</div><div class="rp-stat__s">${sub}</div></div>`;
-  const stats = `<section class="rp-stats">
-      ${stat("비자 서류 제출 인원", `${num("review.remaining.submitted")}<small>${u}</small>`, `목표 ${num("review.target.value")}${u}(${esc(R.target.kind)}) · ${num("review.remaining.to_target")}${u} 남음`)}
-      ${stat("마감 뒤 전망(늦은 제출 예상 포함)", `${num("review.final.value", 1)}<small>${u}</small>`, `범위 ${rng}${u} · 목표와 ${sgn("forecast.items.0.baseline.vs_target", 1)}${u}`)}
-      ${stat("미제출 인원", `${num("review.final.unsubmitted")}<small>${u}</small>`, `발급 ${num("review.now.issue")}${u} 가운데 기준일까지 비자 서류를 내지 않은 학생`)}
-      ${stat(K.name.replace(/^\[[^\]]*\]\s*/, ""), K.current.value != null ? `${num(`kpis.${ki}.current.value`, 2)}<small>%</small>` : "—",
-        K.current.value != null ? `${num(`kpis.${ki}.current.numerator`)}/${num(`kpis.${ki}.current.denominator`)}건 · <span data-sct="kpis.${ki}.verdict.label">${esc(K.verdict.label)}</span>` : esc(K.verdict.label))}
-    </section>`;
+  // 숫자 넷의 글과 값은 첫 화면 «이번 주 결론» 카드와 같은 곳(brand.js EA.weekly)에서 만든다
+  const stats = `<section class="rp-stats">${EA.weekly.stats(S, { num, sgn, txt }).map((x) => stat(x.k, x.v, x.sub)).join("")}</section>`;
   const sub = O && OP.sentences[si] ? `
     <section class="rp-box">
       ${h("추가 연락 판단에 쓸 값 — 계산 과정", tag(false))}
