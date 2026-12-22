@@ -1,0 +1,106 @@
+/* 자동 생성 — rules/brand.yaml 을 고치고 python tools/build_brand.py. 이 파일은 손으로 고치지 않는다. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@600;700&display=swap");
+
+:root { --font-heading: "IBM Plex Sans KR", var(--font); }
+:root { --run-ink: #1d4cbc; --run-wash: #eaf0fd; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --run-ink: #8fb2ff; --run-wash: #1b2742; } }
+:root[data-theme="dark"] { --run-ink: #8fb2ff; --run-wash: #1b2742; }
+:root {
+  --bg: #F3F5F9;
+  --nav-bg: #10264A;
+  --nav-ink: #C9D4E8;
+  --nav-line: #2C4A7B;
+  --nav-active: #1B3A6B;
+  --accent: #244A8C;
+  --accent-ink: #244A8C;
+  --accent-wash: #E7ECF5;
+  --focus: #244A8C;
+  --ink-3: #5B6373;
+  --surface-3: #E7ECF5;
+  --brand-tint: #E7ECF5;
+  --brand-heading: #10264A;
+  --brand-action-hover: #183769;
+  --brand-nav-mark: #8FB4F0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1119;
+    --nav-bg: #0B1A33;
+    --nav-ink: #B8C6DE;
+    --nav-line: #1E3559;
+    --nav-active: #16294A;
+    --accent: #7FA6E8;
+    --accent-ink: #7FA6E8;
+    --accent-wash: #1B2C4B;
+    --focus: #7FA6E8;
+    --ink-3: #9AA2B0;
+    --surface-3: #1B2C4B;
+    --brand-tint: #1B2C4B;
+    --brand-heading: #D6E2F6;
+    --brand-action-hover: #A6C3F2;
+    --brand-nav-mark: #8FB4F0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1119;
+  --nav-bg: #0B1A33;
+  --nav-ink: #B8C6DE;
+  --nav-line: #1E3559;
+  --nav-active: #16294A;
+  --accent: #7FA6E8;
+  --accent-ink: #7FA6E8;
+  --accent-wash: #1B2C4B;
+  --focus: #7FA6E8;
+  --ink-3: #9AA2B0;
+  --surface-3: #1B2C4B;
+  --brand-tint: #1B2C4B;
+  --brand-heading: #D6E2F6;
+  --brand-action-hover: #A6C3F2;
+  --brand-nav-mark: #8FB4F0;
+}
+
+/* 제목 · 큰 숫자 글꼴 */
+h1, h2, h3, h4, .card__title, .answer__title, .concl__line, .nav__env, .brand-name,
+.kpi__value, .progress-head__big, .progress-head b, .stat-card__val,
+.pp-watchcard b.big, .marks__val, .kv dd, .stat dd,
+.empty__title, .cover__title { font-family: var(--font-heading); }
+
+/* 대표색: 제목 */
+h1, h2, .answer__title, .cover__title { color: var(--brand-heading); }
+
+/* 옅은 면: 표 머리 · 카드 아래 상태 줄 */
+.dtable thead th, .kpi__state { background: var(--brand-tint); }
+
+/* 누를 수 있는 것 */
+a:hover, .card__link:hover { color: var(--brand-action-hover); }
+.answer__more > summary, .tbl-more > summary, .src-more > summary, details.sql summary,
+.ais-more > summary, .dtable .sort:hover, .iconbtn:hover { color: var(--accent-ink); }
+.seg button[aria-pressed="true"] { color: var(--accent-ink); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--ink-inverse); }
+
+/* «진행 중» 배지는 판정색이라 브랜드 색을 따르지 않는다 */
+.verdict--run, .status-pill--run { background: var(--run-wash); color: var(--run-ink); }
+.verdict--run { border-color: color-mix(in srgb, var(--run-ink) 35%, transparent); }
+
+/* «점검 안 함» 칸: 흐리게 하면 글자가 안 읽혀(2.7:1) 점선 테두리로만 가른다 */
+.gcell--skip, .gcell--na { opacity: 1; }
+
+/* 누를 수 없는 «자동 계산» 꼬리표는 누르는 색을 쓰지 않는다 */
+.src-tag--auto { color: var(--ink-2); border-color: var(--line-strong); }
+
+/* 사이드바 · 머리글의 이름 */
+.nav__label { opacity: 1; }
+.nav__link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--brand-nav-mark); }
+@media (max-width: 900px) { .nav__link[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--brand-nav-mark); } }
+.nav__brand { align-items: flex-start; flex-direction: column; gap: 2px; }
+.brand-name { color: var(--nav-ink-strong); font-weight: 700; font-size: 18px; line-height: 1.3; white-space: nowrap; }
+.brand-logo { display: block; height: 28px; max-width: 180px; }
+.brand-line { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+/* 보는 사람 · 만드는 사람(brand.yaml audience) */
+:root[data-audience="viewer"] .for-maker, :root[data-audience="viewer"] .nav__foot, :root[data-audience="viewer"] details.sql { display: none !important; }
+:root[data-audience="maker"] .for-viewer { display: none !important; }
+:root[data-audience="viewer"] code { font-family: inherit; font-size: inherit; background: none; border: 0; padding: 0; }
+@media (max-width: 900px) { .nav__brand { justify-content: center; } .brand-name { font-size: 15px; } .brand-logo { height: 22px; } }
+:root[data-audience="viewer"] a[href^="quality.html"] { display: none; }
+:root[data-audience="viewer"] a[href^="definitions.html"] { display: none; }
