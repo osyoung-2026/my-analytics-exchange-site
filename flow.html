@@ -265,10 +265,10 @@ h2 { font-size: 19px; margin: 34px 0 6px; color: var(--primary); letter-spacing:
 
     <section class="step">
       <div class="step__h"><span class="step__no">6</span><h3>게시</h3><span class="f">tools/publish_site.py</span><span class="n183">복사만, 값 그대로 183</span></div>
-      <p class="step__sum">검증을 통과한 스냅샷만 대시보드(<span class="f">site/</span>, 12개 화면)가 읽는 자리로 옮깁니다.</p>
+      <p class="step__sum">검증을 통과한 스냅샷만 대시보드(<span class="f">site/</span>, 13개 화면)가 읽는 자리로 옮깁니다.</p>
       <div class="grid4">
         <div class="cell cell--in"><h4>들어오는 것</h4><ul><li>검증을 통과한 스냅샷과 검증 결과</li></ul></div>
-        <div class="cell cell--out"><h4>나가는 것</h4><ul><li><span class="f">site/data/snapshot_weekly.json</span>, <span class="f">site/data/verify_weekly.json</span> — 화면 12개가 읽음</li></ul></div>
+        <div class="cell cell--out"><h4>나가는 것</h4><ul><li><span class="f">site/data/snapshot_weekly.json</span>, <span class="f">site/data/verify_weekly.json</span> — 화면 13개가 읽음</li></ul></div>
         <div class="cell cell--human cell--swap"><h4>사람이 정한 것 <span class="swap">바꿀 곳</span></h4><ul><li>기관 이름 · 보고서 이름 · 받는 사람 직책 · 대표색(청록) · 로고 — <span class="f">rules/brand.yaml</span>. 지금 로고 파일은 없어 기관 이름 글자로 나옴</li><li>표시 규칙 — <span class="f">rules/display.yaml</span></li></ul></div>
         <div class="cell cell--stop"><h4>멈추는 조건</h4><ul><li>검증 결과가 없거나, 다른 스냅샷을 검증했거나, 어긋남이 있으면 옮기지 않음(<span class="f nb">--allow-unverified</span>는 화면 확인용)</li></ul></div>
       </div>
