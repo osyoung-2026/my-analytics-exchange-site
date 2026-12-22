@@ -6,13 +6,84 @@
 <title>보고서(A4)</title>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/brand.css">
-<link rel="stylesheet" href="assets/print.css" media="print">
+<!-- report.html 은 print.css 를 늘 불러온다(화면에서도 A4 폭 182mm) -->
+<link rel="stylesheet" href="assets/print.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.6.0/echarts.min.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/brand-data.js"></script>
 <script src="brand.js"></script>
+<style>
+  /* 이 페이지만 — A4 한 쪽은 높이 255mm(인쇄 여백을 뺀 265mm에서 #ea-page 위 여백과 올림 오차를 뺀 값) */
+  .rp-page { position: relative; height: 255mm; display: flex; flex-direction: column; gap: 8px; }
+  .rp-sheet + .rp-sheet { margin-top: 18px; }
+  .rp-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 5px; }
+  .rp-head__name { font-size: 11px; color: var(--ink-2); }
+  .rp-head__title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 1px 0 0; }
+  .rp-head__meta { font-size: 10.5px; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; line-height: 1.5; }
+  .rp-foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 4px; font-size: 9px; color: var(--ink-3); display: flex; justify-content: space-between; gap: 10px; }
+  .rp-over { position: absolute; top: 0; right: 0; background: #b42318; color: #fff; font-size: 10px; padding: 2px 6px; z-index: 5; }
+
+  .rp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 2px 0 3px; }
+  .rp-h h3 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .rp-h small { font-size: 10px; color: var(--ink-3); }
+
+  /* 결론 띠 — 쪽의 첫 줄 */
+  .rp-concl { border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: var(--r-md); background: var(--surface); padding: 10px 14px; }
+  .rp-concl__k { font-size: 10px; color: var(--ink-3); margin: 0 0 3px; }
+  .rp-concl__t { margin: 0; font-size: 15.5px; line-height: 1.55; font-weight: 650; color: var(--brand-heading, var(--ink)); }
+  .rp-left { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 8px 14px; background: var(--accent-wash); border-radius: var(--r-md); }
+  .rp-left__k { font-size: 10px; color: var(--ink-2); grid-column: 1 / -1; margin: 0; }
+  .rp-left__v { font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .rp-left__v small { font-size: 14px; font-weight: 600; margin-left: 2px; }
+  .rp-left__t { font-size: 11px; line-height: 1.55; color: var(--ink); margin: 0; }
+  .rp-bar { grid-column: 1 / -1; position: relative; height: 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  .rp-bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+  .rp-bar i.fc { background: transparent; border-right: 2px dashed var(--accent); }
+
+  /* 숫자 칸 */
+  .rp-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .rp-stat { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 7px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .rp-stat__k { font-size: 10px; color: var(--ink-2); }
+  .rp-stat__v { font-size: 22px; font-weight: 700; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .rp-stat__v small { font-size: 11px; font-weight: 600; margin-left: 2px; color: var(--ink-2); }
+  .rp-stat__s { font-size: 9.5px; line-height: 1.45; color: var(--ink-3); }
+
+  .rp-box { border: 1px solid var(--line); border-radius: var(--r-md); padding: 7px 10px; background: var(--surface); min-width: 0; }
+  .rp-box h4 { margin: 0 0 3px; font-size: 10.5px; font-weight: 650; color: var(--ink-2); }
+  .rp-box p, .rp-box li { font-size: 10.5px; line-height: 1.55; color: var(--ink); margin: 0 0 3px; }
+  .rp-box ul { margin: 0; padding-left: 14px; }
+  .rp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rp-comment { flex: 1 1 auto; min-height: 30mm; display: flex; flex-direction: column; }
+  .rp-comment__body { flex: 1; margin: 0; font-size: 11.5px; line-height: 1.7; white-space: pre-wrap; color: var(--ink);
+    background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 19px, var(--line) 19px, var(--line) 20px); background-size: 100% 20px; }
+  .rp-comment__empty { color: var(--ink-3); font-size: 10px; margin: 0; }
+
+  /* 표 */
+  .rp-t { width: 100%; border-collapse: collapse; font-size: 10px; font-variant-numeric: tabular-nums; }
+  .rp-t th { text-align: right; font-weight: 600; color: var(--ink-2); background: var(--brand-tint, var(--surface-2)); padding: 3px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .rp-t td { text-align: right; padding: 3px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  .rp-t th:first-child, .rp-t td:first-child { text-align: left; }
+  .rp-t td.l, .rp-t th.l { text-align: left; }
+  .rp-t tr.is-final td { background: var(--accent-wash); font-weight: 650; }
+  .rp-t .sub { display: block; font-size: 9px; color: var(--ink-3); font-weight: 400; line-height: 1.4; }
+  .rp-t .is-pass b { color: var(--ok); } .rp-t .is-fail b { color: var(--crit); }
+  .rp-t .nw { white-space: nowrap; }
+  .rp-t .verdict { font-size: 10px; padding: 2px 7px 2px 5px; }
+  .rp-t .verdict svg, .rp-t .verdict .icon { width: 11px; height: 11px; }
+  .rp-line { margin: 3px 0 0; font-size: 10px; line-height: 1.5; color: var(--ink); }
+  .rp-note { margin: 0; padding-left: 14px; display: grid; gap: 2px; font-size: 9.3px; line-height: 1.45; color: var(--ink-2); }
+  .rp-tag { display: inline-block; font-size: 8.5px; padding: 1px 5px; border-radius: 99px; border: 1px solid var(--line-strong, var(--line)); color: var(--ink-2); margin-left: 6px; vertical-align: 1px; font-weight: 500; white-space: nowrap; }
+  .rp-tag--human { border-style: dashed; }
+
+  @page { @bottom-right { content: none; } }   /* print.css 의 «n / 전체» 는 끈다 — 꼬리말에 «n / 3쪽» 이 있다 */
+  @media print {
+    #ea-topbar { display: none !important; }
+    .rp-sheet { break-after: page; } .rp-sheet:last-child { break-after: auto; }
+    .rp-sheet + .rp-sheet { margin-top: 0; }
+  }
+</style>
 </head>
-<body>
+<body class="report-body">
 <div class="app">
   <nav class="nav" id="ea-nav" aria-label="페이지"></nav>
   <div class="main">
@@ -21,8 +92,203 @@
   </div>
 </div>
 <script>
-EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, () => {
-  EA.html("#ea-page", `<section class="card">${EA.ui.emptyState({ title: "준비 중인 화면입니다" })}</section>`);
+/* 보고서(A4) 3쪽 — 주간 스냅샷의 review · forecast · options · kpis · limits 절을 그대로 옮긴다(SCHEMA.md 10 · 14 · 15).
+   화면은 숫자를 다시 세지 않는다: 숫자는 data-sc="스냅샷 경로" 자리에서 글자만 바꾸고, 문장은 data-sct="경로" 로 스냅샷 문장을 그대로 싣는다.
+   같은 화면이 대시보드 «보고서(A4)» 메뉴와 PDF(tools/make_report_pdf.py)가 된다. 월간은 아직 없다(전망 · 대응이 주간에만 있다).
+   받는 사람(국제교류팀장)이 정할 것: 비자 서류를 아직 안 낸 학생에게 추가 연락을 할지.
+   1쪽 결론: ① 결론 한 줄 · 목표까지 남은 값 · ② 숫자 넷 · ③ 연락 판단에 쓸 값 · ④ 담당자 코멘트 칸
+   2쪽 목표 · 전망 · 대응: ⑤ 최종 인원 전망(사전 등록 때와 지금) · ⑥ 접수 × 승인율 × 제출 비율 · ⑦ 대응 I1 · I2 결과
+   3쪽 변화 판정 · 움직임 · 한계: ⑧ 변화 판정 · ⑨ 주별 제출 누적 · ⑩ 지난 주기 집단 비교 · ⑪ 한계 */
+EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
+  const U = EA.ui, F = EA.fmt, esc = EA.esc, B = window.EA_BRAND || {};
+  const S = v.raw, R = S.review, OP = S.options;
+  const FC = S.forecast && S.forecast.items && S.forecast.items.find((x) => x.ok);
+  if (S.cycle !== "weekly" || !R || !R.ok || !FC || !OP || !OP.ok) {
+    EA.html("#ea-page", `<section class="card">${U.emptyState({ title: "주간 보고에서 확인하세요",
+      body: `보고서(A4)는 전망 · 대응이 있는 주간 스냅샷으로만 만듭니다. <a href="${location.pathname}?period=weekly">주간으로 보기</a>` })}</section>`);
+    return;
+  }
+  const TOTAL = 3, T = R.target.value, u = R.unit;
+  const at = (p) => p.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+  const num = (p, d = 0) => `<span class="num" data-sc="${p}" data-d="${d}">${esc(F.num(at(p), d))}</span>`;
+  const sgn = (p, d = 0) => `<span class="num" data-sc="${p}" data-d="${d}" data-s="1">${esc(F.signed(at(p), d))}</span>`;
+  const txt = (p) => `<span data-sct="${p}">${esc(at(p))}</span>`;
+  const md = (s) => { const [, m, d] = String(s).split("-").map(Number); return `${m}. ${d}.`; };
+  const nameLine = `${B.company || ""} ${B.team || ""}`.trim();
+  const reportName = (B.report_name && B.report_name.weekly) || "주간 보고";
+  const ver = v.verify;
+  const tag = (human) => `<span class="rp-tag${human ? " rp-tag--human" : ""}">${human ? "사람이 정함" : "자동 계산"}</span>`;
+  const h = (title, aside) => `<div class="rp-h"><h3>${esc(title)}</h3>${aside || ""}</div>`;
+  const pill = (r) => (r === "pass" ? U.statusPill("pass", "넘음") : r === "fail" ? U.statusPill("fail", "못 넘음") : U.statusPill("hold", "판정 전"));
+
+  /* ---------- 틀: 쪽 머리 · 꼬리 ---------- */
+  const head = `
+    <div class="rp-head">
+      <div><div class="rp-head__name">${esc(nameLine)} · 받는 사람 ${esc(B.recipient || "")}</div>
+        <h1 class="rp-head__title">${esc(reportName)} — ${esc(S.period.label.split(" ")[0])}</h1></div>
+      <div class="rp-head__meta">기준일 ${esc(F.dateFull(R.as_of))} · ${esc(R.label)}<br>스냅샷 ${esc(F.datetime(S.generated_at))}</div>
+    </div>`;
+  const foot = (n, name) => `
+    <div class="rp-foot"><span>데이터 마감 ${esc(F.dateFull(S.data_cutoff))} · 스냅샷 ${esc(F.datetime(S.generated_at))}${ver ? ` · 손 검증 ${esc(F.num(ver.checked))}건 · 어긋남 ${esc(F.num(ver.mismatches))}건` : ""}</span><span>${esc(name)} · ${n} / ${TOTAL}쪽</span></div>`;
+  const sheet = (n, name, inner) => `<article class="report rp-sheet" data-sheet="${n}"><div class="rp-page">${head}${inner}${foot(n, name)}</div></article>`;
+
+  /* ================= 1쪽 · 결론 ================= */
+  const oi = OP.routes.findIndex((r) => r.id === "O1"), O = OP.routes[oi], OPx = `options.routes.${oi}`;
+  const si = OP.sentences.findIndex((x) => x.id === "O1");
+  const incl = FC.range && FC.range.includes_target;
+  const where = incl ? "범위가 목표에 걸쳐 있어 닿는지 가르기 어렵다" : (FC.range && FC.range.low > T ? "범위 전체가 목표 이상이다" : "범위 전체가 목표 아래다");
+  const rng = `${num("review.final.low", 1)}~${num("review.final.high", 1)}`;
+  const concl = `
+    <section class="rp-concl">
+      <p class="rp-concl__k">결론 · 정할 것: 비자 서류를 아직 안 낸 학생에게 추가 연락을 할지</p>
+      <p class="rp-concl__t">추가 연락이 최종 전망 위에 더하는 몫은 ${num(OPx + ".beyond_forecast.value", 1)}${u}이다 — 미제출 ${num("review.final.unsubmitted")}${u}이 마감 뒤 낼 것으로 본 ${num(OPx + ".beyond_forecast.in_forecast", 1)}${u}이 최종 전망 ${num("review.final.value", 1)}${u}(범위 ${rng}${u})에 이미 들어 있고, ${where}.</p>
+    </section>`;
+  const pct = (x) => Math.max(0, Math.min(100, (100 * x) / T)).toFixed(1);
+  const left = `
+    <section class="rp-left">
+      <p class="rp-left__k">목표까지 남은 값 ${tag(false)}</p>
+      <div class="rp-left__v">${num("review.remaining.to_target")}<small>${u}</small></div>
+      <p class="rp-left__t">목표 ${num("review.target.value")}${u}(${esc(R.target.kind)}) − 제출 ${num("review.remaining.submitted")}${u} · 제출 마감 ${esc(F.dateFull(R.deadline.date))} ${R.deadline.passed ? "지남" : "전"}<br>
+        마감 뒤 늦은 제출 예상 ${num("review.final.late", 1)}${u}을 더한 최종 ${num("review.final.value", 1)}${u} → 목표와 ${sgn("forecast.items.0.baseline.vs_target", 1)}${u}</p>
+      <div class="rp-bar"><i class="fc" style="width:${pct(R.final.value)}%"></i><i style="width:${pct(R.remaining.submitted)}%"></i></div>
+    </section>`;
+  const ki = S.kpis.findIndex((k) => k.id === "in_visa_docs_on_time_rate"), K = S.kpis[ki];
+  const stat = (k, val, sub) => `<div class="rp-stat"><div class="rp-stat__k">${esc(k)}</div><div class="rp-stat__v">${val}</div><div class="rp-stat__s">${sub}</div></div>`;
+  const stats = `<section class="rp-stats">
+      ${stat("비자 서류 제출 인원", `${num("review.remaining.submitted")}<small>${u}</small>`, `목표 ${num("review.target.value")}${u}(${esc(R.target.kind)}) · ${num("review.remaining.to_target")}${u} 남음`)}
+      ${stat("마감 뒤 전망(늦은 제출 예상 포함)", `${num("review.final.value", 1)}<small>${u}</small>`, `범위 ${rng}${u} · 목표와 ${sgn("forecast.items.0.baseline.vs_target", 1)}${u}`)}
+      ${stat("미제출 인원", `${num("review.final.unsubmitted")}<small>${u}</small>`, `발급 ${num("review.now.issue")}${u} 가운데 기준일까지 비자 서류를 내지 않은 학생`)}
+      ${stat(K.name.replace(/^\[[^\]]*\]\s*/, ""), K.current.value != null ? `${num(`kpis.${ki}.current.value`, 2)}<small>%</small>` : "—",
+        K.current.value != null ? `${num(`kpis.${ki}.current.numerator`)}/${num(`kpis.${ki}.current.denominator`)}건 · <span data-sct="kpis.${ki}.verdict.label">${esc(K.verdict.label)}</span>` : esc(K.verdict.label))}
+    </section>`;
+  const sub = O && OP.sentences[si] ? `
+    <section class="rp-box">
+      ${h("연락 판단에 쓸 값", tag(false))}
+      <ul>
+        <li><span data-sct="options.sentences.${si}.text">${esc(OP.sentences[si].text)}</span></li>
+        <li>${txt("forecast.items.0.headline.who.text")}</li>
+        <li>협정교별 미제출 인원은 스냅샷에 없다 — 연락 대상 ${num(OPx + ".target.n")}${u}이 ${num(OPx + ".target.partners")}개 협정교에 흩어져 있다는 수만 있다.</li>
+      </ul>
+    </section>` : "";
+  const note = S.human_note;
+  const comment = `
+    <section class="rp-box rp-comment">
+      ${h("담당자 코멘트")}
+      ${note ? `<p class="rp-comment__body" data-verbatim>${esc(note)}</p>` : `<p class="rp-comment__body" data-verbatim></p><p class="rp-comment__empty">이번 주 코멘트 없음</p>`}
+    </section>`;
+  const page1 = sheet(1, "결론", `${concl}${left}${stats}${sub}${comment}`);
+
+  /* ================= 2쪽 · 목표 · 전망 · 대응 ================= */
+  const stg = FC.stages.map((s, i) => `${esc(s.name)} ${num(`forecast.items.0.stages.${i}.cumulative`)}`).join(" → ");
+  const goal = `
+    <section>
+      ${h("목표", tag(true))}
+      <p class="rp-line">${txt("forecast.items.0.headline.target.text")}</p>
+      <p class="rp-line">기준일 단계별 누적(${esc(F.dateFull(FC.as_of))}, 주기 시작 후 ${num("forecast.items.0.cycle_day")}일째) · ${stg}</p>
+    </section>`;
+  const rowCmp = (name, k) => `<tr><td>${name}</td><td>${num(`review.registered.${k}`, 1)}</td><td>${num(`review.now.${k}`, 1)}</td><td>${sgn(`review.change.${k}`, 1)}</td></tr>`;
+  const fcSec = `
+    <section>
+      ${h("최종 인원 전망 — 사전 등록 때와 지금", tag(false))}
+      <table class="rp-t"><thead><tr><th>전망(${u})</th><th>사전 등록 때 (${esc(md(R.registered.as_of))})</th><th>지금 (${esc(md(R.now.as_of))})</th><th>차이</th></tr></thead><tbody>
+        ${rowCmp("평소대로 가면", "baseline")}${rowCmp("지금 흐름이 이어지면", "scenario")}${rowCmp("대응하면", "with_response")}
+        <tr class="is-final"><td>마감 뒤 최종(실제 제출 + 늦은 제출 예상)</td><td>—</td><td>${num("review.final.value", 1)}</td><td>범위 ${rng}</td></tr>
+      </tbody></table>
+      <p class="rp-line">목표 ${num("review.target.value")}${u}에 닿으려면: 접수 → 제출 통과율 ${num("forecast.items.0.needed.end_to_end_pct", 1)}%(지난 주기 최고 ${num("forecast.items.0.past.end_to_end_best.value_pct", 1)}%, ${esc(FC.past.end_to_end_best.cycle_id)}) · 승인 ${num("forecast.items.0.approve_cap")}${u} 기준 필요 제출 비율 ${num("forecast.items.0.needed.submit_rate_if_all_approved_pct", 1)}%(지난 주기 ${num("forecast.items.0.past.submit_rate_min_pct", 1)}~${num("forecast.items.0.past.submit_rate_max_pct", 1)}%)</p>
+    </section>`;
+  const dec = FC.decomposition.map((d, i) => ({ d, i })).filter((x) => x.d.kind !== "scenario");
+  const dn = (i, k, dd) => num(`forecast.items.0.decomposition.${i}.${k}`, dd);
+  const decSec = `
+    <section>
+      ${h("최종 = 접수 × 승인율 × 제출 비율", tag(false))}
+      <table class="rp-t"><thead><tr><th>주기</th><th>접수</th><th>승인</th><th>승인율(%)</th><th>제출 비율(%)</th><th>최종(${u})</th><th>접수 → 제출(%)</th></tr></thead><tbody>
+      ${dec.map(({ d, i }) => { const dd = Number.isInteger(d.receive) ? 0 : 1; return `<tr${d.kind === "baseline" ? ' class="is-final"' : ""}><td>${esc(d.kind === "past" ? d.cycle_id : d.label)}</td><td>${dn(i, "receive", dd)}</td><td>${dn(i, "approve", dd)}</td><td>${dn(i, "approve_rate_pct", 1)}</td><td>${dn(i, "submit_rate_pct", 1)}</td><td>${dn(i, "final", 1)}</td><td>${dn(i, "end_to_end_pct", 1)}</td></tr>`; }).join("")}
+      </tbody></table>
+    </section>`;
+  const crit = R.criteria.items.map((it, i) => {
+    const p = `review.criteria.items.${i}`, d = it.unit === "%" ? 1 : 0, rs = R.responses[i];
+    return `<tr><td class="l"><b>${esc(rs.id)} · ${esc(rs.issue)}</b><span class="sub">${esc(rs.what)}</span><span class="sub">${esc(rs.who)} · ${esc(md(rs.start))}~${esc(md(rs.end))}</span></td>
+      <td class="l"><b>${esc(it.id)} ${esc(it.measure)}</b><span class="sub">${num(p + ".value", d)}${esc(it.unit)} 이상 ${tag(true)}</span></td>
+      <td class="nw">${num(p + ".registered.no_response", 2)}${esc(it.unit)}<span class="sub">무대응</span>${num(p + ".registered.response", 2)}${esc(it.unit)}<span class="sub">대응</span></td>
+      <td class="is-${esc(it.result)}"><b>${num(p + ".observed.value", d)}${esc(it.unit)}</b><span class="sub">${sgn(p + ".margin", d)}${esc(it.unit)}</span></td>
+      <td class="l nw">${pill(it.result)}<span class="sub">등록한 예상으로는 ${esc(it.place)}</span></td></tr>`;
+  }).join("");
+  const respSec = `
+    <section>
+      ${h(`대응 결과 — 성공 기준 ${R.criteria.total}개 가운데 ${R.criteria.passed}개 넘음`, tag(true))}
+      <table class="rp-t"><thead><tr><th class="l">대응</th><th class="l">성공 기준</th><th>등록한 예상</th><th>실제</th><th class="l">결과</th></tr></thead><tbody>${crit}</tbody></table>
+      <p class="rp-line">${txt("review.sentences.2.text")}</p>
+    </section>`;
+  const notes2 = `<section class="rp-box"><h4>읽을 때 주의</h4><ul class="rp-note">${R.limits.slice(0, 3).map((x, i) => `<li><span data-sct="review.limits.${i}">${esc(x)}</span></li>`).join("")}</ul></section>`;
+  const page2 = sheet(2, "목표 · 전망 · 대응", `${goal}${fcSec}${decSec}${respSec}${notes2}`);
+
+  /* ================= 3쪽 · 변화 판정 · 움직임 · 한계 ================= */
+  // 값이 없고 판정 · 근거 글이 같은 이어진 지표(같은 흐름)는 한 줄로 묶는다 — 줄마다 같은 문장이 되풀이되지 않게
+  const flowOf = (k) => (k.name.match(/^\[([^\]]*)\]/) || [])[1] || "";
+  const shownOf = (k) => !!(k.display && k.display.show && k.current && k.current.value != null);
+  const kgroups = [];
+  S.kpis.forEach((k, i) => {
+    const last = kgroups[kgroups.length - 1];
+    if (last && !shownOf(k) && !last.shown && flowOf(last.k) === flowOf(k) && last.k.verdict.code === k.verdict.code && last.k.verdict.reason === k.verdict.reason) last.names.push(k.name.replace(/^\[[^\]]*\]\s*/, ""));
+    else kgroups.push({ k, i, shown: shownOf(k), names: [k.name] });
+  });
+  const kpiRows = kgroups.map(({ k, i, shown, names }) => {
+    const p = `kpis.${i}`;
+    const val = (c, base) => (c && c.value != null ? `${num(`${base}.value`, 2)}%<span class="sub">${num(`${base}.numerator`)}/${num(`${base}.denominator`)}건</span>` : "—");
+    return `<tr><td class="l"><b>${esc(names.join(" · "))}</b></td><td>${shown ? val(k.current, p + ".current") : "값 없음"}</td><td>${val(k.previous, p + ".previous")}</td>
+      <td class="l nw">${U.verdictBadge(k.verdict.code)}</td><td class="l"><span data-sct="${p}.verdict.reason">${esc(k.verdict.reason)}</span></td></tr>`;
+  }).join("");
+  const kpiSec = `
+    <section>
+      ${h("변화 판정 — 이번 주와 지난 주", tag(false))}
+      <table class="rp-t"><thead><tr><th class="l">지표</th><th>이번 주</th><th>지난 주</th><th class="l">판정</th><th class="l">근거</th></tr></thead><tbody>${kpiRows}</tbody></table>
+    </section>`;
+  const wk = R.series.map((p, i) => `<tr><td class="nw">${esc(F.dateFull(p.as_of))} <span class="sub" style="display:inline">· ${p.batch_id ? esc(p.batch_id) : "사전 등록 때"} · 시작 후 ${num(`review.series.${i}.cycle_day`)}일</span></td><td>${num(`review.series.${i}.pending_review`)}</td><td>${num(`review.series.${i}.issue`)}</td><td><b>${num(`review.series.${i}.submit`)}</b></td><td>${num(`review.series.${i}.remaining_actual`)}</td><td>${num(`review.series.${i}.baseline`, 1)}</td></tr>`).join("");
+  const moveSec = `
+    <section>
+      ${h("어디서 움직였나 — 주별 누적", tag(false))}
+      <table class="rp-t"><thead><tr><th>기준일</th><th>검토 대기</th><th>발급 누적</th><th>제출 누적</th><th>목표까지(실제)</th><th>평소대로 가면</th></tr></thead><tbody>${wk}</tbody></table>
+      <p class="rp-line">${txt("forecast.items.0.headline.where.text")}</p>
+    </section>`;
+  const SG = FC.submit_groups, dimOf = (key) => SG.dims.findIndex((d) => d.key === key);
+  const grp = (key, title) => {
+    const di = dimOf(key); if (di < 0) return "";
+    const rows = SG.dims[di].groups.map((g, gi) => { const p = `forecast.items.0.submit_groups.dims.${di}.groups.${gi}`; return `<tr><td>${esc(g.name)}</td><td>${num(p + ".approved")}</td><td>${num(p + ".missed")}</td><td>${num(p + ".rate_pct", 1)}</td><td>${num(p + ".approved_now")}</td></tr>`; }).join("");
+    return `<div><div class="rp-h"><h3>${esc(title)}</h3></div><table class="rp-t"><thead><tr><th>집단</th><th>지난 승인</th><th>미제출</th><th>제출(%)</th><th>이번 승인</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  };
+  const grpSec = `
+    <section>
+      ${h("지난 3개 주기 미제출 — 집단 비교", tag(false))}
+      <div class="rp-two">${grp("program_type", "프로그램 유형")}${grp("region", "협정교 권역")}</div>
+      <p class="rp-line">지난 주기 합산: 승인 ${num("forecast.items.0.submit_groups.overall.approved")}${u} 가운데 미제출 ${num("forecast.items.0.submit_groups.overall.missed")}${u}(제출 ${num("forecast.items.0.submit_groups.overall.rate_pct", 1)}%) — 집단 차이가 유의수준 ${num("forecast.items.0.submit_groups.alpha", 2)}에서 유의한 곳은 ${num("forecast.items.0.submit_groups.found.length")}곳</p>
+    </section>`;
+  const lim = [];
+  S.limits.forEach((x, i) => { if (!x.metric && lim.length < 2) lim.push([`limits.${i}.text`, x.text]); });
+  FC.limits.forEach((x, i) => lim.push([`forecast.items.0.limits.${i}`, x]));
+  OP.limits.slice(0, 1).forEach((x, i) => lim.push([`options.limits.${i}`, x]));
+  const limSec = `
+    <section class="rp-box">
+      <h4>이 보고의 한계</h4>
+      <ul class="rp-note">
+        <li>협정교별 미제출 인원은 이 스냅샷에 없다 — 연락 대상의 협정교 수(${num(OPx + ".target.partners")}개)만 있다. 그래서 어느 협정교부터 연락할지는 이 보고로 정할 수 없다.</li>
+        ${lim.map(([p, t]) => `<li><span data-sct="${p}">${esc(t)}</span></li>`).join("")}
+      </ul>
+    </section>`;
+  const page3 = sheet(3, "변화 판정 · 한계", `${kpiSec}${moveSec}${grpSec}${limSec}`);
+
+  EA.html("#ea-page", `${page1}${page2}${page3}`);
+
+  // 쪽 넘침 점검 — 쪽 높이보다 내용이 길면 표시가 붙는다(PDF에도 찍혀 도구가 잡는다)
+  requestAnimationFrame(() => setTimeout(() => {
+    document.querySelectorAll(".rp-page").forEach((pg) => {
+      if (pg.scrollHeight > pg.clientHeight + 1) {
+        const top = pg.getBoundingClientRect().top;
+        const worst = [...pg.querySelectorAll("*")].map((el) => [el.getBoundingClientRect().bottom - top, el]).sort((a, b) => b[0] - a[0])[0];
+        const w = worst ? `${worst[1].tagName.toLowerCase()}${worst[1].id ? "#" + worst[1].id : ""}.${String(worst[1].className).split(" ")[0]} ${Math.round(worst[0])}/${pg.clientHeight}` : "";
+        pg.insertAdjacentHTML("afterbegin", `<div class="rp-over">쪽 넘침 ${Math.round(pg.scrollHeight - pg.clientHeight)}px · ${esc(w)}</div>`);
+      }
+    });
+  }, 200));
 });
 </script>
 </body>

@@ -6,57 +6,57 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --run-ink: #8fb2ff; --run-wash: #1b2742; } }
 :root[data-theme="dark"] { --run-ink: #8fb2ff; --run-wash: #1b2742; }
 :root {
-  --bg: #F3F5F9;
-  --nav-bg: #10264A;
-  --nav-ink: #C9D4E8;
-  --nav-line: #2C4A7B;
-  --nav-active: #1B3A6B;
-  --accent: #244A8C;
-  --accent-ink: #244A8C;
-  --accent-wash: #E7ECF5;
-  --focus: #244A8C;
-  --ink-3: #5B6373;
-  --surface-3: #E7ECF5;
-  --brand-tint: #E7ECF5;
-  --brand-heading: #10264A;
-  --brand-action-hover: #183769;
-  --brand-nav-mark: #8FB4F0;
+  --bg: #F2F6F5;
+  --nav-bg: #0F4C4A;
+  --nav-ink: #CBE3E1;
+  --nav-line: #2A6663;
+  --nav-active: #176360;
+  --accent: #0F6B68;
+  --accent-ink: #0F6B68;
+  --accent-wash: #E2EFEE;
+  --focus: #0F6B68;
+  --ink-3: #586869;
+  --surface-3: #E2EFEE;
+  --brand-tint: #E2EFEE;
+  --brand-heading: #0F4C4A;
+  --brand-action-hover: #0B5553;
+  --brand-nav-mark: #7FD8D2;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0E1119;
-    --nav-bg: #0B1A33;
-    --nav-ink: #B8C6DE;
-    --nav-line: #1E3559;
-    --nav-active: #16294A;
-    --accent: #7FA6E8;
-    --accent-ink: #7FA6E8;
-    --accent-wash: #1B2C4B;
-    --focus: #7FA6E8;
-    --ink-3: #9AA2B0;
-    --surface-3: #1B2C4B;
-    --brand-tint: #1B2C4B;
-    --brand-heading: #D6E2F6;
-    --brand-action-hover: #A6C3F2;
-    --brand-nav-mark: #8FB4F0;
+    --bg: #0E1413;
+    --nav-bg: #0A2E2D;
+    --nav-ink: #B9D6D4;
+    --nav-line: #1C4D4A;
+    --nav-active: #124542;
+    --accent: #6FCFC8;
+    --accent-ink: #6FCFC8;
+    --accent-wash: #173E3C;
+    --focus: #6FCFC8;
+    --ink-3: #9AA7A6;
+    --surface-3: #173E3C;
+    --brand-tint: #173E3C;
+    --brand-heading: #D3EEEC;
+    --brand-action-hover: #9BE0DB;
+    --brand-nav-mark: #7FD8D2;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0E1119;
-  --nav-bg: #0B1A33;
-  --nav-ink: #B8C6DE;
-  --nav-line: #1E3559;
-  --nav-active: #16294A;
-  --accent: #7FA6E8;
-  --accent-ink: #7FA6E8;
-  --accent-wash: #1B2C4B;
-  --focus: #7FA6E8;
-  --ink-3: #9AA2B0;
-  --surface-3: #1B2C4B;
-  --brand-tint: #1B2C4B;
-  --brand-heading: #D6E2F6;
-  --brand-action-hover: #A6C3F2;
-  --brand-nav-mark: #8FB4F0;
+  --bg: #0E1413;
+  --nav-bg: #0A2E2D;
+  --nav-ink: #B9D6D4;
+  --nav-line: #1C4D4A;
+  --nav-active: #124542;
+  --accent: #6FCFC8;
+  --accent-ink: #6FCFC8;
+  --accent-wash: #173E3C;
+  --focus: #6FCFC8;
+  --ink-3: #9AA7A6;
+  --surface-3: #173E3C;
+  --brand-tint: #173E3C;
+  --brand-heading: #D3EEEC;
+  --brand-action-hover: #9BE0DB;
+  --brand-nav-mark: #7FD8D2;
 }
 
 /* 제목 · 큰 숫자 글꼴 */
@@ -96,6 +96,10 @@ a:hover, .card__link:hover { color: var(--brand-action-hover); }
 .brand-name { color: var(--nav-ink-strong); font-weight: 700; font-size: 18px; line-height: 1.3; white-space: nowrap; }
 .brand-logo { display: block; height: 28px; max-width: 180px; }
 .brand-line { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+/* 머리말의 «이번 주 보고서 PDF» 링크 — 단추처럼 보이되 판정색은 쓰지 않는다 */
+.brand-pdf { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--accent); border-radius: var(--r-pill, 99px); color: var(--accent-ink); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.brand-pdf:hover { background: var(--brand-tint); color: var(--brand-action-hover); }
+@media print { .brand-pdf { display: none; } }
 
 /* 보는 사람 · 만드는 사람(brand.yaml audience) */
 :root[data-audience="viewer"] .for-maker, :root[data-audience="viewer"] .nav__foot, :root[data-audience="viewer"] details.sql { display: none !important; }

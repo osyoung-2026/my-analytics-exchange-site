@@ -2,7 +2,7 @@
  "schema_version": "1.5",
  "cycle": "monthly",
  "title": "국제교류 총 현황",
- "generated_at": "2026-12-12T17:44:35+09:00",
+ "generated_at": "2026-12-22T21:12:36+09:00",
  "data_cutoff": "2027-01-17",
  "modules": {
   "change": true,
@@ -262,7 +262,7 @@
       "why": "시작 당일이나 다음 날 제출한 지원서면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -455,7 +455,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -636,7 +636,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1159,7 +1159,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1339,7 +1339,7 @@
       "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1524,7 +1524,7 @@
       "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T17:44:35+09:00",
+    "snapshot_at": "2026-12-22T21:12:36+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   }
@@ -4742,5 +4742,5 @@
    ]
   }
  },
- "run_seconds": 1.49
+ "run_seconds": 1.72
 }

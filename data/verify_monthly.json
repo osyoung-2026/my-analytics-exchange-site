@@ -1,6 +1,6 @@
 {
  "cycle": "monthly",
- "snapshot_generated_at": "2026-12-12T17:44:35+09:00",
+ "snapshot_generated_at": "2026-12-22T21:12:36+09:00",
  "period": "2026-12",
  "verifier": "tools/verify_exchange.py",
  "checked": 1616,
