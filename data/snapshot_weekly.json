@@ -2,7 +2,7 @@
  "schema_version": "1.5",
  "cycle": "weekly",
  "title": "국제교류 총 현황",
- "generated_at": "2026-12-22T21:12:17+09:00",
+ "generated_at": "2026-12-22T21:20:24+09:00",
  "data_cutoff": "2027-01-17",
  "modules": {
   "change": true,
@@ -551,7 +551,7 @@
       "why": "시작 당일이나 다음 날 제출한 지원서면 참"
      }
     ],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -977,7 +977,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1427,7 +1427,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1871,7 +1871,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -2302,7 +2302,7 @@
       "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -2737,7 +2737,7 @@
       "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-22T21:12:17+09:00",
+    "snapshot_at": "2026-12-22T21:20:24+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   }
@@ -13557,7 +13557,7 @@
    "text": "실험 판정은 주기와 관계없이 데이터 마감일(2027-01-17)까지의 데이터로 했다"
   }
  ],
- "human_note": "12/22 미제출 16명에게 개별 안내를 보냈고, 일부 협정교에서 학생들이 재정 서류를 준비 중이라는 회신이 있었습니다. 지연 원인은 확인 중입니다.",
+ "human_note": "이번 주 미제출 16명에게 개별 안내를 보냈고, 일부 협정교에서 학생들이 재정 서류를 준비 중이라는 회신이 있었습니다. 지연 원인은 확인 중입니다.",
  "rules_snapshot": {
   "change": {
    "labels": {
@@ -13647,5 +13647,5 @@
    ]
   }
  },
- "run_seconds": 6.0
+ "run_seconds": 2.11
 }
