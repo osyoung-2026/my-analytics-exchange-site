@@ -209,6 +209,7 @@ EA.boot({ id: "schedule", title: "일정과 영향", group: "전망" }, (v) => {
 
   EA.html("#ea-page", `
     ${head}
+    ${(v.raw.review && v.raw.review.ok) ? `<section class="section">${U.flowStrip(v.raw.review.flow, "schedule")}</section>` : ""}
     <section class="section">
       ${U.sectionHead("핵심 숫자", `기준일 ${F.dateFull(S.as_of)} · ${S.cycle_id} 주기 시작 후 ${S.cycle_day}일째 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
       <div class="numgrid">${cardBase}${cardReview}${cardNeed}${cardDead}</div>

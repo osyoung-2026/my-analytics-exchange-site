@@ -206,6 +206,7 @@ EA.boot({ id: "plan", title: "이슈와 대응안", group: "전망" }, (v) => {
 
   EA.html("#ea-page", `
     ${head}
+    ${(v.raw.review && v.raw.review.ok) ? `<section class="section">${U.flowStrip(v.raw.review.flow, "plan")}</section>` : ""}
     <section class="section">
       ${U.sectionHead("핵심 숫자", `무대응 전망에서 대응 후까지 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
       <div class="numgrid">${numStart}${numI1}${numI2}${numEnd}</div>

@@ -17,6 +17,7 @@
 
   EA.PAGES = [
     { group: "전망", items: [
+      { id: "review", href: "review.html", label: "주간 리뷰", icon: "doc" },
       { id: "pace", href: "pace.html", label: "목표 페이스", icon: "target" },
       { id: "schedule", href: "schedule.html", label: "일정과 영향", icon: "run" },
       { id: "plan", href: "plan.html", label: "이슈와 대응안", icon: "flask" } ] },
@@ -720,6 +721,11 @@
   EA.bootNotBuilt = (page, key) => EA.boot(page, () => { EA.html("#ea-page", `<section class="card">${U.notBuilt(key)}</section>`); });
   U.emptyState = (o) => `<div class="empty"><div class="empty__icon">${EA.icon(o.icon || "empty")}</div><div class="empty__title">${esc(o.title)}</div>${o.body ? `<div class="empty__body">${o.body}</div>` : ""}</div>`;
   U.summary = (sentences) => `<ol class="summary">${sentences.map((s) => `<li><span>${esc(s)}</span></li>`).join("")}</ol>`;
+  /** 전망 묶음의 흐름 띠 — 스냅샷 review.flow(네 칸)를 그대로 그린다. current: 이 페이지의 id(review · pace · schedule · plan). review 절이 없으면 빈 문자열 */
+  U.flowStrip = (flow, current) => !flow || !flow.length ? "" : `<ol class="flow" aria-label="전망 묶음의 흐름">${flow.map((f, i) => `
+    <li style="display:contents"><a class="flow__step" href="${esc(EA.link(f.href))}"${f.id === current ? ' aria-current="page"' : ""}>
+      <span class="flow__n">${i + 1}단계</span><span class="flow__name">${esc(f.label)}</span><span class="flow__q">${esc(f.question)}</span>
+      <span class="flow__line" data-sct="review.flow.${i}.line">${esc(f.line)}</span></a></li>`).join("")}</ol>`;
   U.sectionHead = (title, desc, aside) => `<div class="section__head"><div><h2>${esc(title)}</h2>${desc ? `<p class="section__desc">${esc(desc)}</p>` : ""}</div>${aside || ""}</div>`;
   U.kv = (pairs) => `<dl class="kv">${pairs.map(([k, v, small, attrs]) => `<div><dt>${esc(k)}</dt><dd${attrs ? " " + attrs : ""}>${v}${small ? `<small>${esc(small)}</small>` : ""}</dd></div>`).join("")}</dl>`;
   U.chips = (items, current, attr) => `<div class="chips" role="group">${items.map((i) => `<button type="button" class="chip" data-${attr}="${esc(i.id)}" aria-pressed="${i.id === current}">${esc(i.label)}</button>`).join("")}</div>`;

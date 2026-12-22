@@ -178,6 +178,7 @@ EA.boot({ id: "pace", title: "목표 페이스", group: "전망" }, (v) => {
 
   EA.html("#ea-page", `
     ${head}
+    ${(v.raw.review && v.raw.review.ok) ? `<section class="section">${U.flowStrip(v.raw.review.flow, "pace")}</section>` : ""}
     <section class="section">
       ${U.sectionHead("핵심 숫자", `기준일 ${F.dateFull(it.as_of)} · ${it.cycle_id} 주기 시작(${F.dateFull(it.cycle_start)}) 후 ${day}일째 · 목표 ${F.num(T.value)}${u}(${T.kind})`)}
       <div class="numgrid">${nowCard}${baseCard}${scenCard}${needCard}</div>

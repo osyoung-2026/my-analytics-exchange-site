@@ -1,9 +1,9 @@
 {
- "schema_version": "1.3",
+ "schema_version": "1.5",
  "cycle": "monthly",
  "title": "국제교류 총 현황",
- "generated_at": "2026-12-12T16:34:18+09:00",
- "data_cutoff": "2026-11-29",
+ "generated_at": "2026-12-12T17:44:35+09:00",
+ "data_cutoff": "2027-01-17",
  "modules": {
   "change": true,
   "segments": true,
@@ -12,21 +12,21 @@
   "forecast": false,
   "schedule": false,
   "issues": false,
-  "plan": false
+  "plan": false,
+  "review": false,
+  "options": false
  },
  "period": {
-  "start": "2026-10-01",
-  "end": "2026-10-31",
-  "label": "2026-10"
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "label": "2026-12"
  },
  "previous_period": {
-  "start": "2026-09-01",
-  "end": "2026-09-30",
-  "label": "2026-09"
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "label": "2026-11"
  },
  "history_periods": [
-  "2025-10-01",
-  "2025-11-01",
   "2025-12-01",
   "2026-01-01",
   "2026-02-01",
@@ -36,7 +36,9 @@
   "2026-06-01",
   "2026-07-01",
   "2026-08-01",
-  "2026-09-01"
+  "2026-09-01",
+  "2026-10-01",
+  "2026-11-01"
  ],
  "source": {
   "workspace": "workspace/",
@@ -55,22 +57,22 @@
  },
  "summary": {
   "verdict_counts": {
-   "노이즈": 1,
-   "판단 보류": 5
+   "판단 보류": 5,
+   "노이즈": 1
   },
   "facts": [
-   "[아웃바운드] 지원 완료율 67.43% (지난 주기 64.34%) — 노이즈",
-   "[아웃바운드] 내부 선발 합격률 66.67% (지난 주기 값 없음) — 판단 보류",
-   "[아웃바운드] 협정교 수락률 값 없음 (지난 주기 값 없음) — 판단 보류",
-   "[인바운드] 서류 보완 요청률 값 없음 (지난 주기 값 없음) — 판단 보류",
-   "[인바운드] 입학허가서 기한 내 발급률 값 없음 (지난 주기 값 없음) — 판단 보류",
+   "[아웃바운드] 지원 완료율 값 없음 (지난 주기 값 없음) — 판단 보류",
+   "[아웃바운드] 내부 선발 합격률 값 없음 (지난 주기 표본 부족) — 판단 보류",
+   "[아웃바운드] 협정교 수락률 값 없음 (지난 주기 79.26%) — 판단 보류",
+   "[인바운드] 서류 보완 요청률 53.33% (지난 주기 43.65%) — 노이즈",
+   "[인바운드] 입학허가서 기한 내 발급률 73.87% (지난 주기 값 없음) — 판단 보류",
    "[인바운드] 비자 서류 기한 내 제출률 값 없음 (지난 주기 값 없음) — 판단 보류"
   ],
   "gray_kpis": [],
   "hidden_kpis": [
+   "out_application_completion_rate",
+   "out_selection_rate",
    "out_partner_accept_rate",
-   "in_doc_supplement_rate",
-   "in_coe_timely_rate",
    "in_visa_docs_on_time_rate"
   ],
   "experiments_changed": []
@@ -83,77 +85,14 @@
    "purpose": "그 기간에 지원을 시작한 건 가운데, 시작 당일이나 다음 날 지원서를 제출한 건의 비율",
    "type": "ratio",
    "kind": "proportion",
-   "current": {
-    "value": 67.42857142857143,
-    "numerator": 118,
-    "denominator": 175
-   },
-   "previous": {
-    "value": 64.33566433566433,
-    "numerator": 92,
-    "denominator": 143
-   },
+   "current": {},
+   "previous": {},
    "coverage_start": null,
    "change": {
-    "abs": 3.0929070929070974,
-    "rel_pct": 4.807453416149077
+    "abs": null,
+    "rel_pct": null
    },
    "history": [
-    {
-     "period": "2025-10-01",
-     "value": 72.77486910994764,
-     "numerator": 139,
-     "denominator": 191
-    },
-    {
-     "period": "2025-11-01"
-    },
-    {
-     "period": "2025-12-01"
-    },
-    {
-     "period": "2026-01-01"
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01",
-     "value": 69.23076923076923,
-     "numerator": 81,
-     "denominator": 117
-    },
-    {
-     "period": "2026-04-01",
-     "value": 67.9144385026738,
-     "numerator": 127,
-     "denominator": 187
-    },
-    {
-     "period": "2026-05-01"
-    },
-    {
-     "period": "2026-06-01"
-    },
-    {
-     "period": "2026-07-01"
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01",
-     "value": 64.33566433566433,
-     "numerator": 92,
-     "denominator": 143
-    }
-   ],
-   "history_mean": 68.56393529476375,
-   "history_n": 4,
-   "trend": [
-    {
-     "period": "2025-11-01"
-    },
     {
      "period": "2025-12-01"
     },
@@ -198,12 +137,67 @@
      "value": 67.42857142857143,
      "numerator": 118,
      "denominator": 175
+    },
+    {
+     "period": "2026-11-01"
+    }
+   ],
+   "history_mean": 67.2273608744197,
+   "history_n": 4,
+   "trend": [
+    {
+     "period": "2026-01-01"
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01",
+     "value": 69.23076923076923,
+     "numerator": 81,
+     "denominator": 117
+    },
+    {
+     "period": "2026-04-01",
+     "value": 67.9144385026738,
+     "numerator": 127,
+     "denominator": 187
+    },
+    {
+     "period": "2026-05-01"
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-07-01"
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01",
+     "value": 64.33566433566433,
+     "numerator": 92,
+     "denominator": 143
+    },
+    {
+     "period": "2026-10-01",
+     "value": 67.42857142857143,
+     "numerator": 118,
+     "denominator": 175
+    },
+    {
+     "period": "2026-11-01"
+    },
+    {
+     "period": "2026-12-01"
     }
    ],
    "verdict": {
-    "code": "noise",
-    "label": "노이즈",
-    "reason": "두 비율 검정 p = 0.562 ≥ 유의수준 0.05",
+    "code": "hold",
+    "label": "판단 보류",
+    "reason": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
     "flags": [],
     "checks": {
      "observation": {
@@ -211,368 +205,42 @@
       "complete": true,
       "matured": true,
       "maturity_days": 1,
-      "ready_date": "2026-11-01",
+      "ready_date": "2027-01-01",
       "table": "out_applications",
-      "latest": "2026-11-29",
-      "why": "out_applications 최신 2026-11-29, 주기 끝 2026-10-31 이후 성숙 기간 1일 경과(확정일 2026-11-01)"
+      "latest": "2027-01-17",
+      "why": "out_applications 최신 2027-01-17, 주기 끝 2026-12-31 이후 성숙 기간 1일 경과(확정일 2027-01-01)"
      },
      "sample": {
-      "ok": true,
+      "ok": false,
       "min_sample": 50,
-      "denominator": 175,
-      "previous_denominator": 143,
+      "denominator": null,
+      "previous_denominator": null,
       "min_events": 10,
-      "why": "분모 이번 175 · 지난 143 (최소 표본 50), 분자와 나머지 모두 10 이상"
+      "no_activity": "current",
+      "activity_label": "이번 달 해당 업무 없음",
+      "why": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
      },
      "chance": {
       "method": "two_proportion_z",
       "ci_level": 0.95,
       "alpha": 0.05,
-      "diff_pp": 3.0929070929070934,
-      "ci_pp": [
-       -7.387925244004402,
-       13.57373942981859
-      ],
-      "z": 0.5793565915957882,
-      "p": 0.5623485074551313,
-      "significant": false
-     },
-     "confounding": {
-      "method": "mix_rate_decomposition",
-      "threshold": 0.7,
-      "flag": false,
-      "top": {
-       "dim": "partners.region",
-       "mix_pp": -1.596190084425379,
-       "rate_pp": 4.689097177332472,
-       "total_pp": 3.0929070929070974,
-       "mix_share": 0.2539565843135324
-      },
-      "by_dim": [
-       {
-        "dim": "partners.region",
-        "mix_pp": -1.596190084425379,
-        "rate_pp": 4.689097177332472,
-        "total_pp": 3.0929070929070974,
-        "mix_share": 0.2539565843135324,
-        "n_rated": 1,
-        "n_opposite": 1,
-        "reversal": false
-       },
-       {
-        "dim": "program_type",
-        "mix_pp": -0.1848150291348051,
-        "rate_pp": 3.277722122041894,
-        "total_pp": 3.0929070929070974,
-        "mix_share": 0.05337560900162416,
-        "n_rated": 1,
-        "n_opposite": 0,
-        "reversal": false
-       }
-      ]
+      "skipped": true
      }
     },
     "evidence": [
-     "이번 주기 67.43% · 지난 주기 64.34% — 차이 +3.09%p",
-     "데이터 성숙도: out_applications 최신 2026-11-29, 주기 끝 2026-10-31 이후 성숙 기간 1일 경과(확정일 2026-11-01)",
-     "표본: 분모 이번 175 · 지난 143 (최소 표본 50), 분자와 나머지 모두 10 이상",
-     "두 비율 검정: 차이 +3.09%p, 95% 구간 [−7.39, +13.57]%p, z = 0.58, p = 0.562 (유의수준 0.05)"
+     "데이터 성숙도: out_applications 최신 2027-01-17, 주기 끝 2026-12-31 이후 성숙 기간 1일 경과(확정일 2027-01-01)",
+     "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
     ]
    },
    "display": {
-    "show": true,
+    "show": false,
     "gray": false,
     "blocked_tables": [],
-    "status": "미확인",
-    "reason": "임계값이 없습니다",
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
     "color": "#757575"
    },
-   "segments": [
-    {
-     "dim": "partners.region",
-     "n_segments": 6,
-     "delta": 3.0929070929070974,
-     "sum_of_contributions": 3.0929070929070894,
-     "top": [
-      {
-       "segment": "북미",
-       "value": null,
-       "previous": null,
-       "contribution": 8.879120879120878,
-       "share_of_change": 2.8708010335917264,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 29,
-       "denominator": 41,
-       "previous_numerator": 11,
-       "previous_denominator": 24,
-       "weight": 0.2342857142857143,
-       "previous_weight": 0.16783216783216784,
-       "sample_ok": false
-      },
-      {
-       "segment": "유럽",
-       "value": 62.96296296296296,
-       "previous": 69.23076923076923,
-       "contribution": -5.746253746253749,
-       "share_of_change": -1.8578811369509025,
-       "rate": 62.96296296296296,
-       "previous_rate": 69.23076923076923,
-       "numerator": 34,
-       "denominator": 54,
-       "previous_numerator": 36,
-       "previous_denominator": 52,
-       "weight": 0.30857142857142855,
-       "previous_weight": 0.36363636363636365,
-       "sample_ok": true
-      },
-      {
-       "segment": "중국",
-       "value": null,
-       "previous": null,
-       "contribution": -0.7072927072927073,
-       "share_of_change": -0.22868217054263534,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 11,
-       "denominator": 19,
-       "previous_numerator": 10,
-       "previous_denominator": 15,
-       "weight": 0.10857142857142857,
-       "previous_weight": 0.1048951048951049,
-       "sample_ok": false
-      }
-     ],
-     "all": [
-      {
-       "segment": "북미",
-       "value": null,
-       "previous": null,
-       "contribution": 8.879120879120878,
-       "share_of_change": 2.8708010335917264,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 29,
-       "denominator": 41,
-       "previous_numerator": 11,
-       "previous_denominator": 24,
-       "weight": 0.2342857142857143,
-       "previous_weight": 0.16783216783216784,
-       "sample_ok": false
-      },
-      {
-       "segment": "유럽",
-       "value": 62.96296296296296,
-       "previous": 69.23076923076923,
-       "contribution": -5.746253746253749,
-       "share_of_change": -1.8578811369509025,
-       "rate": 62.96296296296296,
-       "previous_rate": 69.23076923076923,
-       "numerator": 34,
-       "denominator": 54,
-       "previous_numerator": 36,
-       "previous_denominator": 52,
-       "weight": 0.30857142857142855,
-       "previous_weight": 0.36363636363636365,
-       "sample_ok": true
-      },
-      {
-       "segment": "중국",
-       "value": null,
-       "previous": null,
-       "contribution": -0.7072927072927073,
-       "share_of_change": -0.22868217054263534,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 11,
-       "denominator": 19,
-       "previous_numerator": 10,
-       "previous_denominator": 15,
-       "weight": 0.10857142857142857,
-       "previous_weight": 0.1048951048951049,
-       "sample_ok": false
-      },
-      {
-       "segment": "동남아",
-       "value": null,
-       "previous": null,
-       "contribution": 0.5634365634365632,
-       "share_of_change": 0.18217054263565857,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 12,
-       "denominator": 14,
-       "previous_numerator": 9,
-       "previous_denominator": 13,
-       "weight": 0.08,
-       "previous_weight": 0.09090909090909091,
-       "sample_ok": false
-      },
-      {
-       "segment": "오세아니아",
-       "value": null,
-       "previous": null,
-       "contribution": 0.18781218781218773,
-       "share_of_change": 0.06072351421188619,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 4,
-       "denominator": 7,
-       "previous_numerator": 3,
-       "previous_denominator": 5,
-       "weight": 0.04,
-       "previous_weight": 0.03496503496503497,
-       "sample_ok": false
-      },
-      {
-       "segment": "일본",
-       "value": null,
-       "previous": null,
-       "contribution": -0.08391608391608296,
-       "share_of_change": -0.027131782945736087,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 28,
-       "denominator": 40,
-       "previous_numerator": 23,
-       "previous_denominator": 34,
-       "weight": 0.22857142857142856,
-       "previous_weight": 0.23776223776223776,
-       "sample_ok": false
-      }
-     ],
-     "decomposition": {
-      "mix_pp": -1.596190084425379,
-      "rate_pp": 4.689097177332472,
-      "total_pp": 3.0929070929070974,
-      "mix_share": 0.2539565843135324
-     },
-     "refs": [
-      "out_applications.started_date",
-      "out_applications.제출_1일안",
-      "partners.region"
-     ],
-     "followups": []
-    },
-    {
-     "dim": "program_type",
-     "n_segments": 3,
-     "delta": 3.0929070929070974,
-     "sum_of_contributions": 3.0929070929070903,
-     "top": [
-      {
-       "segment": "교환",
-       "value": 66.38655462184873,
-       "previous": 61.29032258064516,
-       "contribution": 5.282717282717281,
-       "share_of_change": 1.7080103359173096,
-       "rate": 66.38655462184873,
-       "previous_rate": 61.29032258064516,
-       "numerator": 79,
-       "denominator": 119,
-       "previous_numerator": 57,
-       "previous_denominator": 93,
-       "weight": 0.68,
-       "previous_weight": 0.6503496503496503,
-       "sample_ok": true
-      },
-      {
-       "segment": "단기",
-       "value": null,
-       "previous": null,
-       "contribution": -3.2567432567432566,
-       "share_of_change": -1.0529715762273886,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 20,
-       "denominator": 31,
-       "previous_numerator": 21,
-       "previous_denominator": 27,
-       "weight": 0.17714285714285713,
-       "previous_weight": 0.1888111888111888,
-       "sample_ok": false
-      },
-      {
-       "segment": "방문",
-       "value": null,
-       "previous": null,
-       "contribution": 1.0669330669330666,
-       "share_of_change": 0.3449612403100769,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 19,
-       "denominator": 25,
-       "previous_numerator": 14,
-       "previous_denominator": 23,
-       "weight": 0.14285714285714285,
-       "previous_weight": 0.16083916083916083,
-       "sample_ok": false
-      }
-     ],
-     "all": [
-      {
-       "segment": "교환",
-       "value": 66.38655462184873,
-       "previous": 61.29032258064516,
-       "contribution": 5.282717282717281,
-       "share_of_change": 1.7080103359173096,
-       "rate": 66.38655462184873,
-       "previous_rate": 61.29032258064516,
-       "numerator": 79,
-       "denominator": 119,
-       "previous_numerator": 57,
-       "previous_denominator": 93,
-       "weight": 0.68,
-       "previous_weight": 0.6503496503496503,
-       "sample_ok": true
-      },
-      {
-       "segment": "단기",
-       "value": null,
-       "previous": null,
-       "contribution": -3.2567432567432566,
-       "share_of_change": -1.0529715762273886,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 20,
-       "denominator": 31,
-       "previous_numerator": 21,
-       "previous_denominator": 27,
-       "weight": 0.17714285714285713,
-       "previous_weight": 0.1888111888111888,
-       "sample_ok": false
-      },
-      {
-       "segment": "방문",
-       "value": null,
-       "previous": null,
-       "contribution": 1.0669330669330666,
-       "share_of_change": 0.3449612403100769,
-       "rate": null,
-       "previous_rate": null,
-       "numerator": 19,
-       "denominator": 25,
-       "previous_numerator": 14,
-       "previous_denominator": 23,
-       "weight": 0.14285714285714285,
-       "previous_weight": 0.16083916083916083,
-       "sample_ok": false
-      }
-     ],
-     "decomposition": {
-      "mix_pp": -0.1848150291348051,
-      "rate_pp": 3.277722122041894,
-      "total_pp": 3.0929070929070974,
-      "mix_share": 0.05337560900162416
-     },
-     "refs": [
-      "out_applications.program_type",
-      "out_applications.started_date",
-      "out_applications.제출_1일안"
-     ],
-     "followups": []
-    }
-   ],
+   "segments": [],
    "lineage": {
     "definition_file": "workspace/semantic/metrics/out_application_completion_rate.yaml",
     "tables": [
@@ -594,7 +262,7 @@
       "why": "시작 당일이나 다음 날 제출한 지원서면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -605,76 +273,18 @@
    "purpose": "그 기간에 심사 결과를 통보한 건 가운데 선발된 건의 비율",
    "type": "ratio",
    "kind": "proportion",
-   "current": {
-    "value": 66.66666666666667,
-    "numerator": 182,
-    "denominator": 273
+   "current": {},
+   "previous": {
+    "value": null,
+    "numerator": 6,
+    "denominator": 7
    },
-   "previous": {},
    "coverage_start": null,
    "change": {
     "abs": null,
     "rel_pct": null
    },
    "history": [
-    {
-     "period": "2025-10-01",
-     "value": 71.02473498233215,
-     "numerator": 201,
-     "denominator": 283
-    },
-    {
-     "period": "2025-11-01",
-     "value": null,
-     "numerator": 1,
-     "denominator": 1
-    },
-    {
-     "period": "2025-12-01"
-    },
-    {
-     "period": "2026-01-01"
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01"
-    },
-    {
-     "period": "2026-04-01",
-     "value": 66.39676113360323,
-     "numerator": 164,
-     "denominator": 247
-    },
-    {
-     "period": "2026-05-01",
-     "value": null,
-     "numerator": 11,
-     "denominator": 17
-    },
-    {
-     "period": "2026-06-01"
-    },
-    {
-     "period": "2026-07-01"
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01"
-    }
-   ],
-   "history_mean": 68.71074805796769,
-   "history_n": 2,
-   "trend": [
-    {
-     "period": "2025-11-01",
-     "value": null,
-     "numerator": 1,
-     "denominator": 1
-    },
     {
      "period": "2025-12-01"
     },
@@ -716,12 +326,70 @@
      "value": 66.66666666666667,
      "numerator": 182,
      "denominator": 273
+    },
+    {
+     "period": "2026-11-01",
+     "value": null,
+     "numerator": 6,
+     "denominator": 7
+    }
+   ],
+   "history_mean": 66.53171390013495,
+   "history_n": 2,
+   "trend": [
+    {
+     "period": "2026-01-01"
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01"
+    },
+    {
+     "period": "2026-04-01",
+     "value": 66.39676113360323,
+     "numerator": 164,
+     "denominator": 247
+    },
+    {
+     "period": "2026-05-01",
+     "value": null,
+     "numerator": 11,
+     "denominator": 17
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-07-01"
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01"
+    },
+    {
+     "period": "2026-10-01",
+     "value": 66.66666666666667,
+     "numerator": 182,
+     "denominator": 273
+    },
+    {
+     "period": "2026-11-01",
+     "value": null,
+     "numerator": 6,
+     "denominator": 7
+    },
+    {
+     "period": "2026-12-01"
     }
    ],
    "verdict": {
     "code": "hold",
     "label": "판단 보류",
-    "reason": "지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다",
+    "reason": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
     "flags": [],
     "checks": {
      "observation": {
@@ -729,20 +397,20 @@
       "complete": true,
       "matured": true,
       "maturity_days": 0,
-      "ready_date": "2026-10-31",
+      "ready_date": "2026-12-31",
       "table": "out_applications",
-      "latest": "2026-11-29",
-      "why": "out_applications 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음"
+      "latest": "2027-01-17",
+      "why": "out_applications 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음"
      },
      "sample": {
       "ok": false,
       "min_sample": 50,
-      "denominator": 273,
-      "previous_denominator": null,
+      "denominator": null,
+      "previous_denominator": 7,
       "min_events": 10,
-      "no_activity": "previous",
-      "activity_label": "지난 달 해당 업무 없음",
-      "why": "지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다"
+      "no_activity": "current",
+      "activity_label": "이번 달 해당 업무 없음",
+      "why": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
      },
      "chance": {
       "method": "two_proportion_z",
@@ -752,16 +420,16 @@
      }
     },
     "evidence": [
-     "데이터 성숙도: out_applications 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음",
-     "해당 업무: 지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다"
+     "데이터 성숙도: out_applications 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음",
+     "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
     ]
    },
    "display": {
-    "show": true,
+    "show": false,
     "gray": false,
     "blocked_tables": [],
-    "status": "미확인",
-    "reason": "임계값이 없습니다",
+    "status": "값 없음",
+    "reason": "이번 주기 값이 없습니다",
     "color": "#757575"
    },
    "segments": [],
@@ -787,7 +455,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -799,65 +467,17 @@
    "type": "ratio",
    "kind": "proportion",
    "current": {},
-   "previous": {},
+   "previous": {
+    "value": 79.25531914893617,
+    "numerator": 149,
+    "denominator": 188
+   },
    "coverage_start": null,
    "change": {
     "abs": null,
     "rel_pct": null
    },
    "history": [
-    {
-     "period": "2025-10-01"
-    },
-    {
-     "period": "2025-11-01",
-     "value": 83.16831683168317,
-     "numerator": 168,
-     "denominator": 202
-    },
-    {
-     "period": "2025-12-01"
-    },
-    {
-     "period": "2026-01-01"
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01"
-    },
-    {
-     "period": "2026-04-01"
-    },
-    {
-     "period": "2026-05-01",
-     "value": 80.57142857142857,
-     "numerator": 141,
-     "denominator": 175
-    },
-    {
-     "period": "2026-06-01"
-    },
-    {
-     "period": "2026-07-01"
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01"
-    }
-   ],
-   "history_mean": 81.86987270155586,
-   "history_n": 2,
-   "trend": [
-    {
-     "period": "2025-11-01",
-     "value": 83.16831683168317,
-     "numerator": 168,
-     "denominator": 202
-    },
     {
      "period": "2025-12-01"
     },
@@ -893,6 +513,58 @@
     },
     {
      "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01",
+     "value": 79.25531914893617,
+     "numerator": 149,
+     "denominator": 188
+    }
+   ],
+   "history_mean": 79.91337386018236,
+   "history_n": 2,
+   "trend": [
+    {
+     "period": "2026-01-01"
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01"
+    },
+    {
+     "period": "2026-04-01"
+    },
+    {
+     "period": "2026-05-01",
+     "value": 80.57142857142857,
+     "numerator": 141,
+     "denominator": 175
+    },
+    {
+     "period": "2026-06-01"
+    },
+    {
+     "period": "2026-07-01"
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01"
+    },
+    {
+     "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01",
+     "value": 79.25531914893617,
+     "numerator": 149,
+     "denominator": 188
+    },
+    {
+     "period": "2026-12-01"
     }
    ],
    "verdict": {
@@ -906,16 +578,16 @@
       "complete": true,
       "matured": true,
       "maturity_days": 0,
-      "ready_date": "2026-10-31",
+      "ready_date": "2026-12-31",
       "table": "out_applications",
-      "latest": "2026-11-29",
-      "why": "out_applications 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음"
+      "latest": "2027-01-17",
+      "why": "out_applications 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음"
      },
      "sample": {
       "ok": false,
       "min_sample": 30,
       "denominator": null,
-      "previous_denominator": null,
+      "previous_denominator": 188,
       "min_events": 10,
       "no_activity": "current",
       "activity_label": "이번 달 해당 업무 없음",
@@ -929,7 +601,7 @@
      }
     },
     "evidence": [
-     "데이터 성숙도: out_applications 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음",
+     "데이터 성숙도: out_applications 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음",
      "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
     ]
    },
@@ -964,7 +636,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -975,72 +647,22 @@
    "purpose": "그 기간에 서류 검토를 마친 건 가운데 보완을 요청한 건의 비율",
    "type": "ratio",
    "kind": "proportion",
-   "current": {},
-   "previous": {},
+   "current": {
+    "value": 53.333333333333336,
+    "numerator": 16,
+    "denominator": 30
+   },
+   "previous": {
+    "value": 43.646408839779006,
+    "numerator": 79,
+    "denominator": 181
+   },
    "coverage_start": null,
    "change": {
-    "abs": null,
-    "rel_pct": null
+    "abs": 9.68692449355433,
+    "rel_pct": 22.19409282700422
    },
    "history": [
-    {
-     "period": "2025-10-01"
-    },
-    {
-     "period": "2025-11-01",
-     "value": 41.27906976744186,
-     "numerator": 71,
-     "denominator": 172
-    },
-    {
-     "period": "2025-12-01",
-     "value": 34.375,
-     "numerator": 11,
-     "denominator": 32
-    },
-    {
-     "period": "2026-01-01"
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01"
-    },
-    {
-     "period": "2026-04-01"
-    },
-    {
-     "period": "2026-05-01",
-     "value": 32.05128205128205,
-     "numerator": 50,
-     "denominator": 156
-    },
-    {
-     "period": "2026-06-01",
-     "value": 30.952380952380953,
-     "numerator": 13,
-     "denominator": 42
-    },
-    {
-     "period": "2026-07-01"
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01"
-    }
-   ],
-   "history_mean": 34.664433192776215,
-   "history_n": 4,
-   "trend": [
-    {
-     "period": "2025-11-01",
-     "value": 41.27906976744186,
-     "numerator": 71,
-     "denominator": 172
-    },
     {
      "period": "2025-12-01",
      "value": 34.375,
@@ -1082,12 +704,70 @@
     },
     {
      "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01",
+     "value": 43.646408839779006,
+     "numerator": 79,
+     "denominator": 181
+    }
+   ],
+   "history_mean": 35.256267960860505,
+   "history_n": 4,
+   "trend": [
+    {
+     "period": "2026-01-01"
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01"
+    },
+    {
+     "period": "2026-04-01"
+    },
+    {
+     "period": "2026-05-01",
+     "value": 32.05128205128205,
+     "numerator": 50,
+     "denominator": 156
+    },
+    {
+     "period": "2026-06-01",
+     "value": 30.952380952380953,
+     "numerator": 13,
+     "denominator": 42
+    },
+    {
+     "period": "2026-07-01"
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01"
+    },
+    {
+     "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01",
+     "value": 43.646408839779006,
+     "numerator": 79,
+     "denominator": 181
+    },
+    {
+     "period": "2026-12-01",
+     "value": 53.333333333333336,
+     "numerator": 16,
+     "denominator": 30
     }
    ],
    "verdict": {
-    "code": "hold",
-    "label": "판단 보류",
-    "reason": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "code": "noise",
+    "label": "노이즈",
+    "reason": "두 비율 검정 p = 0.323 ≥ 유의수준 0.05",
     "flags": [],
     "checks": {
      "observation": {
@@ -1095,42 +775,368 @@
       "complete": true,
       "matured": true,
       "maturity_days": 0,
-      "ready_date": "2026-10-31",
+      "ready_date": "2026-12-31",
       "table": "in_nominations",
-      "latest": "2026-11-29",
-      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음"
+      "latest": "2027-01-17",
+      "why": "in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음"
      },
      "sample": {
-      "ok": false,
+      "ok": true,
       "min_sample": 30,
-      "denominator": null,
-      "previous_denominator": null,
+      "denominator": 30,
+      "previous_denominator": 181,
       "min_events": 10,
-      "no_activity": "current",
-      "activity_label": "이번 달 해당 업무 없음",
-      "why": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+      "why": "분모 이번 30 · 지난 181 (최소 표본 30), 분자와 나머지 모두 10 이상"
      },
      "chance": {
       "method": "two_proportion_z",
       "ci_level": 0.95,
       "alpha": 0.05,
-      "skipped": true
+      "diff_pp": 9.686924493554327,
+      "ci_pp": [
+       -9.571862486897205,
+       28.94571147400586
+      ],
+      "z": 0.9877254856816197,
+      "p": 0.32328711963501333,
+      "significant": false
+     },
+     "confounding": {
+      "method": "mix_rate_decomposition",
+      "threshold": 0.7,
+      "flag": false,
+      "top": {
+       "dim": "partners.region",
+       "mix_pp": 3.807269737033899,
+       "rate_pp": 5.879654756520428,
+       "total_pp": 9.68692449355433,
+       "mix_share": 0.3930318378725109
+      },
+      "by_dim": [
+       {
+        "dim": "partners.region",
+        "mix_pp": 3.807269737033899,
+        "rate_pp": 5.879654756520428,
+        "total_pp": 9.68692449355433,
+        "mix_share": 0.3930318378725109,
+        "n_rated": 0,
+        "n_opposite": 0,
+        "reversal": false
+       },
+       {
+        "dim": "program_type",
+        "mix_pp": -2.8042508383670586,
+        "rate_pp": 12.491175331921387,
+        "total_pp": 9.68692449355433,
+        "mix_share": 0.18333917650587275,
+        "n_rated": 0,
+        "n_opposite": 0,
+        "reversal": false
+       }
+      ]
      }
     },
     "evidence": [
-     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음",
-     "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     "이번 주기 53.33% · 지난 주기 43.65% — 차이 +9.69%p",
+     "데이터 성숙도: in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음",
+     "표본: 분모 이번 30 · 지난 181 (최소 표본 30), 분자와 나머지 모두 10 이상",
+     "두 비율 검정: 차이 +9.69%p, 95% 구간 [−9.57, +28.95]%p, z = 0.99, p = 0.323 (유의수준 0.05)"
     ]
    },
    "display": {
-    "show": false,
+    "show": true,
     "gray": false,
     "blocked_tables": [],
-    "status": "값 없음",
-    "reason": "이번 주기 값이 없습니다",
+    "status": "미확인",
+    "reason": "임계값이 없습니다",
     "color": "#757575"
    },
-   "segments": [],
+   "segments": [
+    {
+     "dim": "partners.region",
+     "n_segments": 6,
+     "delta": 9.68692449355433,
+     "sum_of_contributions": 9.686924493554331,
+     "top": [
+      {
+       "segment": "중국",
+       "value": null,
+       "previous": 50.74626865671642,
+       "contribution": 4.548802946593003,
+       "share_of_change": 0.46958174904942973,
+       "rate": null,
+       "previous_rate": 50.74626865671642,
+       "numerator": 7,
+       "denominator": 9,
+       "previous_numerator": 34,
+       "previous_denominator": 67,
+       "weight": 0.3,
+       "previous_weight": 0.3701657458563536,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": 47.22222222222222,
+       "contribution": 3.9410681399631677,
+       "share_of_change": 0.4068441064638783,
+       "rate": null,
+       "previous_rate": 47.22222222222222,
+       "numerator": 4,
+       "denominator": 9,
+       "previous_numerator": 17,
+       "previous_denominator": 36,
+       "weight": 0.3,
+       "previous_weight": 0.19889502762430938,
+       "sample_ok": false
+      },
+      {
+       "segment": "동남아",
+       "value": null,
+       "previous": null,
+       "contribution": 2.8176795580110507,
+       "share_of_change": 0.29087452471482894,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 7,
+       "previous_numerator": 13,
+       "previous_denominator": 24,
+       "weight": 0.23333333333333334,
+       "previous_weight": 0.13259668508287292,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "중국",
+       "value": null,
+       "previous": 50.74626865671642,
+       "contribution": 4.548802946593003,
+       "share_of_change": 0.46958174904942973,
+       "rate": null,
+       "previous_rate": 50.74626865671642,
+       "numerator": 7,
+       "denominator": 9,
+       "previous_numerator": 34,
+       "previous_denominator": 67,
+       "weight": 0.3,
+       "previous_weight": 0.3701657458563536,
+       "sample_ok": false
+      },
+      {
+       "segment": "유럽",
+       "value": null,
+       "previous": 47.22222222222222,
+       "contribution": 3.9410681399631677,
+       "share_of_change": 0.4068441064638783,
+       "rate": null,
+       "previous_rate": 47.22222222222222,
+       "numerator": 4,
+       "denominator": 9,
+       "previous_numerator": 17,
+       "previous_denominator": 36,
+       "weight": 0.3,
+       "previous_weight": 0.19889502762430938,
+       "sample_ok": false
+      },
+      {
+       "segment": "동남아",
+       "value": null,
+       "previous": null,
+       "contribution": 2.8176795580110507,
+       "share_of_change": 0.29087452471482894,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 3,
+       "denominator": 7,
+       "previous_numerator": 13,
+       "previous_denominator": 24,
+       "weight": 0.23333333333333334,
+       "previous_weight": 0.13259668508287292,
+       "sample_ok": false
+      },
+      {
+       "segment": "일본",
+       "value": null,
+       "previous": 30.0,
+       "contribution": -1.6390423572744013,
+       "share_of_change": -0.16920152091254748,
+       "rate": null,
+       "previous_rate": 30.0,
+       "numerator": 1,
+       "denominator": 3,
+       "previous_numerator": 9,
+       "previous_denominator": 30,
+       "weight": 0.1,
+       "previous_weight": 0.16574585635359115,
+       "sample_ok": false
+      },
+      {
+       "segment": "북미",
+       "value": null,
+       "previous": null,
+       "contribution": 1.1233885819521179,
+       "share_of_change": 0.11596958174904941,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 1,
+       "denominator": 2,
+       "previous_numerator": 4,
+       "previous_denominator": 11,
+       "weight": 0.06666666666666667,
+       "previous_weight": 0.06077348066298342,
+       "sample_ok": false
+      },
+      {
+       "segment": "오세아니아",
+       "value": null,
+       "previous": null,
+       "contribution": -1.1049723756906076,
+       "share_of_change": -0.11406844106463875,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 0,
+       "denominator": 0,
+       "previous_numerator": 2,
+       "previous_denominator": 13,
+       "weight": 0.0,
+       "previous_weight": 0.0718232044198895,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": 3.807269737033899,
+      "rate_pp": 5.879654756520428,
+      "total_pp": 9.68692449355433,
+      "mix_share": 0.3930318378725109
+     },
+     "refs": [
+      "in_nominations.review_completed_date",
+      "in_nominations.supplement_requested",
+      "partners.region"
+     ],
+     "followups": []
+    },
+    {
+     "dim": "program_type",
+     "n_segments": 3,
+     "delta": 9.68692449355433,
+     "sum_of_contributions": 9.68692449355433,
+     "top": [
+      {
+       "segment": "교환",
+       "value": null,
+       "previous": 39.49579831932773,
+       "contribution": 20.699815837937386,
+       "share_of_change": 2.1368821292775664,
+       "rate": null,
+       "previous_rate": 39.49579831932773,
+       "numerator": 14,
+       "denominator": 26,
+       "previous_numerator": 47,
+       "previous_denominator": 119,
+       "weight": 0.8666666666666667,
+       "previous_weight": 0.6574585635359116,
+       "sample_ok": false
+      },
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": 43.90243902439025,
+       "contribution": -6.611418047882137,
+       "share_of_change": -0.6825095057034221,
+       "rate": null,
+       "previous_rate": 43.90243902439025,
+       "numerator": 1,
+       "denominator": 3,
+       "previous_numerator": 18,
+       "previous_denominator": 41,
+       "weight": 0.1,
+       "previous_weight": 0.2265193370165746,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": -4.401473296500921,
+       "share_of_change": -0.45437262357414443,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 1,
+       "denominator": 1,
+       "previous_numerator": 14,
+       "previous_denominator": 21,
+       "weight": 0.03333333333333333,
+       "previous_weight": 0.11602209944751381,
+       "sample_ok": false
+      }
+     ],
+     "all": [
+      {
+       "segment": "교환",
+       "value": null,
+       "previous": 39.49579831932773,
+       "contribution": 20.699815837937386,
+       "share_of_change": 2.1368821292775664,
+       "rate": null,
+       "previous_rate": 39.49579831932773,
+       "numerator": 14,
+       "denominator": 26,
+       "previous_numerator": 47,
+       "previous_denominator": 119,
+       "weight": 0.8666666666666667,
+       "previous_weight": 0.6574585635359116,
+       "sample_ok": false
+      },
+      {
+       "segment": "단기",
+       "value": null,
+       "previous": 43.90243902439025,
+       "contribution": -6.611418047882137,
+       "share_of_change": -0.6825095057034221,
+       "rate": null,
+       "previous_rate": 43.90243902439025,
+       "numerator": 1,
+       "denominator": 3,
+       "previous_numerator": 18,
+       "previous_denominator": 41,
+       "weight": 0.1,
+       "previous_weight": 0.2265193370165746,
+       "sample_ok": false
+      },
+      {
+       "segment": "방문",
+       "value": null,
+       "previous": null,
+       "contribution": -4.401473296500921,
+       "share_of_change": -0.45437262357414443,
+       "rate": null,
+       "previous_rate": null,
+       "numerator": 1,
+       "denominator": 1,
+       "previous_numerator": 14,
+       "previous_denominator": 21,
+       "weight": 0.03333333333333333,
+       "previous_weight": 0.11602209944751381,
+       "sample_ok": false
+      }
+     ],
+     "decomposition": {
+      "mix_pp": -2.8042508383670586,
+      "rate_pp": 12.491175331921387,
+      "total_pp": 9.68692449355433,
+      "mix_share": 0.18333917650587275
+     },
+     "refs": [
+      "in_nominations.program_type",
+      "in_nominations.review_completed_date",
+      "in_nominations.supplement_requested"
+     ],
+     "followups": []
+    }
+   ],
    "lineage": {
     "definition_file": "workspace/semantic/metrics/in_doc_supplement_rate.yaml",
     "tables": [
@@ -1153,7 +1159,7 @@
      }
     ],
     "computed": [],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1164,7 +1170,11 @@
    "purpose": "그 기간에 입학허가서를 발급한 건 가운데 그 건의 발급 기한 안에 발급한 건의 비율",
    "type": "ratio",
    "kind": "proportion",
-   "current": {},
+   "current": {
+    "value": 73.86934673366834,
+    "numerator": 147,
+    "denominator": 199
+   },
    "previous": {},
    "coverage_start": null,
    "change": {
@@ -1172,55 +1182,6 @@
     "rel_pct": null
    },
    "history": [
-    {
-     "period": "2025-10-01"
-    },
-    {
-     "period": "2025-11-01"
-    },
-    {
-     "period": "2025-12-01",
-     "value": 80.20833333333333,
-     "numerator": 154,
-     "denominator": 192
-    },
-    {
-     "period": "2026-01-01"
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01"
-    },
-    {
-     "period": "2026-04-01"
-    },
-    {
-     "period": "2026-05-01"
-    },
-    {
-     "period": "2026-06-01",
-     "value": 84.89583333333333,
-     "numerator": 163,
-     "denominator": 192
-    },
-    {
-     "period": "2026-07-01"
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01"
-    }
-   ],
-   "history_mean": 82.55208333333333,
-   "history_n": 2,
-   "trend": [
-    {
-     "period": "2025-11-01"
-    },
     {
      "period": "2025-12-01",
      "value": 80.20833333333333,
@@ -1259,12 +1220,61 @@
     },
     {
      "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01"
+    }
+   ],
+   "history_mean": 82.55208333333333,
+   "history_n": 2,
+   "trend": [
+    {
+     "period": "2026-01-01"
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01"
+    },
+    {
+     "period": "2026-04-01"
+    },
+    {
+     "period": "2026-05-01"
+    },
+    {
+     "period": "2026-06-01",
+     "value": 84.89583333333333,
+     "numerator": 163,
+     "denominator": 192
+    },
+    {
+     "period": "2026-07-01"
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01"
+    },
+    {
+     "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01"
+    },
+    {
+     "period": "2026-12-01",
+     "value": 73.86934673366834,
+     "numerator": 147,
+     "denominator": 199
     }
    ],
    "verdict": {
     "code": "hold",
     "label": "판단 보류",
-    "reason": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+    "reason": "지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다",
     "flags": [],
     "checks": {
      "observation": {
@@ -1272,20 +1282,20 @@
       "complete": true,
       "matured": true,
       "maturity_days": 0,
-      "ready_date": "2026-10-31",
+      "ready_date": "2026-12-31",
       "table": "in_nominations",
-      "latest": "2026-11-29",
-      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음"
+      "latest": "2027-01-17",
+      "why": "in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음"
      },
      "sample": {
       "ok": false,
       "min_sample": 30,
-      "denominator": null,
+      "denominator": 199,
       "previous_denominator": null,
       "min_events": 10,
-      "no_activity": "current",
-      "activity_label": "이번 달 해당 업무 없음",
-      "why": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+      "no_activity": "previous",
+      "activity_label": "지난 달 해당 업무 없음",
+      "why": "지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다"
      },
      "chance": {
       "method": "two_proportion_z",
@@ -1295,16 +1305,16 @@
      }
     },
     "evidence": [
-     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음",
-     "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
+     "데이터 성숙도: in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음",
+     "해당 업무: 지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다"
     ]
    },
    "display": {
-    "show": false,
+    "show": true,
     "gray": false,
     "blocked_tables": [],
-    "status": "값 없음",
-    "reason": "이번 주기 값이 없습니다",
+    "status": "미확인",
+    "reason": "임계값이 없습니다",
     "color": "#757575"
    },
    "segments": [],
@@ -1329,7 +1339,7 @@
       "why": "그 건의 발급 기한 안에 입학허가서를 발급했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   },
@@ -1348,61 +1358,6 @@
     "rel_pct": null
    },
    "history": [
-    {
-     "period": "2025-10-01"
-    },
-    {
-     "period": "2025-11-01"
-    },
-    {
-     "period": "2025-12-01",
-     "value": 82.95454545454545,
-     "numerator": 73,
-     "denominator": 88
-    },
-    {
-     "period": "2026-01-01",
-     "value": 86.53846153846153,
-     "numerator": 90,
-     "denominator": 104
-    },
-    {
-     "period": "2026-02-01"
-    },
-    {
-     "period": "2026-03-01"
-    },
-    {
-     "period": "2026-04-01"
-    },
-    {
-     "period": "2026-05-01"
-    },
-    {
-     "period": "2026-06-01",
-     "value": 80.88235294117646,
-     "numerator": 55,
-     "denominator": 68
-    },
-    {
-     "period": "2026-07-01",
-     "value": 83.87096774193549,
-     "numerator": 104,
-     "denominator": 124
-    },
-    {
-     "period": "2026-08-01"
-    },
-    {
-     "period": "2026-09-01"
-    }
-   ],
-   "history_mean": 83.56158191902973,
-   "history_n": 4,
-   "trend": [
-    {
-     "period": "2025-11-01"
-    },
     {
      "period": "2025-12-01",
      "value": 82.95454545454545,
@@ -1447,6 +1402,58 @@
     },
     {
      "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01"
+    }
+   ],
+   "history_mean": 83.56158191902973,
+   "history_n": 4,
+   "trend": [
+    {
+     "period": "2026-01-01",
+     "value": 86.53846153846153,
+     "numerator": 90,
+     "denominator": 104
+    },
+    {
+     "period": "2026-02-01"
+    },
+    {
+     "period": "2026-03-01"
+    },
+    {
+     "period": "2026-04-01"
+    },
+    {
+     "period": "2026-05-01"
+    },
+    {
+     "period": "2026-06-01",
+     "value": 80.88235294117646,
+     "numerator": 55,
+     "denominator": 68
+    },
+    {
+     "period": "2026-07-01",
+     "value": 83.87096774193549,
+     "numerator": 104,
+     "denominator": 124
+    },
+    {
+     "period": "2026-08-01"
+    },
+    {
+     "period": "2026-09-01"
+    },
+    {
+     "period": "2026-10-01"
+    },
+    {
+     "period": "2026-11-01"
+    },
+    {
+     "period": "2026-12-01"
     }
    ],
    "verdict": {
@@ -1460,10 +1467,10 @@
       "complete": true,
       "matured": true,
       "maturity_days": 0,
-      "ready_date": "2026-10-31",
+      "ready_date": "2026-12-31",
       "table": "in_nominations",
-      "latest": "2026-11-29",
-      "why": "in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음"
+      "latest": "2027-01-17",
+      "why": "in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음"
      },
      "sample": {
       "ok": false,
@@ -1483,7 +1490,7 @@
      }
     },
     "evidence": [
-     "데이터 성숙도: in_nominations 최신 2026-11-29, 주기 끝 2026-10-31 까지 들어왔고 성숙 기간 없음",
+     "데이터 성숙도: in_nominations 최신 2027-01-17, 주기 끝 2026-12-31 까지 들어왔고 성숙 기간 없음",
      "해당 업무: 이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다"
     ]
    },
@@ -1517,7 +1524,7 @@
       "why": "그 건의 제출 기한 안에 비자 서류를 제출했으면 참"
      }
     ],
-    "snapshot_at": "2026-12-12T16:34:18+09:00",
+    "snapshot_at": "2026-12-12T17:44:35+09:00",
     "engine": "vendor/studio_engine/semantic.py"
    }
   }
@@ -1529,50 +1536,50 @@
    {
     "step": "지원시작",
     "order": 1,
-    "visitors": 175,
-    "previous_visitors": 143,
+    "visitors": null,
+    "previous_visitors": null,
     "from_previous_step": null,
     "previous_from_previous_step": null
    },
    {
     "step": "지원제출",
     "order": 2,
-    "visitors": 184,
-    "previous_visitors": 96,
-    "from_previous_step": 105.14285714285714,
-    "previous_from_previous_step": 67.13286713286713
+    "visitors": null,
+    "previous_visitors": null,
+    "from_previous_step": null,
+    "previous_from_previous_step": null
    },
    {
     "step": "서류검토완료",
     "order": 3,
-    "visitors": 280,
+    "visitors": null,
     "previous_visitors": null,
-    "from_previous_step": 152.17391304347825,
+    "from_previous_step": null,
     "previous_from_previous_step": null
    },
    {
     "step": "선발",
     "order": 4,
-    "visitors": 182,
-    "previous_visitors": null,
-    "from_previous_step": 65.0,
+    "visitors": null,
+    "previous_visitors": 6,
+    "from_previous_step": null,
     "previous_from_previous_step": null
    },
    {
     "step": "협정교추천",
     "order": 5,
     "visitors": null,
-    "previous_visitors": null,
+    "previous_visitors": 188,
     "from_previous_step": null,
-    "previous_from_previous_step": null
+    "previous_from_previous_step": 3133.3333333333335
    },
    {
     "step": "협정교수락",
     "order": 6,
     "visitors": null,
-    "previous_visitors": null,
+    "previous_visitors": 149,
     "from_previous_step": null,
-    "previous_from_previous_step": null
+    "previous_from_previous_step": 79.25531914893617
    }
   ],
   "refs": [
@@ -1680,8 +1687,8 @@
     "why": "볼 수 없는 표본이었으면 «차이 없음»이 아니라 «판단 보류»다"
    }
   ],
-  "as_of": "2026-11-29",
-  "previous_as_of": "2026-10-29",
+  "as_of": "2027-01-17",
+  "previous_as_of": "2026-12-17",
   "items": [
    {
     "id": "EXP-001",
@@ -1969,7 +1976,7 @@
      "fits_population": true
     },
     "previous": {
-     "as_of": "2026-10-29",
+     "as_of": "2026-12-17",
      "status": "완료",
      "verdict": "무효",
      "verdict_label": "무효"
@@ -2263,7 +2270,7 @@
      "fits_population": true
     },
     "previous": {
-     "as_of": "2026-10-29",
+     "as_of": "2026-12-17",
      "status": "완료",
      "verdict": "차이있음",
      "verdict_label": "차이 있음"
@@ -2609,7 +2616,7 @@
      "fits_population": true
     },
     "previous": {
-     "as_of": "2026-10-29",
+     "as_of": "2026-12-17",
      "status": "완료",
      "verdict": "신규성",
      "verdict_label": "노벨티 효과"
@@ -2908,7 +2915,7 @@
      "fits_population": false
     },
     "previous": {
-     "as_of": "2026-10-29",
+     "as_of": "2026-12-17",
      "status": "완료",
      "verdict": "보류",
      "verdict_label": "판단 보류"
@@ -3202,7 +3209,7 @@
      "fits_population": false
     },
     "previous": {
-     "as_of": "2026-10-29",
+     "as_of": "2026-12-17",
      "status": "완료",
      "verdict": "가드레일",
      "verdict_label": "가드레일"
@@ -3425,12 +3432,14 @@
  "schedule": null,
  "issues": null,
  "plan": null,
+ "review": null,
+ "options": null,
  "quality": {
   "tables": [
    {
     "table": "load_log",
-    "rows": 728,
-    "latest": "2026-11-29",
+    "rows": 777,
+    "latest": "2027-01-17",
     "earliest": "2024-12-02",
     "status": "pass",
     "checks": 6,
@@ -3513,8 +3522,8 @@
     "level": "pass",
     "table": "load_log",
     "rule": "min_rows",
-    "message": "load_log: 728행 (기준 650행 이상)",
-    "value": 728
+    "message": "load_log: 777행 (기준 650행 이상)",
+    "value": 777
    },
    {
     "level": "pass",
@@ -3548,8 +3557,8 @@
     "level": "pass",
     "table": "load_log",
     "rule": "latest",
-    "message": "load_log.load_date: 최신 날짜 2026-11-29 (이번 주기 끝 2026-10-31 이후여야 함)",
-    "value": "2026-11-29"
+    "message": "load_log.load_date: 최신 날짜 2027-01-17 (이번 주기 끝 2026-12-31 이후여야 함)",
+    "value": "2027-01-17"
    },
    {
     "level": "pass",
@@ -3695,7 +3704,7 @@
     "level": "pass",
     "table": "out_applications",
     "rule": "after_cutoff",
-    "message": "out_applications.started_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "message": "out_applications.started_date: 데이터 마감일(2027-01-17) 뒤의 행 0개",
     "value": 0
    },
    {
@@ -3758,7 +3767,7 @@
     "level": "pass",
     "table": "out_funnel_events",
     "rule": "after_cutoff",
-    "message": "out_funnel_events.event_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "message": "out_funnel_events.event_date: 데이터 마감일(2027-01-17) 뒤의 행 0개",
     "value": 0
    },
    {
@@ -3870,7 +3879,7 @@
     "level": "pass",
     "table": "in_nominations",
     "rule": "after_cutoff",
-    "message": "in_nominations.received_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "message": "in_nominations.received_date: 데이터 마감일(2027-01-17) 뒤의 행 0개",
     "value": 0
    },
    {
@@ -3989,7 +3998,7 @@
     "level": "pass",
     "table": "experiment_assignments",
     "rule": "after_cutoff",
-    "message": "experiment_assignments.assigned_at: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "message": "experiment_assignments.assigned_at: 데이터 마감일(2027-01-17) 뒤의 행 0개",
     "value": 0
    },
    {
@@ -4052,23 +4061,237 @@
     "level": "pass",
     "table": "experiment_events",
     "rule": "after_cutoff",
-    "message": "experiment_events.event_date: 데이터 마감일(2026-11-29) 뒤의 행 0개",
+    "message": "experiment_events.event_date: 데이터 마감일(2027-01-17) 뒤의 행 0개",
     "value": 0
    }
   ],
   "blocked_tables": [],
   "warned_tables": [],
+  "ingest": [
+   {
+    "batch_id": "2026-W49",
+    "batch_dir": "incoming/2026-W49",
+    "period": {
+     "start": "2026-11-30",
+     "end": "2026-12-06"
+    },
+    "ingested_at": "2026-12-12T17:04:33+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 21,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 21
+   },
+   {
+    "batch_id": "2026-W50",
+    "batch_dir": "incoming/2026-W50",
+    "period": {
+     "start": "2026-12-07",
+     "end": "2026-12-13"
+    },
+    "ingested_at": "2026-12-12T17:04:37+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 102,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 102
+   },
+   {
+    "batch_id": "2026-W51",
+    "batch_dir": "incoming/2026-W51",
+    "period": {
+     "start": "2026-12-14",
+     "end": "2026-12-20"
+    },
+    "ingested_at": "2026-12-12T17:04:39+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 121,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 121
+   },
+   {
+    "batch_id": "2026-W52",
+    "batch_dir": "incoming/2026-W52",
+    "period": {
+     "start": "2026-12-21",
+     "end": "2026-12-27"
+    },
+    "ingested_at": "2026-12-12T17:04:42+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 40,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 40
+   },
+   {
+    "batch_id": "2026-W53",
+    "batch_dir": "incoming/2026-W53",
+    "period": {
+     "start": "2026-12-28",
+     "end": "2027-01-03"
+    },
+    "ingested_at": "2026-12-12T17:04:45+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 45,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 45
+   },
+   {
+    "batch_id": "2027-W01",
+    "batch_dir": "incoming/2027-W01",
+    "period": {
+     "start": "2027-01-04",
+     "end": "2027-01-10"
+    },
+    "ingested_at": "2026-12-12T17:04:48+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 39,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 39
+   },
+   {
+    "batch_id": "2027-W02",
+    "batch_dir": "incoming/2027-W02",
+    "period": {
+     "start": "2027-01-11",
+     "end": "2027-01-17"
+    },
+    "ingested_at": "2026-12-12T17:04:51+09:00",
+    "files": [
+     {
+      "file": "load_log.csv",
+      "table": "load_log",
+      "mode": "append",
+      "rows": 7,
+      "status": "accepted",
+      "reasons": []
+     },
+     {
+      "file": "in_nominations.csv",
+      "table": "in_nominations",
+      "mode": "update",
+      "rows": 15,
+      "status": "accepted",
+      "reasons": []
+     }
+    ],
+    "accepted": 2,
+    "rejected": 0,
+    "rows_added": 7,
+    "rows_updated": 15
+   }
+  ],
   "cleaning": {
    "file": "workspace/cleaning_plan.yaml",
    "steps": []
   }
  },
  "annotations": [
-  {
-   "date": "2025-12-08",
-   "kind": "experiment",
-   "text": "EXP-003 메일 제목에 학생 이름 넣기 시작"
-  },
   {
    "date": "2026-02-01",
    "kind": "experiment",
@@ -4131,7 +4354,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/out_application_completion_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"submitted_date\" IS NOT NULL AND b.\"submitted_date\" <= b.\"started_date\" + INTERVAL 1 DAY)) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"started_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"submitted_date\" IS NOT NULL AND b.\"submitted_date\" <= b.\"started_date\" + INTERVAL 1 DAY)) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"started_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "out_selection_rate": {
    "id": "out_selection_rate",
@@ -4168,7 +4391,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/out_selection_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"is_selected\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"notified_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 50 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"is_selected\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"notified_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "out_partner_accept_rate": {
    "id": "out_partner_accept_rate",
@@ -4205,7 +4428,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/out_partner_accept_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"partner_accepted\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"replied_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"partner_accepted\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"out_applications\" b\nJOIN p ON CAST(b.\"replied_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "in_doc_supplement_rate": {
    "id": "in_doc_supplement_rate",
@@ -4242,7 +4465,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/in_doc_supplement_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"supplement_requested\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"review_completed_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE b.\"supplement_requested\" = TRUE) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"review_completed_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "in_coe_timely_rate": {
    "id": "in_coe_timely_rate",
@@ -4279,7 +4502,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/in_coe_timely_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"coe_issued_date\" IS NOT NULL AND b.\"coe_issued_date\" <= b.\"coe_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"coe_issued_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"coe_issued_date\" IS NOT NULL AND b.\"coe_issued_date\" <= b.\"coe_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"coe_issued_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "in_visa_docs_on_time_rate": {
    "id": "in_visa_docs_on_time_rate",
@@ -4316,7 +4539,7 @@
     }
    ],
    "file": "workspace/semantic/metrics/in_visa_docs_on_time_rate.yaml",
-   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-10-01'), DATE '2026-10-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"visa_submitted_date\" IS NOT NULL AND b.\"visa_submitted_date\" <= b.\"visa_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"visa_due_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
+   "compiled_sql": "SELECT * FROM (\nSELECT 기간, CASE WHEN denominator = 0 THEN NULL WHEN denominator < 30 THEN NULL ELSE numerator * 100.0 / denominator END AS value, numerator, denominator FROM (\nWITH p AS (SELECT CAST(t.ps AS DATE) AS period_start, CAST(t.ps + INTERVAL 1 month - INTERVAL 1 day AS DATE) AS period_end FROM range(date_trunc('month', DATE '2026-12-01'), DATE '2026-12-31' + INTERVAL 1 day, INTERVAL 1 month) t(ps))\nSELECT p.period_start AS 기간, count(*) FILTER (WHERE (b.\"visa_submitted_date\" IS NOT NULL AND b.\"visa_submitted_date\" <= b.\"visa_due_date\")) AS numerator, count(*) AS denominator\nFROM \"in_nominations\" b\nJOIN p ON CAST(b.\"visa_due_date\" AS DATE) BETWEEN p.period_start AND p.period_end\nGROUP BY 1\n) r\n) x ORDER BY 1"
   },
   "out_funnel_step_students": {
    "id": "out_funnel_step_students",
@@ -4426,7 +4649,7 @@
   },
   {
    "metric": null,
-   "text": "실험 판정은 주기와 관계없이 데이터 마감일(2026-11-29)까지의 데이터로 했다"
+   "text": "실험 판정은 주기와 관계없이 데이터 마감일(2027-01-17)까지의 데이터로 했다"
   }
  ],
  "human_note": null,
@@ -4519,5 +4742,5 @@
    ]
   }
  },
- "run_seconds": 1.3
+ "run_seconds": 1.49
 }

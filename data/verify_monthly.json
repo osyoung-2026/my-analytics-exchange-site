@@ -1,7 +1,7 @@
 {
  "cycle": "monthly",
- "snapshot_generated_at": "2026-12-12T16:34:18+09:00",
- "period": "2026-10",
+ "snapshot_generated_at": "2026-12-12T17:44:35+09:00",
+ "period": "2026-12",
  "verifier": "tools/verify_exchange.py",
  "checked": 1616,
  "mismatches": 0,
@@ -92,15 +92,15 @@
    "area": "scope",
    "metric": null,
    "field": "데이터 마감일 = load_log 의 마지막 날",
-   "snapshot": "2026-11-29",
-   "hand_sql": "2026-11-29",
+   "snapshot": "2027-01-17",
+   "hand_sql": "2027-01-17",
    "ok": true
   },
   {
    "area": "scope",
    "metric": null,
    "field": "이번 주기 시작일 정렬",
-   "snapshot": "2026-10-01",
+   "snapshot": "2026-12-01",
    "hand_sql": "월요일 · 1일",
    "ok": true
   },
@@ -109,12 +109,12 @@
    "metric": null,
    "field": "period 시작 · 끝",
    "snapshot": [
-    "2026-10-01",
-    "2026-10-31"
+    "2026-12-01",
+    "2026-12-31"
    ],
    "hand_sql": [
-    "2026-10-01",
-    "2026-10-31"
+    "2026-12-01",
+    "2026-12-31"
    ],
    "ok": true
   },
@@ -123,12 +123,12 @@
    "metric": null,
    "field": "previous_period 시작 · 끝",
    "snapshot": [
-    "2026-09-01",
-    "2026-09-30"
+    "2026-11-01",
+    "2026-11-30"
    ],
    "hand_sql": [
-    "2026-09-01",
-    "2026-09-30"
+    "2026-11-01",
+    "2026-11-30"
    ],
    "ok": true
   },
@@ -422,24 +422,24 @@
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "이번 · value",
-   "snapshot": 67.42857142857143,
-   "hand_sql": 67.42857142857143,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "이번 · numerator",
-   "snapshot": 118,
-   "hand_sql": 118,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "이번 · denominator",
-   "snapshot": 175,
-   "hand_sql": 175,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -454,24 +454,24 @@
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "지난 · value",
-   "snapshot": 64.33566433566433,
-   "hand_sql": 64.33566433566433,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "지난 · numerator",
-   "snapshot": 92,
-   "hand_sql": 92,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "지난 · denominator",
-   "snapshot": 143,
-   "hand_sql": 143,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -487,8 +487,6 @@
    "metric": "out_application_completion_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -498,11 +496,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -512,72 +510,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": 72.77486910994764,
-   "hand_sql": 72.77486910994764,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": 139,
-   "hand_sql": 139,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": 191,
-   "hand_sql": 191,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -903,6 +839,70 @@
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": 67.42857142857143,
+   "hand_sql": 67.42857142857143,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": 118,
+   "hand_sql": 118,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": 175,
+   "hand_sql": 175,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
    "field": "history_n",
    "snapshot": 4,
    "hand_sql": 4,
@@ -912,8 +912,8 @@
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "history_mean",
-   "snapshot": 68.56393529476375,
-   "hand_sql": 68.56393529476375,
+   "snapshot": 67.2273608744197,
+   "hand_sql": 67.2273608744197,
    "ok": true
   },
   {
@@ -921,8 +921,6 @@
    "metric": "out_application_completion_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -932,11 +930,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -946,72 +944,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_application_completion_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -1337,49 +1273,113 @@
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
+   "field": "trend 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_application_completion_rate",
    "field": "change.abs",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070974,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "change.rel_pct",
-   "snapshot": 4.807453416149077,
-   "hand_sql": 4.807453416149077,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_application_completion_rate",
    "field": "display.show",
-   "snapshot": true,
-   "hand_sql": true,
+   "snapshot": false,
+   "hand_sql": false,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "이번 · value",
-   "snapshot": 66.66666666666667,
-   "hand_sql": 66.66666666666667,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "이번 · numerator",
-   "snapshot": 182,
-   "hand_sql": 182,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "이번 · denominator",
-   "snapshot": 273,
-   "hand_sql": 273,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -1402,16 +1402,16 @@
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "지난 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 6,
+   "hand_sql": 6,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "지난 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 7,
+   "hand_sql": 7,
    "ok": true
   },
   {
@@ -1427,8 +1427,6 @@
    "metric": "out_selection_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -1438,11 +1436,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -1452,72 +1450,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": 71.02473498233215,
-   "hand_sql": 71.02473498233215,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": 201,
-   "hand_sql": 201,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": 283,
-   "hand_sql": 283,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": 1,
-   "hand_sql": 1,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": 1,
-   "hand_sql": 1,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -1843,6 +1779,70 @@
   {
    "area": "kpi",
    "metric": "out_selection_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": 66.66666666666667,
+   "hand_sql": 66.66666666666667,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": 182,
+   "hand_sql": 182,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": 273,
+   "hand_sql": 273,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": 6,
+   "hand_sql": 6,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": 7,
+   "hand_sql": 7,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
    "field": "history_n",
    "snapshot": 2,
    "hand_sql": 2,
@@ -1852,8 +1852,8 @@
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "history_mean",
-   "snapshot": 68.71074805796769,
-   "hand_sql": 68.71074805796769,
+   "snapshot": 66.53171390013495,
+   "hand_sql": 66.53171390013495,
    "ok": true
   },
   {
@@ -1861,8 +1861,6 @@
    "metric": "out_selection_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -1872,11 +1870,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -1886,72 +1884,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": 1,
-   "hand_sql": 1,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": 1,
-   "hand_sql": 1,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_selection_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -2277,6 +2213,70 @@
   {
    "area": "kpi",
    "metric": "out_selection_rate",
+   "field": "trend 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": 6,
+   "hand_sql": 6,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": 7,
+   "hand_sql": 7,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_selection_rate",
    "field": "change.abs",
    "snapshot": null,
    "hand_sql": null,
@@ -2294,8 +2294,8 @@
    "area": "kpi",
    "metric": "out_selection_rate",
    "field": "display.show",
-   "snapshot": true,
-   "hand_sql": true,
+   "snapshot": false,
+   "hand_sql": false,
    "ok": true
   },
   {
@@ -2334,24 +2334,24 @@
    "area": "kpi",
    "metric": "out_partner_accept_rate",
    "field": "지난 · value",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 79.25531914893617,
+   "hand_sql": 79.25531914893617,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_partner_accept_rate",
    "field": "지난 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 149,
+   "hand_sql": 149,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "out_partner_accept_rate",
    "field": "지난 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 188,
+   "hand_sql": 188,
    "ok": true
   },
   {
@@ -2367,8 +2367,6 @@
    "metric": "out_partner_accept_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -2378,11 +2376,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -2392,72 +2390,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": 83.16831683168317,
-   "hand_sql": 83.16831683168317,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": 168,
-   "hand_sql": 168,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": 202,
-   "hand_sql": 202,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -2783,6 +2719,70 @@
   {
    "area": "kpi",
    "metric": "out_partner_accept_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": 79.25531914893617,
+   "hand_sql": 79.25531914893617,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": 149,
+   "hand_sql": 149,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": 188,
+   "hand_sql": 188,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
    "field": "history_n",
    "snapshot": 2,
    "hand_sql": 2,
@@ -2792,8 +2792,8 @@
    "area": "kpi",
    "metric": "out_partner_accept_rate",
    "field": "history_mean",
-   "snapshot": 81.86987270155586,
-   "hand_sql": 81.86987270155586,
+   "snapshot": 79.91337386018236,
+   "hand_sql": 79.91337386018236,
    "ok": true
   },
   {
@@ -2801,8 +2801,6 @@
    "metric": "out_partner_accept_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -2812,11 +2810,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -2826,72 +2824,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": 83.16831683168317,
-   "hand_sql": 83.16831683168317,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": 168,
-   "hand_sql": 168,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": 202,
-   "hand_sql": 202,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "out_partner_accept_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -3217,6 +3153,70 @@
   {
    "area": "kpi",
    "metric": "out_partner_accept_rate",
+   "field": "trend 2026-11-01 · value",
+   "snapshot": 79.25531914893617,
+   "hand_sql": 79.25531914893617,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": 149,
+   "hand_sql": 149,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": 188,
+   "hand_sql": 188,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "out_partner_accept_rate",
    "field": "change.abs",
    "snapshot": null,
    "hand_sql": null,
@@ -3242,24 +3242,24 @@
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "이번 · value",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 53.333333333333336,
+   "hand_sql": 53.333333333333336,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "이번 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 16,
+   "hand_sql": 16,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "이번 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 30,
+   "hand_sql": 30,
    "ok": true
   },
   {
@@ -3274,24 +3274,24 @@
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "지난 · value",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 43.646408839779006,
+   "hand_sql": 43.646408839779006,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "지난 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 79,
+   "hand_sql": 79,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "지난 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 181,
+   "hand_sql": 181,
    "ok": true
   },
   {
@@ -3307,8 +3307,6 @@
    "metric": "in_doc_supplement_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -3318,11 +3316,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -3332,72 +3330,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": 41.27906976744186,
-   "hand_sql": 41.27906976744186,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": 71,
-   "hand_sql": 71,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": 172,
-   "hand_sql": 172,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -3716,6 +3652,70 @@
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "history 2026-09-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": 43.646408839779006,
+   "hand_sql": 43.646408839779006,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": 79,
+   "hand_sql": 79,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": 181,
+   "hand_sql": 181,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
    "snapshot": false,
    "hand_sql": false,
    "ok": true
@@ -3732,8 +3732,8 @@
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
    "field": "history_mean",
-   "snapshot": 34.664433192776215,
-   "hand_sql": 34.664433192776215,
+   "snapshot": 35.256267960860505,
+   "hand_sql": 35.256267960860505,
    "ok": true
   },
   {
@@ -3741,8 +3741,6 @@
    "metric": "in_doc_supplement_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -3752,11 +3750,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -3766,72 +3764,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": 41.27906976744186,
-   "hand_sql": 41.27906976744186,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": 71,
-   "hand_sql": 71,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": 172,
-   "hand_sql": 172,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": 34.375,
-   "hand_sql": 34.375,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": 11,
-   "hand_sql": 11,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": 32,
-   "hand_sql": 32,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_doc_supplement_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -4157,49 +4093,113 @@
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
-   "field": "change.abs",
-   "snapshot": null,
-   "hand_sql": null,
+   "field": "trend 2026-11-01 · value",
+   "snapshot": 43.646408839779006,
+   "hand_sql": 43.646408839779006,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
-   "field": "change.rel_pct",
-   "snapshot": null,
-   "hand_sql": null,
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": 79,
+   "hand_sql": 79,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_doc_supplement_rate",
-   "field": "display.show",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": 181,
+   "hand_sql": 181,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
    "snapshot": false,
    "hand_sql": false,
    "ok": true
   },
   {
    "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": 53.333333333333336,
+   "hand_sql": 53.333333333333336,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": 16,
+   "hand_sql": 16,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": 30,
+   "hand_sql": 30,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "change.abs",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.68692449355433,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "change.rel_pct",
+   "snapshot": 22.19409282700422,
+   "hand_sql": 22.19409282700422,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_doc_supplement_rate",
+   "field": "display.show",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "kpi",
    "metric": "in_coe_timely_rate",
    "field": "이번 · value",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 73.86934673366834,
+   "hand_sql": 73.86934673366834,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_coe_timely_rate",
    "field": "이번 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 147,
+   "hand_sql": 147,
    "ok": true
   },
   {
    "area": "kpi",
    "metric": "in_coe_timely_rate",
    "field": "이번 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 199,
+   "hand_sql": 199,
    "ok": true
   },
   {
@@ -4247,8 +4247,6 @@
    "metric": "in_coe_timely_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -4258,11 +4256,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -4272,72 +4270,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -4656,6 +4592,70 @@
    "area": "kpi",
    "metric": "in_coe_timely_rate",
    "field": "history 2026-09-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
    "snapshot": false,
    "hand_sql": false,
    "ok": true
@@ -4681,8 +4681,6 @@
    "metric": "in_coe_timely_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -4692,11 +4690,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -4706,72 +4704,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": 80.20833333333333,
-   "hand_sql": 80.20833333333333,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": 154,
-   "hand_sql": 154,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": 192,
-   "hand_sql": 192,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_coe_timely_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -5097,6 +5033,70 @@
   {
    "area": "kpi",
    "metric": "in_coe_timely_rate",
+   "field": "trend 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": 73.86934673366834,
+   "hand_sql": 73.86934673366834,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": 147,
+   "hand_sql": 147,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": 199,
+   "hand_sql": 199,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_coe_timely_rate",
    "field": "change.abs",
    "snapshot": null,
    "hand_sql": null,
@@ -5114,8 +5114,8 @@
    "area": "kpi",
    "metric": "in_coe_timely_rate",
    "field": "display.show",
-   "snapshot": false,
-   "hand_sql": false,
+   "snapshot": true,
+   "hand_sql": true,
    "ok": true
   },
   {
@@ -5187,8 +5187,6 @@
    "metric": "in_visa_docs_on_time_rate",
    "field": "history 주기 목록",
    "snapshot": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -5198,11 +5196,11 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
    "hand_sql": [
-    "2025-10-01",
-    "2025-11-01",
     "2025-12-01",
     "2026-01-01",
     "2026-02-01",
@@ -5212,72 +5210,10 @@
     "2026-06-01",
     "2026-07-01",
     "2026-08-01",
-    "2026-09-01"
+    "2026-09-01",
+    "2026-10-01",
+    "2026-11-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-10-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-10-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-10-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-10-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "history 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -5603,6 +5539,70 @@
   {
    "area": "kpi",
    "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-10-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-10-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-10-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "history 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
    "field": "history_n",
    "snapshot": 4,
    "hand_sql": 4,
@@ -5621,8 +5621,6 @@
    "metric": "in_visa_docs_on_time_rate",
    "field": "trend 주기 목록",
    "snapshot": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -5632,11 +5630,11 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
    "hand_sql": [
-    "2025-11-01",
-    "2025-12-01",
     "2026-01-01",
     "2026-02-01",
     "2026-03-01",
@@ -5646,72 +5644,10 @@
     "2026-07-01",
     "2026-08-01",
     "2026-09-01",
-    "2026-10-01"
+    "2026-10-01",
+    "2026-11-01",
+    "2026-12-01"
    ],
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-11-01 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-11-01 · numerator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-11-01 · denominator",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-11-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-12-01 · value",
-   "snapshot": 82.95454545454545,
-   "hand_sql": 82.95454545454545,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-12-01 · numerator",
-   "snapshot": 73,
-   "hand_sql": 73,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-12-01 · denominator",
-   "snapshot": 88,
-   "hand_sql": 88,
-   "ok": true
-  },
-  {
-   "area": "kpi",
-   "metric": "in_visa_docs_on_time_rate",
-   "field": "trend 2025-12-01 · 원천 범위 밖 표시 없음",
-   "snapshot": false,
-   "hand_sql": false,
    "ok": true
   },
   {
@@ -6030,6 +5966,70 @@
    "area": "kpi",
    "metric": "in_visa_docs_on_time_rate",
    "field": "trend 2026-10-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-11-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-11-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-11-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-11-01 · 원천 범위 밖 표시 없음",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-12-01 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-12-01 · numerator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-12-01 · denominator",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "kpi",
+   "metric": "in_visa_docs_on_time_rate",
+   "field": "trend 2026-12-01 · 원천 범위 밖 표시 없음",
    "snapshot": false,
    "hand_sql": false,
    "ok": true
@@ -6063,15 +6063,15 @@
    "metric": null,
    "field": "summary.hidden_kpis",
    "snapshot": [
+    "out_application_completion_rate",
+    "out_selection_rate",
     "out_partner_accept_rate",
-    "in_doc_supplement_rate",
-    "in_coe_timely_rate",
     "in_visa_docs_on_time_rate"
    ],
    "hand_sql": [
+    "out_application_completion_rate",
+    "out_selection_rate",
     "out_partner_accept_rate",
-    "in_doc_supplement_rate",
-    "in_coe_timely_rate",
     "in_visa_docs_on_time_rate"
    ],
    "ok": true
@@ -6080,1538 +6080,9 @@
    "area": "segment",
    "metric": "out_application_completion_rate",
    "field": "차원 목록(값이 숨겨진 지표는 비어 있어야 함)",
-   "snapshot": [
-    "partners.region",
-    "program_type"
-   ],
-   "hand_sql": [
-    "partners.region",
-    "program_type"
-   ],
+   "snapshot": [],
+   "hand_sql": [],
    "ok": true
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ기여 = 전체 차이",
-   "snapshot": 3.0929070929070894,
-   "hand_sql": 3.0929070929070974,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ세그먼트 numerator = 전체",
-   "snapshot": 118,
-   "hand_sql": 118,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ세그먼트 denominator = 전체",
-   "snapshot": 175,
-   "hand_sql": 175,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "세그먼트 목록",
-   "snapshot": [
-    "동남아",
-    "북미",
-    "오세아니아",
-    "유럽",
-    "일본",
-    "중국"
-   ],
-   "hand_sql": [
-    "동남아",
-    "북미",
-    "오세아니아",
-    "유럽",
-    "일본",
-    "중국"
-   ],
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "n_segments",
-   "snapshot": 6,
-   "hand_sql": 6,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "전체 차이",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "sum_of_contributions",
-   "snapshot": 3.0929070929070894,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · numerator",
-   "snapshot": 29,
-   "hand_sql": 29,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · denominator",
-   "snapshot": 41,
-   "hand_sql": 41,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · previous_numerator",
-   "snapshot": 11,
-   "hand_sql": 11,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · previous_denominator",
-   "snapshot": 24,
-   "hand_sql": 24,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · weight",
-   "snapshot": 0.2342857142857143,
-   "hand_sql": 0.2342857142857143,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · previous_weight",
-   "snapshot": 0.16783216783216784,
-   "hand_sql": 0.16783216783216784,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · contribution",
-   "snapshot": 8.879120879120878,
-   "hand_sql": 8.879120879120878,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · share_of_change",
-   "snapshot": 2.8708010335917264,
-   "hand_sql": 2.8708010335917304,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "북미 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · value",
-   "snapshot": 62.96296296296296,
-   "hand_sql": 62.96296296296296,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · previous",
-   "snapshot": 69.23076923076923,
-   "hand_sql": 69.23076923076923,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · rate",
-   "snapshot": 62.96296296296296,
-   "hand_sql": 62.96296296296296,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · previous_rate",
-   "snapshot": 69.23076923076923,
-   "hand_sql": 69.23076923076923,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · numerator",
-   "snapshot": 34,
-   "hand_sql": 34,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · denominator",
-   "snapshot": 54,
-   "hand_sql": 54,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · previous_numerator",
-   "snapshot": 36,
-   "hand_sql": 36,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · previous_denominator",
-   "snapshot": 52,
-   "hand_sql": 52,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · weight",
-   "snapshot": 0.30857142857142855,
-   "hand_sql": 0.30857142857142855,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · previous_weight",
-   "snapshot": 0.36363636363636365,
-   "hand_sql": 0.36363636363636365,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · contribution",
-   "snapshot": -5.746253746253749,
-   "hand_sql": -5.746253746253749,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · share_of_change",
-   "snapshot": -1.8578811369509025,
-   "hand_sql": -1.857881136950905,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "유럽 · sample_ok",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · numerator",
-   "snapshot": 11,
-   "hand_sql": 11,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · denominator",
-   "snapshot": 19,
-   "hand_sql": 19,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · previous_numerator",
-   "snapshot": 10,
-   "hand_sql": 10,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · previous_denominator",
-   "snapshot": 15,
-   "hand_sql": 15,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · weight",
-   "snapshot": 0.10857142857142857,
-   "hand_sql": 0.10857142857142857,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · previous_weight",
-   "snapshot": 0.1048951048951049,
-   "hand_sql": 0.1048951048951049,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · contribution",
-   "snapshot": -0.7072927072927073,
-   "hand_sql": -0.7072927072927073,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · share_of_change",
-   "snapshot": -0.22868217054263534,
-   "hand_sql": -0.22868217054263562,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "중국 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · numerator",
-   "snapshot": 12,
-   "hand_sql": 12,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · denominator",
-   "snapshot": 14,
-   "hand_sql": 14,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · previous_numerator",
-   "snapshot": 9,
-   "hand_sql": 9,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · previous_denominator",
-   "snapshot": 13,
-   "hand_sql": 13,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · weight",
-   "snapshot": 0.08,
-   "hand_sql": 0.08,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · previous_weight",
-   "snapshot": 0.09090909090909091,
-   "hand_sql": 0.09090909090909091,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · contribution",
-   "snapshot": 0.5634365634365632,
-   "hand_sql": 0.5634365634365632,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · share_of_change",
-   "snapshot": 0.18217054263565857,
-   "hand_sql": 0.18217054263565882,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "동남아 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · numerator",
-   "snapshot": 4,
-   "hand_sql": 4,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · denominator",
-   "snapshot": 7,
-   "hand_sql": 7,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · previous_numerator",
-   "snapshot": 3,
-   "hand_sql": 3,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · previous_denominator",
-   "snapshot": 5,
-   "hand_sql": 5,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · weight",
-   "snapshot": 0.04,
-   "hand_sql": 0.04,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · previous_weight",
-   "snapshot": 0.03496503496503497,
-   "hand_sql": 0.03496503496503497,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · contribution",
-   "snapshot": 0.18781218781218773,
-   "hand_sql": 0.18781218781218773,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · share_of_change",
-   "snapshot": 0.06072351421188619,
-   "hand_sql": 0.060723514211886265,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "오세아니아 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · numerator",
-   "snapshot": 28,
-   "hand_sql": 28,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · denominator",
-   "snapshot": 40,
-   "hand_sql": 40,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · previous_numerator",
-   "snapshot": 23,
-   "hand_sql": 23,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · previous_denominator",
-   "snapshot": 34,
-   "hand_sql": 34,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · weight",
-   "snapshot": 0.22857142857142856,
-   "hand_sql": 0.22857142857142856,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · previous_weight",
-   "snapshot": 0.23776223776223776,
-   "hand_sql": 0.23776223776223776,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · contribution",
-   "snapshot": -0.08391608391608296,
-   "hand_sql": -0.08391608391608296,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · share_of_change",
-   "snapshot": -0.027131782945736087,
-   "hand_sql": -0.02713178294573612,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "일본 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · mix_pp",
-   "snapshot": -1.596190084425379,
-   "hand_sql": -1.5961900844253787,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · rate_pp",
-   "snapshot": 4.689097177332472,
-   "hand_sql": 4.689097177332471,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · total_pp",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · mix_share",
-   "snapshot": 0.2539565843135324,
-   "hand_sql": 0.2539565843135324,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "믹스 + 레이트 = 전체 차이",
-   "snapshot": 3.092907092907093,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "기여 절댓값 내림차순",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "top = all 앞부분",
-   "snapshot": [
-    {
-     "segment": "북미",
-     "value": null,
-     "previous": null,
-     "contribution": 8.879120879120878,
-     "share_of_change": 2.8708010335917264,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 29,
-     "denominator": 41,
-     "previous_numerator": 11,
-     "previous_denominator": 24,
-     "weight": 0.2342857142857143,
-     "previous_weight": 0.16783216783216784,
-     "sample_ok": false
-    },
-    {
-     "segment": "유럽",
-     "value": 62.96296296296296,
-     "previous": 69.23076923076923,
-     "contribution": -5.746253746253749,
-     "share_of_change": -1.8578811369509025,
-     "rate": 62.96296296296296,
-     "previous_rate": 69.23076923076923,
-     "numerator": 34,
-     "denominator": 54,
-     "previous_numerator": 36,
-     "previous_denominator": 52,
-     "weight": 0.30857142857142855,
-     "previous_weight": 0.36363636363636365,
-     "sample_ok": true
-    },
-    {
-     "segment": "중국",
-     "value": null,
-     "previous": null,
-     "contribution": -0.7072927072927073,
-     "share_of_change": -0.22868217054263534,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 11,
-     "denominator": 19,
-     "previous_numerator": 10,
-     "previous_denominator": 15,
-     "weight": 0.10857142857142857,
-     "previous_weight": 0.1048951048951049,
-     "sample_ok": false
-    }
-   ],
-   "hand_sql": [
-    {
-     "segment": "북미",
-     "value": null,
-     "previous": null,
-     "contribution": 8.879120879120878,
-     "share_of_change": 2.8708010335917264,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 29,
-     "denominator": 41,
-     "previous_numerator": 11,
-     "previous_denominator": 24,
-     "weight": 0.2342857142857143,
-     "previous_weight": 0.16783216783216784,
-     "sample_ok": false
-    },
-    {
-     "segment": "유럽",
-     "value": 62.96296296296296,
-     "previous": 69.23076923076923,
-     "contribution": -5.746253746253749,
-     "share_of_change": -1.8578811369509025,
-     "rate": 62.96296296296296,
-     "previous_rate": 69.23076923076923,
-     "numerator": 34,
-     "denominator": 54,
-     "previous_numerator": 36,
-     "previous_denominator": 52,
-     "weight": 0.30857142857142855,
-     "previous_weight": 0.36363636363636365,
-     "sample_ok": true
-    },
-    {
-     "segment": "중국",
-     "value": null,
-     "previous": null,
-     "contribution": -0.7072927072927073,
-     "share_of_change": -0.22868217054263534,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 11,
-     "denominator": 19,
-     "previous_numerator": 10,
-     "previous_denominator": 15,
-     "weight": 0.10857142857142857,
-     "previous_weight": 0.1048951048951049,
-     "sample_ok": false
-    }
-   ],
-   "ok": true,
-   "dim": "partners.region"
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ기여 = 전체 차이",
-   "snapshot": 3.0929070929070903,
-   "hand_sql": 3.0929070929070974,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ세그먼트 numerator = 전체",
-   "snapshot": 118,
-   "hand_sql": 118,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment",
-   "metric": "out_application_completion_rate",
-   "field": "Σ세그먼트 denominator = 전체",
-   "snapshot": 175,
-   "hand_sql": 175,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "세그먼트 목록",
-   "snapshot": [
-    "교환",
-    "단기",
-    "방문"
-   ],
-   "hand_sql": [
-    "교환",
-    "단기",
-    "방문"
-   ],
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "n_segments",
-   "snapshot": 3,
-   "hand_sql": 3,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "전체 차이",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "sum_of_contributions",
-   "snapshot": 3.0929070929070903,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · value",
-   "snapshot": 66.38655462184873,
-   "hand_sql": 66.38655462184873,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · previous",
-   "snapshot": 61.29032258064516,
-   "hand_sql": 61.29032258064516,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · rate",
-   "snapshot": 66.38655462184873,
-   "hand_sql": 66.38655462184873,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · previous_rate",
-   "snapshot": 61.29032258064516,
-   "hand_sql": 61.29032258064516,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · numerator",
-   "snapshot": 79,
-   "hand_sql": 79,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · denominator",
-   "snapshot": 119,
-   "hand_sql": 119,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · previous_numerator",
-   "snapshot": 57,
-   "hand_sql": 57,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · previous_denominator",
-   "snapshot": 93,
-   "hand_sql": 93,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · weight",
-   "snapshot": 0.68,
-   "hand_sql": 0.68,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · previous_weight",
-   "snapshot": 0.6503496503496503,
-   "hand_sql": 0.6503496503496503,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · contribution",
-   "snapshot": 5.282717282717281,
-   "hand_sql": 5.282717282717281,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · share_of_change",
-   "snapshot": 1.7080103359173096,
-   "hand_sql": 1.7080103359173118,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "교환 · sample_ok",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · numerator",
-   "snapshot": 20,
-   "hand_sql": 20,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · denominator",
-   "snapshot": 31,
-   "hand_sql": 31,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · previous_numerator",
-   "snapshot": 21,
-   "hand_sql": 21,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · previous_denominator",
-   "snapshot": 27,
-   "hand_sql": 27,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · weight",
-   "snapshot": 0.17714285714285713,
-   "hand_sql": 0.17714285714285713,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · previous_weight",
-   "snapshot": 0.1888111888111888,
-   "hand_sql": 0.1888111888111888,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · contribution",
-   "snapshot": -3.2567432567432566,
-   "hand_sql": -3.2567432567432566,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · share_of_change",
-   "snapshot": -1.0529715762273886,
-   "hand_sql": -1.05297157622739,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "단기 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · value",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · previous",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · previous_rate",
-   "snapshot": null,
-   "hand_sql": null,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · numerator",
-   "snapshot": 19,
-   "hand_sql": 19,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · denominator",
-   "snapshot": 25,
-   "hand_sql": 25,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · previous_numerator",
-   "snapshot": 14,
-   "hand_sql": 14,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · previous_denominator",
-   "snapshot": 23,
-   "hand_sql": 23,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · weight",
-   "snapshot": 0.14285714285714285,
-   "hand_sql": 0.14285714285714285,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · previous_weight",
-   "snapshot": 0.16083916083916083,
-   "hand_sql": 0.16083916083916083,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · contribution",
-   "snapshot": 1.0669330669330666,
-   "hand_sql": 1.0669330669330666,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · share_of_change",
-   "snapshot": 0.3449612403100769,
-   "hand_sql": 0.34496124031007735,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "방문 · sample_ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · mix_pp",
-   "snapshot": -0.1848150291348051,
-   "hand_sql": -0.1848150291348051,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · rate_pp",
-   "snapshot": 3.277722122041894,
-   "hand_sql": 3.277722122041894,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · total_pp",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "분해 · mix_share",
-   "snapshot": 0.05337560900162416,
-   "hand_sql": 0.05337560900162416,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "믹스 + 레이트 = 전체 차이",
-   "snapshot": 3.092907092907089,
-   "hand_sql": 3.0929070929070934,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "기여 절댓값 내림차순",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true,
-   "dim": "program_type"
-  },
-  {
-   "area": "segment_hand",
-   "metric": "out_application_completion_rate",
-   "field": "top = all 앞부분",
-   "snapshot": [
-    {
-     "segment": "교환",
-     "value": 66.38655462184873,
-     "previous": 61.29032258064516,
-     "contribution": 5.282717282717281,
-     "share_of_change": 1.7080103359173096,
-     "rate": 66.38655462184873,
-     "previous_rate": 61.29032258064516,
-     "numerator": 79,
-     "denominator": 119,
-     "previous_numerator": 57,
-     "previous_denominator": 93,
-     "weight": 0.68,
-     "previous_weight": 0.6503496503496503,
-     "sample_ok": true
-    },
-    {
-     "segment": "단기",
-     "value": null,
-     "previous": null,
-     "contribution": -3.2567432567432566,
-     "share_of_change": -1.0529715762273886,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 20,
-     "denominator": 31,
-     "previous_numerator": 21,
-     "previous_denominator": 27,
-     "weight": 0.17714285714285713,
-     "previous_weight": 0.1888111888111888,
-     "sample_ok": false
-    },
-    {
-     "segment": "방문",
-     "value": null,
-     "previous": null,
-     "contribution": 1.0669330669330666,
-     "share_of_change": 0.3449612403100769,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 19,
-     "denominator": 25,
-     "previous_numerator": 14,
-     "previous_denominator": 23,
-     "weight": 0.14285714285714285,
-     "previous_weight": 0.16083916083916083,
-     "sample_ok": false
-    }
-   ],
-   "hand_sql": [
-    {
-     "segment": "교환",
-     "value": 66.38655462184873,
-     "previous": 61.29032258064516,
-     "contribution": 5.282717282717281,
-     "share_of_change": 1.7080103359173096,
-     "rate": 66.38655462184873,
-     "previous_rate": 61.29032258064516,
-     "numerator": 79,
-     "denominator": 119,
-     "previous_numerator": 57,
-     "previous_denominator": 93,
-     "weight": 0.68,
-     "previous_weight": 0.6503496503496503,
-     "sample_ok": true
-    },
-    {
-     "segment": "단기",
-     "value": null,
-     "previous": null,
-     "contribution": -3.2567432567432566,
-     "share_of_change": -1.0529715762273886,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 20,
-     "denominator": 31,
-     "previous_numerator": 21,
-     "previous_denominator": 27,
-     "weight": 0.17714285714285713,
-     "previous_weight": 0.1888111888111888,
-     "sample_ok": false
-    },
-    {
-     "segment": "방문",
-     "value": null,
-     "previous": null,
-     "contribution": 1.0669330669330666,
-     "share_of_change": 0.3449612403100769,
-     "rate": null,
-     "previous_rate": null,
-     "numerator": 19,
-     "denominator": 25,
-     "previous_numerator": 14,
-     "previous_denominator": 23,
-     "weight": 0.14285714285714285,
-     "previous_weight": 0.16083916083916083,
-     "sample_ok": false
-    }
-   ],
-   "ok": true,
-   "dim": "program_type"
   },
   {
    "area": "segment",
@@ -7633,9 +6104,1538 @@
    "area": "segment",
    "metric": "in_doc_supplement_rate",
    "field": "차원 목록(값이 숨겨진 지표는 비어 있어야 함)",
-   "snapshot": [],
-   "hand_sql": [],
+   "snapshot": [
+    "partners.region",
+    "program_type"
+   ],
+   "hand_sql": [
+    "partners.region",
+    "program_type"
+   ],
    "ok": true
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ기여 = 전체 차이",
+   "snapshot": 9.686924493554331,
+   "hand_sql": 9.68692449355433,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ세그먼트 numerator = 전체",
+   "snapshot": 16,
+   "hand_sql": 16,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ세그먼트 denominator = 전체",
+   "snapshot": 30,
+   "hand_sql": 30,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "세그먼트 목록",
+   "snapshot": [
+    "동남아",
+    "북미",
+    "오세아니아",
+    "유럽",
+    "일본",
+    "중국"
+   ],
+   "hand_sql": [
+    "동남아",
+    "북미",
+    "오세아니아",
+    "유럽",
+    "일본",
+    "중국"
+   ],
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "n_segments",
+   "snapshot": 6,
+   "hand_sql": 6,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "전체 차이",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "sum_of_contributions",
+   "snapshot": 9.686924493554331,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · previous",
+   "snapshot": 50.74626865671642,
+   "hand_sql": 50.74626865671642,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · previous_rate",
+   "snapshot": 50.74626865671642,
+   "hand_sql": 50.74626865671642,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · numerator",
+   "snapshot": 7,
+   "hand_sql": 7,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · denominator",
+   "snapshot": 9,
+   "hand_sql": 9,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · previous_numerator",
+   "snapshot": 34,
+   "hand_sql": 34,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · previous_denominator",
+   "snapshot": 67,
+   "hand_sql": 67,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · weight",
+   "snapshot": 0.3,
+   "hand_sql": 0.3,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · previous_weight",
+   "snapshot": 0.3701657458563536,
+   "hand_sql": 0.3701657458563536,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · contribution",
+   "snapshot": 4.548802946593003,
+   "hand_sql": 4.548802946593003,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · share_of_change",
+   "snapshot": 0.46958174904942973,
+   "hand_sql": 0.46958174904942984,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "중국 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · previous",
+   "snapshot": 47.22222222222222,
+   "hand_sql": 47.22222222222222,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · previous_rate",
+   "snapshot": 47.22222222222222,
+   "hand_sql": 47.22222222222222,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · numerator",
+   "snapshot": 4,
+   "hand_sql": 4,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · denominator",
+   "snapshot": 9,
+   "hand_sql": 9,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · previous_numerator",
+   "snapshot": 17,
+   "hand_sql": 17,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · previous_denominator",
+   "snapshot": 36,
+   "hand_sql": 36,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · weight",
+   "snapshot": 0.3,
+   "hand_sql": 0.3,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · previous_weight",
+   "snapshot": 0.19889502762430938,
+   "hand_sql": 0.19889502762430938,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · contribution",
+   "snapshot": 3.9410681399631677,
+   "hand_sql": 3.9410681399631677,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · share_of_change",
+   "snapshot": 0.4068441064638783,
+   "hand_sql": 0.40684410646387836,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "유럽 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · previous",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · previous_rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · numerator",
+   "snapshot": 3,
+   "hand_sql": 3,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · denominator",
+   "snapshot": 7,
+   "hand_sql": 7,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · previous_numerator",
+   "snapshot": 13,
+   "hand_sql": 13,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · previous_denominator",
+   "snapshot": 24,
+   "hand_sql": 24,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · weight",
+   "snapshot": 0.23333333333333334,
+   "hand_sql": 0.23333333333333334,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · previous_weight",
+   "snapshot": 0.13259668508287292,
+   "hand_sql": 0.13259668508287292,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · contribution",
+   "snapshot": 2.8176795580110507,
+   "hand_sql": 2.8176795580110507,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · share_of_change",
+   "snapshot": 0.29087452471482894,
+   "hand_sql": 0.290874524714829,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "동남아 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · previous",
+   "snapshot": 30.0,
+   "hand_sql": 30.0,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · previous_rate",
+   "snapshot": 30.0,
+   "hand_sql": 30.0,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · numerator",
+   "snapshot": 1,
+   "hand_sql": 1,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · denominator",
+   "snapshot": 3,
+   "hand_sql": 3,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · previous_numerator",
+   "snapshot": 9,
+   "hand_sql": 9,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · previous_denominator",
+   "snapshot": 30,
+   "hand_sql": 30,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · weight",
+   "snapshot": 0.1,
+   "hand_sql": 0.1,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · previous_weight",
+   "snapshot": 0.16574585635359115,
+   "hand_sql": 0.16574585635359115,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · contribution",
+   "snapshot": -1.6390423572744013,
+   "hand_sql": -1.6390423572744013,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · share_of_change",
+   "snapshot": -0.16920152091254748,
+   "hand_sql": -0.1692015209125475,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "일본 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · previous",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · previous_rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · numerator",
+   "snapshot": 1,
+   "hand_sql": 1,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · denominator",
+   "snapshot": 2,
+   "hand_sql": 2,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · previous_numerator",
+   "snapshot": 4,
+   "hand_sql": 4,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · previous_denominator",
+   "snapshot": 11,
+   "hand_sql": 11,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · weight",
+   "snapshot": 0.06666666666666667,
+   "hand_sql": 0.06666666666666667,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · previous_weight",
+   "snapshot": 0.06077348066298342,
+   "hand_sql": 0.06077348066298342,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · contribution",
+   "snapshot": 1.1233885819521179,
+   "hand_sql": 1.1233885819521179,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · share_of_change",
+   "snapshot": 0.11596958174904941,
+   "hand_sql": 0.11596958174904944,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "북미 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · previous",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · previous_rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · numerator",
+   "snapshot": 0,
+   "hand_sql": 0,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · denominator",
+   "snapshot": 0,
+   "hand_sql": 0,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · previous_numerator",
+   "snapshot": 2,
+   "hand_sql": 2,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · previous_denominator",
+   "snapshot": 13,
+   "hand_sql": 13,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · weight",
+   "snapshot": 0.0,
+   "hand_sql": 0.0,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · previous_weight",
+   "snapshot": 0.0718232044198895,
+   "hand_sql": 0.0718232044198895,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · contribution",
+   "snapshot": -1.1049723756906076,
+   "hand_sql": -1.1049723756906076,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · share_of_change",
+   "snapshot": -0.11406844106463875,
+   "hand_sql": -0.11406844106463877,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "오세아니아 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · mix_pp",
+   "snapshot": 3.807269737033899,
+   "hand_sql": 3.8072697370338986,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · rate_pp",
+   "snapshot": 5.879654756520428,
+   "hand_sql": 5.879654756520428,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · total_pp",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · mix_share",
+   "snapshot": 0.3930318378725109,
+   "hand_sql": 0.3930318378725109,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "믹스 + 레이트 = 전체 차이",
+   "snapshot": 9.686924493554327,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "기여 절댓값 내림차순",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "top = all 앞부분",
+   "snapshot": [
+    {
+     "segment": "중국",
+     "value": null,
+     "previous": 50.74626865671642,
+     "contribution": 4.548802946593003,
+     "share_of_change": 0.46958174904942973,
+     "rate": null,
+     "previous_rate": 50.74626865671642,
+     "numerator": 7,
+     "denominator": 9,
+     "previous_numerator": 34,
+     "previous_denominator": 67,
+     "weight": 0.3,
+     "previous_weight": 0.3701657458563536,
+     "sample_ok": false
+    },
+    {
+     "segment": "유럽",
+     "value": null,
+     "previous": 47.22222222222222,
+     "contribution": 3.9410681399631677,
+     "share_of_change": 0.4068441064638783,
+     "rate": null,
+     "previous_rate": 47.22222222222222,
+     "numerator": 4,
+     "denominator": 9,
+     "previous_numerator": 17,
+     "previous_denominator": 36,
+     "weight": 0.3,
+     "previous_weight": 0.19889502762430938,
+     "sample_ok": false
+    },
+    {
+     "segment": "동남아",
+     "value": null,
+     "previous": null,
+     "contribution": 2.8176795580110507,
+     "share_of_change": 0.29087452471482894,
+     "rate": null,
+     "previous_rate": null,
+     "numerator": 3,
+     "denominator": 7,
+     "previous_numerator": 13,
+     "previous_denominator": 24,
+     "weight": 0.23333333333333334,
+     "previous_weight": 0.13259668508287292,
+     "sample_ok": false
+    }
+   ],
+   "hand_sql": [
+    {
+     "segment": "중국",
+     "value": null,
+     "previous": 50.74626865671642,
+     "contribution": 4.548802946593003,
+     "share_of_change": 0.46958174904942973,
+     "rate": null,
+     "previous_rate": 50.74626865671642,
+     "numerator": 7,
+     "denominator": 9,
+     "previous_numerator": 34,
+     "previous_denominator": 67,
+     "weight": 0.3,
+     "previous_weight": 0.3701657458563536,
+     "sample_ok": false
+    },
+    {
+     "segment": "유럽",
+     "value": null,
+     "previous": 47.22222222222222,
+     "contribution": 3.9410681399631677,
+     "share_of_change": 0.4068441064638783,
+     "rate": null,
+     "previous_rate": 47.22222222222222,
+     "numerator": 4,
+     "denominator": 9,
+     "previous_numerator": 17,
+     "previous_denominator": 36,
+     "weight": 0.3,
+     "previous_weight": 0.19889502762430938,
+     "sample_ok": false
+    },
+    {
+     "segment": "동남아",
+     "value": null,
+     "previous": null,
+     "contribution": 2.8176795580110507,
+     "share_of_change": 0.29087452471482894,
+     "rate": null,
+     "previous_rate": null,
+     "numerator": 3,
+     "denominator": 7,
+     "previous_numerator": 13,
+     "previous_denominator": 24,
+     "weight": 0.23333333333333334,
+     "previous_weight": 0.13259668508287292,
+     "sample_ok": false
+    }
+   ],
+   "ok": true,
+   "dim": "partners.region"
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ기여 = 전체 차이",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.68692449355433,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ세그먼트 numerator = 전체",
+   "snapshot": 16,
+   "hand_sql": 16,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment",
+   "metric": "in_doc_supplement_rate",
+   "field": "Σ세그먼트 denominator = 전체",
+   "snapshot": 30,
+   "hand_sql": 30,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "세그먼트 목록",
+   "snapshot": [
+    "교환",
+    "단기",
+    "방문"
+   ],
+   "hand_sql": [
+    "교환",
+    "단기",
+    "방문"
+   ],
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "n_segments",
+   "snapshot": 3,
+   "hand_sql": 3,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "전체 차이",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "sum_of_contributions",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · previous",
+   "snapshot": 39.49579831932773,
+   "hand_sql": 39.49579831932773,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · previous_rate",
+   "snapshot": 39.49579831932773,
+   "hand_sql": 39.49579831932773,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · numerator",
+   "snapshot": 14,
+   "hand_sql": 14,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · denominator",
+   "snapshot": 26,
+   "hand_sql": 26,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · previous_numerator",
+   "snapshot": 47,
+   "hand_sql": 47,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · previous_denominator",
+   "snapshot": 119,
+   "hand_sql": 119,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · weight",
+   "snapshot": 0.8666666666666667,
+   "hand_sql": 0.8666666666666667,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · previous_weight",
+   "snapshot": 0.6574585635359116,
+   "hand_sql": 0.6574585635359116,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · contribution",
+   "snapshot": 20.699815837937386,
+   "hand_sql": 20.699815837937386,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · share_of_change",
+   "snapshot": 2.1368821292775664,
+   "hand_sql": 2.136882129277567,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "교환 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · previous",
+   "snapshot": 43.90243902439025,
+   "hand_sql": 43.90243902439025,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · previous_rate",
+   "snapshot": 43.90243902439025,
+   "hand_sql": 43.90243902439025,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · numerator",
+   "snapshot": 1,
+   "hand_sql": 1,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · denominator",
+   "snapshot": 3,
+   "hand_sql": 3,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · previous_numerator",
+   "snapshot": 18,
+   "hand_sql": 18,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · previous_denominator",
+   "snapshot": 41,
+   "hand_sql": 41,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · weight",
+   "snapshot": 0.1,
+   "hand_sql": 0.1,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · previous_weight",
+   "snapshot": 0.2265193370165746,
+   "hand_sql": 0.2265193370165746,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · contribution",
+   "snapshot": -6.611418047882137,
+   "hand_sql": -6.611418047882137,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · share_of_change",
+   "snapshot": -0.6825095057034221,
+   "hand_sql": -0.6825095057034222,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "단기 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · value",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · previous",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · previous_rate",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · numerator",
+   "snapshot": 1,
+   "hand_sql": 1,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · denominator",
+   "snapshot": 1,
+   "hand_sql": 1,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · previous_numerator",
+   "snapshot": 14,
+   "hand_sql": 14,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · previous_denominator",
+   "snapshot": 21,
+   "hand_sql": 21,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · weight",
+   "snapshot": 0.03333333333333333,
+   "hand_sql": 0.03333333333333333,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · previous_weight",
+   "snapshot": 0.11602209944751381,
+   "hand_sql": 0.11602209944751381,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · contribution",
+   "snapshot": -4.401473296500921,
+   "hand_sql": -4.401473296500921,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · share_of_change",
+   "snapshot": -0.45437262357414443,
+   "hand_sql": -0.4543726235741445,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "방문 · sample_ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · mix_pp",
+   "snapshot": -2.8042508383670586,
+   "hand_sql": -2.804250838367058,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · rate_pp",
+   "snapshot": 12.491175331921387,
+   "hand_sql": 12.491175331921387,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · total_pp",
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "분해 · mix_share",
+   "snapshot": 0.18333917650587275,
+   "hand_sql": 0.18333917650587275,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "믹스 + 레이트 = 전체 차이",
+   "snapshot": 9.686924493554327,
+   "hand_sql": 9.686924493554327,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "기여 절댓값 내림차순",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true,
+   "dim": "program_type"
+  },
+  {
+   "area": "segment_hand",
+   "metric": "in_doc_supplement_rate",
+   "field": "top = all 앞부분",
+   "snapshot": [
+    {
+     "segment": "교환",
+     "value": null,
+     "previous": 39.49579831932773,
+     "contribution": 20.699815837937386,
+     "share_of_change": 2.1368821292775664,
+     "rate": null,
+     "previous_rate": 39.49579831932773,
+     "numerator": 14,
+     "denominator": 26,
+     "previous_numerator": 47,
+     "previous_denominator": 119,
+     "weight": 0.8666666666666667,
+     "previous_weight": 0.6574585635359116,
+     "sample_ok": false
+    },
+    {
+     "segment": "단기",
+     "value": null,
+     "previous": 43.90243902439025,
+     "contribution": -6.611418047882137,
+     "share_of_change": -0.6825095057034221,
+     "rate": null,
+     "previous_rate": 43.90243902439025,
+     "numerator": 1,
+     "denominator": 3,
+     "previous_numerator": 18,
+     "previous_denominator": 41,
+     "weight": 0.1,
+     "previous_weight": 0.2265193370165746,
+     "sample_ok": false
+    },
+    {
+     "segment": "방문",
+     "value": null,
+     "previous": null,
+     "contribution": -4.401473296500921,
+     "share_of_change": -0.45437262357414443,
+     "rate": null,
+     "previous_rate": null,
+     "numerator": 1,
+     "denominator": 1,
+     "previous_numerator": 14,
+     "previous_denominator": 21,
+     "weight": 0.03333333333333333,
+     "previous_weight": 0.11602209944751381,
+     "sample_ok": false
+    }
+   ],
+   "hand_sql": [
+    {
+     "segment": "교환",
+     "value": null,
+     "previous": 39.49579831932773,
+     "contribution": 20.699815837937386,
+     "share_of_change": 2.1368821292775664,
+     "rate": null,
+     "previous_rate": 39.49579831932773,
+     "numerator": 14,
+     "denominator": 26,
+     "previous_numerator": 47,
+     "previous_denominator": 119,
+     "weight": 0.8666666666666667,
+     "previous_weight": 0.6574585635359116,
+     "sample_ok": false
+    },
+    {
+     "segment": "단기",
+     "value": null,
+     "previous": 43.90243902439025,
+     "contribution": -6.611418047882137,
+     "share_of_change": -0.6825095057034221,
+     "rate": null,
+     "previous_rate": 43.90243902439025,
+     "numerator": 1,
+     "denominator": 3,
+     "previous_numerator": 18,
+     "previous_denominator": 41,
+     "weight": 0.1,
+     "previous_weight": 0.2265193370165746,
+     "sample_ok": false
+    },
+    {
+     "segment": "방문",
+     "value": null,
+     "previous": null,
+     "contribution": -4.401473296500921,
+     "share_of_change": -0.45437262357414443,
+     "rate": null,
+     "previous_rate": null,
+     "numerator": 1,
+     "denominator": 1,
+     "previous_numerator": 14,
+     "previous_denominator": 21,
+     "weight": 0.03333333333333333,
+     "previous_weight": 0.11602209944751381,
+     "sample_ok": false
+    }
+   ],
+   "ok": true,
+   "dim": "program_type"
   },
   {
    "area": "segment",
@@ -7657,16 +7657,16 @@
    "area": "verdict",
    "metric": "out_application_completion_rate",
    "field": "code",
-   "snapshot": "noise",
-   "hand_sql": "noise",
+   "snapshot": "hold",
+   "hand_sql": "hold",
    "ok": true
   },
   {
    "area": "verdict",
    "metric": "out_application_completion_rate",
    "field": "label",
-   "snapshot": "노이즈",
-   "hand_sql": "노이즈",
+   "snapshot": "판단 보류",
+   "hand_sql": "판단 보류",
    "ok": true
   },
   {
@@ -7689,24 +7689,24 @@
    "area": "verdict",
    "metric": "out_application_completion_rate",
    "field": "표본 ok",
-   "snapshot": true,
-   "hand_sql": true,
+   "snapshot": false,
+   "hand_sql": false,
    "ok": true
   },
   {
    "area": "verdict",
    "metric": "out_application_completion_rate",
    "field": "해당 업무 없음 구분",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": "current",
+   "hand_sql": "current",
    "ok": true
   },
   {
    "area": "verdict",
    "metric": "out_application_completion_rate",
    "field": "해당 업무 없음 글자",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": "이번 달 해당 업무 없음",
+   "hand_sql": "이번 달 해당 업무 없음",
    "ok": true
   },
   {
@@ -7714,26 +7714,332 @@
    "metric": "out_application_completion_rate",
    "field": "표본 분모 이번 · 지난",
    "snapshot": [
-    175,
-    143
+    0,
+    0
    ],
    "hand_sql": [
-    175,
-    143
+    0,
+    0
    ],
    "ok": true
   },
   {
    "area": "verdict",
    "metric": "out_application_completion_rate",
+   "field": "이유 종류(activity_current)",
+   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+   "hand_sql": "이번 달 해당 업무 없음",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_application_completion_rate",
+   "field": "검정 계산 안 함",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_application_completion_rate",
+   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_application_completion_rate",
+   "field": "꼬리표",
+   "snapshot": [],
+   "hand_sql": [],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "code",
+   "snapshot": "hold",
+   "hand_sql": "hold",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "label",
+   "snapshot": "판단 보류",
+   "hand_sql": "판단 보류",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "성숙도 · complete · matured · ok",
+   "snapshot": [
+    true,
+    true,
+    true
+   ],
+   "hand_sql": [
+    true,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "표본 ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "해당 업무 없음 구분",
+   "snapshot": "current",
+   "hand_sql": "current",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "해당 업무 없음 글자",
+   "snapshot": "이번 달 해당 업무 없음",
+   "hand_sql": "이번 달 해당 업무 없음",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "표본 분모 이번 · 지난",
+   "snapshot": [
+    0,
+    7
+   ],
+   "hand_sql": [
+    0,
+    7
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "이유 종류(activity_current)",
+   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+   "hand_sql": "이번 달 해당 업무 없음",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "검정 계산 안 함",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_selection_rate",
+   "field": "꼬리표",
+   "snapshot": [],
+   "hand_sql": [],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "code",
+   "snapshot": "hold",
+   "hand_sql": "hold",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "label",
+   "snapshot": "판단 보류",
+   "hand_sql": "판단 보류",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "성숙도 · complete · matured · ok",
+   "snapshot": [
+    true,
+    true,
+    true
+   ],
+   "hand_sql": [
+    true,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "표본 ok",
+   "snapshot": false,
+   "hand_sql": false,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "해당 업무 없음 구분",
+   "snapshot": "current",
+   "hand_sql": "current",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "해당 업무 없음 글자",
+   "snapshot": "이번 달 해당 업무 없음",
+   "hand_sql": "이번 달 해당 업무 없음",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "표본 분모 이번 · 지난",
+   "snapshot": [
+    0,
+    188
+   ],
+   "hand_sql": [
+    0,
+    188
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "이유 종류(activity_current)",
+   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
+   "hand_sql": "이번 달 해당 업무 없음",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "검정 계산 안 함",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "out_partner_accept_rate",
+   "field": "꼬리표",
+   "snapshot": [],
+   "hand_sql": [],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "code",
+   "snapshot": "noise",
+   "hand_sql": "noise",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "label",
+   "snapshot": "노이즈",
+   "hand_sql": "노이즈",
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "성숙도 · complete · matured · ok",
+   "snapshot": [
+    true,
+    true,
+    true
+   ],
+   "hand_sql": [
+    true,
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "표본 ok",
+   "snapshot": true,
+   "hand_sql": true,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "해당 업무 없음 구분",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "해당 업무 없음 글자",
+   "snapshot": null,
+   "hand_sql": null,
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
+   "field": "표본 분모 이번 · 지난",
+   "snapshot": [
+    30,
+    181
+   ],
+   "hand_sql": [
+    30,
+    181
+   ],
+   "ok": true
+  },
+  {
+   "area": "verdict",
+   "metric": "in_doc_supplement_rate",
    "field": "이유 종류(noise)",
-   "snapshot": "두 비율 검정 p = 0.562 ≥ 유의수준 0.05",
+   "snapshot": "두 비율 검정 p = 0.323 ≥ 유의수준 0.05",
    "hand_sql": "두 비율 검정",
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "검정 방법",
    "snapshot": "two_proportion_z",
    "hand_sql": "two_proportion_z",
@@ -7741,7 +8047,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "유의수준",
    "snapshot": 0.05,
    "hand_sql": 0.05,
@@ -7749,47 +8055,47 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "diff_pp",
-   "snapshot": 3.0929070929070934,
-   "hand_sql": 3.0929070929070934,
+   "snapshot": 9.686924493554327,
+   "hand_sql": 9.686924493554327,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "z",
-   "snapshot": 0.5793565915957882,
-   "hand_sql": 0.5793565915957882,
+   "snapshot": 0.9877254856816197,
+   "hand_sql": 0.9877254856816197,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "p",
-   "snapshot": 0.5623485074551313,
-   "hand_sql": 0.562348587555066,
+   "snapshot": 0.32328711963501333,
+   "hand_sql": 0.32328710939579275,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "구간 하한",
-   "snapshot": -7.387925244004402,
-   "hand_sql": -7.387925235554658,
+   "snapshot": -9.571862486897205,
+   "hand_sql": -9.571862471370588,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "구간 상한",
-   "snapshot": 13.57373942981859,
-   "hand_sql": 13.573739421368845,
+   "snapshot": 28.94571147400586,
+   "hand_sql": 28.945711458479245,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "significant",
    "snapshot": false,
    "hand_sql": false,
@@ -7797,7 +8103,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · threshold",
    "snapshot": 0.7,
    "hand_sql": 0.7,
@@ -7805,7 +8111,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · 대표 차원",
    "snapshot": "partners.region",
    "hand_sql": "partners.region",
@@ -7813,15 +8119,15 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · 대표 mix_share",
-   "snapshot": 0.2539565843135324,
-   "hand_sql": 0.2539565843135324,
+   "snapshot": 0.3930318378725109,
+   "hand_sql": 0.3930318378725109,
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · flag",
    "snapshot": false,
    "hand_sql": false,
@@ -7829,61 +8135,61 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · mix_pp",
-   "snapshot": -1.596190084425379,
-   "hand_sql": -1.5961900844253787,
+   "snapshot": 3.807269737033899,
+   "hand_sql": 3.8072697370338986,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · rate_pp",
-   "snapshot": 4.689097177332472,
-   "hand_sql": 4.689097177332471,
+   "snapshot": 5.879654756520428,
+   "hand_sql": 5.879654756520428,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · total_pp",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · mix_share",
-   "snapshot": 0.2539565843135324,
-   "hand_sql": 0.2539565843135324,
+   "snapshot": 0.3930318378725109,
+   "hand_sql": 0.3930318378725109,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · n_rated",
-   "snapshot": 1,
-   "hand_sql": 1,
+   "snapshot": 0,
+   "hand_sql": 0,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · n_opposite",
-   "snapshot": 1,
-   "hand_sql": 1,
+   "snapshot": 0,
+   "hand_sql": 0,
    "ok": true,
    "dim": "partners.region"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · reversal",
    "snapshot": false,
    "hand_sql": false,
@@ -7892,52 +8198,52 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · mix_pp",
-   "snapshot": -0.1848150291348051,
-   "hand_sql": -0.1848150291348051,
+   "snapshot": -2.8042508383670586,
+   "hand_sql": -2.804250838367058,
    "ok": true,
    "dim": "program_type"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · rate_pp",
-   "snapshot": 3.277722122041894,
-   "hand_sql": 3.277722122041894,
+   "snapshot": 12.491175331921387,
+   "hand_sql": 12.491175331921387,
    "ok": true,
    "dim": "program_type"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · total_pp",
-   "snapshot": 3.0929070929070974,
-   "hand_sql": 3.0929070929070934,
+   "snapshot": 9.68692449355433,
+   "hand_sql": 9.686924493554327,
    "ok": true,
    "dim": "program_type"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · mix_share",
-   "snapshot": 0.05337560900162416,
-   "hand_sql": 0.05337560900162416,
+   "snapshot": 0.18333917650587275,
+   "hand_sql": 0.18333917650587275,
    "ok": true,
    "dim": "program_type"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · n_rated",
-   "snapshot": 1,
-   "hand_sql": 1,
+   "snapshot": 0,
+   "hand_sql": 0,
    "ok": true,
    "dim": "program_type"
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · n_opposite",
    "snapshot": 0,
    "hand_sql": 0,
@@ -7946,7 +8252,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "믹스 · reversal",
    "snapshot": false,
    "hand_sql": false,
@@ -7955,7 +8261,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_application_completion_rate",
+   "metric": "in_doc_supplement_rate",
    "field": "꼬리표",
    "snapshot": [],
    "hand_sql": [],
@@ -7963,7 +8269,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "code",
    "snapshot": "hold",
    "hand_sql": "hold",
@@ -7971,7 +8277,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "label",
    "snapshot": "판단 보류",
    "hand_sql": "판단 보류",
@@ -7979,7 +8285,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "성숙도 · complete · matured · ok",
    "snapshot": [
     true,
@@ -7995,7 +8301,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "표본 ok",
    "snapshot": false,
    "hand_sql": false,
@@ -8003,7 +8309,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "해당 업무 없음 구분",
    "snapshot": "previous",
    "hand_sql": "previous",
@@ -8011,7 +8317,7 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "해당 업무 없음 글자",
    "snapshot": "지난 달 해당 업무 없음",
    "hand_sql": "지난 달 해당 업무 없음",
@@ -8019,330 +8325,24 @@
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "표본 분모 이번 · 지난",
    "snapshot": [
-    273,
+    199,
     0
    ],
    "hand_sql": [
-    273,
+    199,
     0
    ],
    "ok": true
   },
   {
    "area": "verdict",
-   "metric": "out_selection_rate",
+   "metric": "in_coe_timely_rate",
    "field": "이유 종류(activity_previous)",
    "snapshot": "지난 달 해당 업무 없음 — 비교할 지난 주기 값이 없습니다",
    "hand_sql": "지난 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_selection_rate",
-   "field": "검정 계산 안 함",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_selection_rate",
-   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_selection_rate",
-   "field": "꼬리표",
-   "snapshot": [],
-   "hand_sql": [],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "code",
-   "snapshot": "hold",
-   "hand_sql": "hold",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "label",
-   "snapshot": "판단 보류",
-   "hand_sql": "판단 보류",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "성숙도 · complete · matured · ok",
-   "snapshot": [
-    true,
-    true,
-    true
-   ],
-   "hand_sql": [
-    true,
-    true,
-    true
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "표본 ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "해당 업무 없음 구분",
-   "snapshot": "current",
-   "hand_sql": "current",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "해당 업무 없음 글자",
-   "snapshot": "이번 달 해당 업무 없음",
-   "hand_sql": "이번 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "표본 분모 이번 · 지난",
-   "snapshot": [
-    0,
-    0
-   ],
-   "hand_sql": [
-    0,
-    0
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "이유 종류(activity_current)",
-   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
-   "hand_sql": "이번 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "검정 계산 안 함",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "out_partner_accept_rate",
-   "field": "꼬리표",
-   "snapshot": [],
-   "hand_sql": [],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "code",
-   "snapshot": "hold",
-   "hand_sql": "hold",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "label",
-   "snapshot": "판단 보류",
-   "hand_sql": "판단 보류",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "성숙도 · complete · matured · ok",
-   "snapshot": [
-    true,
-    true,
-    true
-   ],
-   "hand_sql": [
-    true,
-    true,
-    true
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "표본 ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "해당 업무 없음 구분",
-   "snapshot": "current",
-   "hand_sql": "current",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "해당 업무 없음 글자",
-   "snapshot": "이번 달 해당 업무 없음",
-   "hand_sql": "이번 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "표본 분모 이번 · 지난",
-   "snapshot": [
-    0,
-    0
-   ],
-   "hand_sql": [
-    0,
-    0
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "이유 종류(activity_current)",
-   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
-   "hand_sql": "이번 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "검정 계산 안 함",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "믹스 효과 점검 없음(값이 숨겨진 지표)",
-   "snapshot": true,
-   "hand_sql": true,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_doc_supplement_rate",
-   "field": "꼬리표",
-   "snapshot": [],
-   "hand_sql": [],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "code",
-   "snapshot": "hold",
-   "hand_sql": "hold",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "label",
-   "snapshot": "판단 보류",
-   "hand_sql": "판단 보류",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "성숙도 · complete · matured · ok",
-   "snapshot": [
-    true,
-    true,
-    true
-   ],
-   "hand_sql": [
-    true,
-    true,
-    true
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "표본 ok",
-   "snapshot": false,
-   "hand_sql": false,
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "해당 업무 없음 구분",
-   "snapshot": "current",
-   "hand_sql": "current",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "해당 업무 없음 글자",
-   "snapshot": "이번 달 해당 업무 없음",
-   "hand_sql": "이번 달 해당 업무 없음",
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "표본 분모 이번 · 지난",
-   "snapshot": [
-    0,
-    0
-   ],
-   "hand_sql": [
-    0,
-    0
-   ],
-   "ok": true
-  },
-  {
-   "area": "verdict",
-   "metric": "in_coe_timely_rate",
-   "field": "이유 종류(activity_current)",
-   "snapshot": "이번 달 해당 업무 없음 — 이번 주기에 분모에 들 건이 없습니다",
-   "hand_sql": "이번 달 해당 업무 없음",
    "ok": true
   },
   {
@@ -8476,12 +8476,12 @@
    "metric": null,
    "field": "summary.verdict_counts",
    "snapshot": {
-    "노이즈": 1,
-    "판단 보류": 5
+    "판단 보류": 5,
+    "노이즈": 1
    },
    "hand_sql": {
-    "노이즈": 1,
-    "판단 보류": 5
+    "판단 보류": 5,
+    "노이즈": 1
    },
    "ok": true
   },
@@ -8535,16 +8535,16 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원시작 · 이번 학생 수",
-   "snapshot": 175,
-   "hand_sql": 175,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원시작 · 지난 학생 수",
-   "snapshot": 143,
-   "hand_sql": 143,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -8575,32 +8575,32 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원제출 · 이번 학생 수",
-   "snapshot": 184,
-   "hand_sql": 184,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원제출 · 지난 학생 수",
-   "snapshot": 96,
-   "hand_sql": 96,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원제출 · 앞 단계 대비",
-   "snapshot": 105.14285714285714,
-   "hand_sql": 105.14285714285714,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "지원제출 · 지난 앞 단계 대비",
-   "snapshot": 67.13286713286713,
-   "hand_sql": 67.13286713286713,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -8615,8 +8615,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "서류검토완료 · 이번 학생 수",
-   "snapshot": 280,
-   "hand_sql": 280,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -8631,8 +8631,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "서류검토완료 · 앞 단계 대비",
-   "snapshot": 152.17391304347825,
-   "hand_sql": 152.17391304347825,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -8655,14 +8655,6 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "선발 · 이번 학생 수",
-   "snapshot": 182,
-   "hand_sql": 182,
-   "ok": true
-  },
-  {
-   "area": "funnel",
-   "metric": "out_funnel_step_students",
-   "field": "선발 · 지난 학생 수",
    "snapshot": null,
    "hand_sql": null,
    "ok": true
@@ -8670,9 +8662,17 @@
   {
    "area": "funnel",
    "metric": "out_funnel_step_students",
+   "field": "선발 · 지난 학생 수",
+   "snapshot": 6,
+   "hand_sql": 6,
+   "ok": true
+  },
+  {
+   "area": "funnel",
+   "metric": "out_funnel_step_students",
    "field": "선발 · 앞 단계 대비",
-   "snapshot": 65.0,
-   "hand_sql": 65.0,
+   "snapshot": null,
+   "hand_sql": null,
    "ok": true
   },
   {
@@ -8703,8 +8703,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "협정교추천 · 지난 학생 수",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 188,
+   "hand_sql": 188,
    "ok": true
   },
   {
@@ -8719,8 +8719,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "협정교추천 · 지난 앞 단계 대비",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 3133.3333333333335,
+   "hand_sql": 3133.3333333333335,
    "ok": true
   },
   {
@@ -8743,8 +8743,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "협정교수락 · 지난 학생 수",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 149,
+   "hand_sql": 149,
    "ok": true
   },
   {
@@ -8759,8 +8759,8 @@
    "area": "funnel",
    "metric": "out_funnel_step_students",
    "field": "협정교수락 · 지난 앞 단계 대비",
-   "snapshot": null,
-   "hand_sql": null,
+   "snapshot": 79.25531914893617,
+   "hand_sql": 79.25531914893617,
    "ok": true
   },
   {
@@ -8872,12 +8872,12 @@
    "metric": null,
    "field": "as_of · previous_as_of",
    "snapshot": [
-    "2026-11-29",
-    "2026-10-29"
+    "2027-01-17",
+    "2026-12-17"
    ],
    "hand_sql": [
-    "2026-11-29",
-    "2026-10-29"
+    "2027-01-17",
+    "2026-12-17"
    ],
    "ok": true
   },
@@ -9970,13 +9970,13 @@
    "metric": "EXP-001",
    "field": "지난 시점",
    "snapshot": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "무효",
     "verdict_label": "무효"
    },
    "hand_sql": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "무효",
     "verdict_label": "무효"
@@ -11160,13 +11160,13 @@
    "metric": "EXP-002",
    "field": "지난 시점",
    "snapshot": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "차이있음",
     "verdict_label": "차이 있음"
    },
    "hand_sql": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "차이있음",
     "verdict_label": "차이 있음"
@@ -12510,13 +12510,13 @@
    "metric": "EXP-003",
    "field": "지난 시점",
    "snapshot": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "신규성",
     "verdict_label": "노벨티 효과"
    },
    "hand_sql": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "신규성",
     "verdict_label": "노벨티 효과"
@@ -13706,13 +13706,13 @@
    "metric": "EXP-004",
    "field": "지난 시점",
    "snapshot": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "보류",
     "verdict_label": "판단 보류"
    },
    "hand_sql": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "보류",
     "verdict_label": "판단 보류"
@@ -14896,13 +14896,13 @@
    "metric": "EXP-005",
    "field": "지난 시점",
    "snapshot": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "가드레일",
     "verdict_label": "가드레일"
    },
    "hand_sql": {
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-17",
     "status": "완료",
     "verdict": "가드레일",
     "verdict_label": "가드레일"
@@ -15059,11 +15059,6 @@
    "field": "추이 주석",
    "snapshot": [
     {
-     "date": "2025-12-08",
-     "kind": "experiment",
-     "text": "EXP-003 메일 제목에 학생 이름 넣기 시작"
-    },
-    {
      "date": "2026-02-01",
      "kind": "experiment",
      "text": "EXP-003 메일 제목에 학생 이름 넣기 종료"
@@ -15090,11 +15085,6 @@
     }
    ],
    "hand_sql": [
-    {
-     "date": "2025-12-08",
-     "kind": "experiment",
-     "text": "EXP-003 메일 제목에 학생 이름 넣기 시작"
-    },
     {
      "date": "2026-02-01",
      "kind": "experiment",

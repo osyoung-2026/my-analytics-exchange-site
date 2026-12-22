@@ -623,3 +623,20 @@ details.sql pre { margin: 0; padding: 10px 12px; max-height: 280px; overflow: au
 .pace-kpi__vals dt { font-size: 11.5px; color: var(--ink-3); }
 .pace-kpi__vals dd { margin: 0; font-size: 20px; font-weight: 680; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .answer__title { font-size: 18px; } .answer__row { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 전망 묶음의 흐름 띠(주간 리뷰 · 목표 페이스 · 일정과 영향 · 이슈와 대응안 공통) — U.flowStrip */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; list-style: none; margin: 0; padding: 0; }
+.flow__step { position: relative; display: flex; flex-direction: column; gap: 3px; padding: var(--s3) var(--s4) var(--s3) var(--s5); border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--ink); min-width: 0; }
+.flow__step + .flow__step { margin-left: -1px; }
+.flow__step:first-child { border-radius: var(--r-md) 0 0 var(--r-md); }
+.flow__step:last-child { border-radius: 0 var(--r-md) var(--r-md) 0; }
+.flow__step:not(:last-child)::after { content: ""; position: absolute; right: -9px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: inherit; border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg); z-index: 1; }
+.flow__step:hover { background: var(--surface-2); }
+.flow__step[aria-current="page"] { background: var(--accent-wash); border-color: var(--accent); z-index: 2; }
+.flow__step[aria-current="page"]::after { border-color: var(--accent); }
+.flow__n { font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: .02em; }
+.flow__step[aria-current="page"] .flow__n { color: var(--accent-ink); }
+.flow__name { font-size: 14px; font-weight: 700; }
+.flow__q { font-size: 12px; color: var(--ink-2); }
+.flow__line { font-size: 12.5px; font-variant-numeric: tabular-nums; margin-top: 3px; padding-top: 5px; border-top: 1px solid var(--line); }
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; gap: var(--s2); } .flow__step, .flow__step:first-child, .flow__step:last-child { border-radius: var(--r-md); margin-left: 0; } .flow__step::after { display: none; } }
