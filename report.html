@@ -96,8 +96,8 @@
    화면은 숫자를 다시 세지 않는다: 숫자는 data-sc="스냅샷 경로" 자리에서 글자만 바꾸고, 문장은 data-sct="경로" 로 스냅샷 문장을 그대로 싣는다.
    같은 화면이 대시보드 «보고서(A4)» 메뉴와 PDF(tools/make_report_pdf.py)가 된다. 월간은 아직 없다(전망 · 대응이 주간에만 있다).
    받는 사람(국제교류팀장)이 정할 것: 비자 서류를 아직 안 낸 학생에게 추가 연락을 할지.
-   1쪽 결론: ① 결론 한 줄 · 목표까지 남은 값 · ② 숫자 넷 · ③ 연락 판단에 쓸 값 · ④ 담당자 코멘트 칸
-   2쪽 목표 · 전망 · 대응: ⑤ 최종 인원 전망(사전 등록 때와 지금) · ⑥ 접수 × 승인율 × 제출 비율 · ⑦ 대응 I1 · I2 결과
+   1쪽 결론: ① 결론(지금 · 목표까지 · 평소대로 · 정할 것) · 목표까지 남은 값 · ② 숫자 넷 · ③ 담당자 코멘트 칸
+   2쪽 목표 · 전망 · 대응: ⑤ 최종 인원 전망(사전 등록 때와 지금) · 추가 연락 판단에 쓸 값(계산 과정) · ⑥ 접수 × 승인율 × 제출 비율 · ⑦ 대응 I1 · I2 결과
    3쪽 변화 판정 · 움직임 · 한계: ⑧ 변화 판정 · ⑨ 주별 제출 누적 · ⑩ 지난 주기 집단 비교 · ⑪ 한계 */
 EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
   const U = EA.ui, F = EA.fmt, esc = EA.esc, B = window.EA_BRAND || {};
@@ -141,7 +141,7 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
   const concl = `
     <section class="rp-concl">
       <p class="rp-concl__k">결론 · 정할 것: 비자 서류를 아직 안 낸 학생에게 추가 연락을 할지</p>
-      <p class="rp-concl__t">추가 연락이 최종 전망 위에 더하는 몫은 ${num(OPx + ".beyond_forecast.value", 1)}${u}이다 — 미제출 ${num("review.final.unsubmitted")}${u}이 마감 뒤 낼 것으로 본 ${num(OPx + ".beyond_forecast.in_forecast", 1)}${u}이 최종 전망 ${num("review.final.value", 1)}${u}(범위 ${rng}${u})에 이미 들어 있고, ${where}.</p>
+      <p class="rp-concl__t">지금 비자 서류 ${num("review.remaining.submitted")}${u}이 제출됐고, 목표 ${num("review.target.value")}${u}(${esc(R.target.kind)})까지 ${num("review.remaining.to_target")}${u} 남았다. 평소대로 가면 마감 뒤 최종 ${num("review.final.value", 1)}${u}(범위 ${rng}${u})으로, ${where}. 정할 것: 미제출 ${num("review.final.unsubmitted")}${u}에게 추가 연락을 할지.</p>
     </section>`;
   const pct = (x) => Math.max(0, Math.min(100, (100 * x) / T)).toFixed(1);
   const left = `
@@ -163,7 +163,7 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
     </section>`;
   const sub = O && OP.sentences[si] ? `
     <section class="rp-box">
-      ${h("연락 판단에 쓸 값", tag(false))}
+      ${h("추가 연락 판단에 쓸 값 — 계산 과정", tag(false))}
       <ul>
         <li><span data-sct="options.sentences.${si}.text">${esc(OP.sentences[si].text)}</span></li>
         <li>${txt("forecast.items.0.headline.who.text")}</li>
@@ -176,7 +176,7 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
       ${h("담당자 코멘트")}
       ${note ? `<p class="rp-comment__body" data-verbatim>${esc(note)}</p>` : `<p class="rp-comment__body" data-verbatim></p><p class="rp-comment__empty">이번 주 코멘트 없음</p>`}
     </section>`;
-  const page1 = sheet(1, "결론", `${concl}${left}${stats}${sub}${comment}`);
+  const page1 = sheet(1, "결론", `${concl}${left}${stats}${comment}`);
 
   /* ================= 2쪽 · 목표 · 전망 · 대응 ================= */
   const stg = FC.stages.map((s, i) => `${esc(s.name)} ${num(`forecast.items.0.stages.${i}.cumulative`)}`).join(" → ");
@@ -219,8 +219,8 @@ EA.boot({ id: "report", title: "보고서(A4)", group: "보고서" }, (v) => {
       <table class="rp-t"><thead><tr><th class="l">대응</th><th class="l">성공 기준</th><th>등록한 예상</th><th>실제</th><th class="l">결과</th></tr></thead><tbody>${crit}</tbody></table>
       <p class="rp-line">${txt("review.sentences.2.text")}</p>
     </section>`;
-  const notes2 = `<section class="rp-box"><h4>읽을 때 주의</h4><ul class="rp-note">${R.limits.slice(0, 3).map((x, i) => `<li><span data-sct="review.limits.${i}">${esc(x)}</span></li>`).join("")}</ul></section>`;
-  const page2 = sheet(2, "목표 · 전망 · 대응", `${goal}${fcSec}${decSec}${respSec}${notes2}`);
+  const notes2 = `<section class="rp-box"><h4>읽을 때 주의</h4><ul class="rp-note">${R.limits.slice(0, 2).map((x, i) => `<li><span data-sct="review.limits.${i}">${esc(x)}</span></li>`).join("")}</ul></section>`;
+  const page2 = sheet(2, "목표 · 전망 · 대응", `${goal}${fcSec}${sub}${decSec}${respSec}${notes2}`);
 
   /* ================= 3쪽 · 변화 판정 · 움직임 · 한계 ================= */
   // 값이 없고 판정 · 근거 글이 같은 이어진 지표(같은 흐름)는 한 줄로 묶는다 — 줄마다 같은 문장이 되풀이되지 않게
