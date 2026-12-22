@@ -121,8 +121,9 @@
     }
     const controls = EA.$("#ea-topbar .topbar__controls");
     if (controls) controls.insertAdjacentHTML("afterbegin", switcher());
+    // 업무 흐름 지도 — docs/전체_흐름.html 을 site/ 에 복사한 한 장짜리. 같은 자리에 둔다.
     // 이번 주 보고서 PDF — tools/make_report_pdf.py 가 만들어 site/ 에 복사한다. 모든 페이지 머리말에 같은 링크를 둔다
-    if (controls) controls.insertAdjacentHTML("beforeend", `<a class="brand-pdf" href="report_weekly.pdf" target="_blank" rel="noopener" title="${esc(B.company)} ${esc(reportName("weekly"))} — A4 3쪽">이번 주 보고서 PDF</a>`);
+    if (controls) controls.insertAdjacentHTML("beforeend", `<a class="brand-pdf" href="report_weekly.pdf" target="_blank" rel="noopener" title="${esc(B.company)} ${esc(reportName("weekly"))} — A4 3쪽">이번 주 보고서 PDF</a><a class="brand-flow" href="전체_흐름.html" title="원본 데이터에서 메일까지 한 장 — 단계마다 들어오는 것 · 나가는 것 · 사람이 정한 것 · 멈추는 조건">업무 흐름 지도</a>`);
     const brand = EA.$("#ea-nav .nav__brand");
     if (brand) brand.innerHTML = `${mark()}<span class="nav__env">${esc(reportName(period))}</span><span class="nav__envsub">${esc(B.team)}</span>`;
     const title = EA.$("#ea-topbar .topbar__title");

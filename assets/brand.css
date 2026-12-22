@@ -97,9 +97,11 @@ a:hover, .card__link:hover { color: var(--brand-action-hover); }
 .brand-logo { display: block; height: 28px; max-width: 180px; }
 .brand-line { font-size: 12px; font-weight: 600; color: var(--ink-2); }
 /* 머리말의 «이번 주 보고서 PDF» 링크 — 단추처럼 보이되 판정색은 쓰지 않는다 */
-.brand-pdf { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--accent); border-radius: var(--r-pill, 99px); color: var(--accent-ink); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.brand-pdf:hover { background: var(--brand-tint); color: var(--brand-action-hover); }
-@media print { .brand-pdf { display: none; } }
+.brand-pdf, .brand-flow { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border: 1px solid var(--accent); border-radius: var(--r-pill, 99px); color: var(--accent-ink); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.brand-pdf:hover, .brand-flow:hover { background: var(--brand-tint); color: var(--brand-action-hover); }
+@media print { .brand-pdf, .brand-flow { display: none; } }
+/* 좁은 화면(휴대폰): 머리말 버튼이 폭을 넘지 않게 줄바꿈 */
+@media (max-width: 640px) { .topbar__controls { flex-wrap: wrap; max-width: 100%; } .topbar__controls .brand-pdf, .topbar__controls .brand-flow { flex: none; } }
 
 /* 보는 사람 · 만드는 사람(brand.yaml audience) */
 :root[data-audience="viewer"] .for-maker, :root[data-audience="viewer"] .nav__foot, :root[data-audience="viewer"] details.sql { display: none !important; }
